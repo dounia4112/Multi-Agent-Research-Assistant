@@ -9,7 +9,6 @@ import logging
 import os
 
 from langfuse import get_client
-from langfuse.langchain import CallbackHandler
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +30,9 @@ class RunTrace:
         if not is_enabled():
             return
         try:
+            # Imported here so a missing integration package disables tracing instead of crashing the app
+            from langfuse.langchain import CallbackHandler
+
             # Choosing the trace id up front lets us attach scores once the run is over
             self.trace_id = get_client().create_trace_id()
             # Naming the key stops Langfuse from skipping spans when several clients exist
