@@ -15,3 +15,11 @@ services:
         sync: false
       - key: DATABASE_URL      # optional: Postgres for query history (Neon / Supabase free tier)
         sync: false
+      - key: LANGFUSE_PUBLIC_KEY   # optional: Langfuse tracing
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: LANGFUSE_BASE_URL     # e.g. https://cloud.langfuse.com or https://us.cloud.langfuse.com
+        sync: false
+      - key: LANGFUSE_TRACING_ENVIRONMENT
+        value: production

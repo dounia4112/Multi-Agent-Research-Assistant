@@ -7,6 +7,7 @@ from langgraph.graph import StateGraph, END
 load_dotenv()   # before importing the agents, which read their model names from the env
 
 from state import ResearchState, initial_state
+from observability import RunTrace
 from agents.planner import planner
 from agents.web_searcher import web_searcher
 from agents.synthesizer import synthesizer
@@ -80,17 +81,20 @@ def describe_update(agent: str, state: ResearchState) -> dict:
             "next": supervisor_router(state)}
 
 
-def run_pipeline(graph, query: str) -> Iterator[tuple[dict, ResearchState]]:
+def run_pipeline(graph, query: str, source: str = "cli") -> Iterator[tuple[dict, ResearchState]]:
     """Run the graph once, yielding (progress event, accumulated state) per agent step.
 
     The last yielded state is the final result, so callers never need to run
-    the graph a second time to get the report.
+    the graph a second time to get the report. `source` tags the Langfuse trace
+    with the frontend that started the run.
     """
+    trace = RunTrace(source)
     state = initial_state(query)
-    for chunk in graph.stream(state):
+    for chunk in graph.stream(state, config=trace.config()):
         for agent, update in chunk.items():
             state = {**state, **update}
             yield describe_update(agent, state), state
+    trace.finish(state)
 
 
 def result_summary(state: ResearchState) -> dict:

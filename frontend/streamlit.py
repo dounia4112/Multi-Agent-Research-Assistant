@@ -11,7 +11,8 @@ from graph import build_graph, run_pipeline
 
 st.set_page_config(page_title="Multi-Agent Research Assistant", page_icon="🔬", layout="wide")
 
-SECRET_KEYS = ["GROQ_API_KEY", "TAVILY_API_KEY", "DATABASE_URL", "GROQ_FAST_MODEL", "GROQ_SMART_MODEL"]
+SECRET_KEYS = ["GROQ_API_KEY", "TAVILY_API_KEY", "DATABASE_URL", "GROQ_FAST_MODEL", "GROQ_SMART_MODEL",
+               "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_BASE_URL", "LANGFUSE_TRACING_ENVIRONMENT"]
 
 
 def load_secrets_into_env():
@@ -147,7 +148,7 @@ elif run:
 
     try:
         with st.spinner("Agents are researching..."):
-            for event, final in run_pipeline(get_graph(), query.strip()):
+            for event, final in run_pipeline(get_graph(), query.strip(), source="streamlit"):
                 agent_name, next_agent = event["agent"], event["next"]
 
                 # The supervisor tells us who acts next (the searcher repeats, the writer may revise)

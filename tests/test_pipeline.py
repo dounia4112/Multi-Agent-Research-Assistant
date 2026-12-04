@@ -50,6 +50,9 @@ class FakeTavily:
 def offline(monkeypatch):
     monkeypatch.setenv("TAVILY_API_KEY", "test")
     monkeypatch.setenv("DATABASE_URL", "")
+    # graph.py loads .env, so make sure a developer's real Langfuse keys never receive test traces
+    monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
+    monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
     monkeypatch.setattr(search_mod, "TavilyClient", FakeTavily)
 
     def install(grades):
@@ -212,3 +215,58 @@ def test_head_requests_are_accepted(monkeypatch):
     with TestClient(main.app) as client:
         assert client.head("/").status_code == 200
         assert client.head("/health").status_code == 200
+
+
+# ── Langfuse tracing ──────────────────────────────────────────────────
+
+def test_runs_are_not_traced_without_keys(offline):
+    import observability
+
+    trace = observability.RunTrace("cli")
+    assert trace.trace_id is None and trace.config() == {}
+
+
+def test_tracing_failure_does_not_break_the_run(offline, monkeypatch):
+    import observability
+
+    def broken_client():
+        raise RuntimeError("langfuse down")
+
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-test")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-test")
+    monkeypatch.setattr(observability, "get_client", broken_client)
+    offline([grader_mod.Grade(grade="pass", score=9)])
+
+    assert list(run_pipeline(build_graph(), "q"))[-1][1]["grade"] == "pass"
+
+
+def test_run_is_traced_and_scored(offline, monkeypatch):
+    from langfuse import Langfuse
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+    import observability
+
+    # Spans go to memory instead of a Langfuse server
+    exporter = InMemorySpanExporter()
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-test")
+    monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-test")
+    client = Langfuse(public_key="pk-test", secret_key="sk-test", base_url="http://127.0.0.1:9",
+                      span_exporter=exporter)
+    scores = []
+    monkeypatch.setattr(client, "create_score", lambda **kwargs: scores.append(kwargs))
+    monkeypatch.setattr(observability, "get_client", lambda: client)
+    offline([grader_mod.Grade(grade="needs_revision", feedback="add analysis", score=4),
+             grader_mod.Grade(grade="pass", score=8)])
+
+    list(run_pipeline(build_graph(), "q", source="api"))
+    client.flush()
+
+    spans = exporter.get_finished_spans()
+    trace_id = scores[0]["trace_id"]
+    assert {format(s.context.trace_id, "032x") for s in spans} == {trace_id}   # one trace per run
+    names = [s.name for s in spans]
+    assert names[-1] == "research"
+    assert names.count("writer") == 2 and names.count("grader") == 2
+    assert "api" in spans[-1].attributes["langfuse.trace.tags"]
+
+    by_name = {s["name"]: s["value"] for s in scores}
+    assert by_name == {"grade": "pass", "revisions": 2, "grader_score": 8}

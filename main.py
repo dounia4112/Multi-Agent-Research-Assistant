@@ -125,7 +125,7 @@ def research(body: QueryRequest, request: Request):
     check_rate_limit(request)
 
     final = None
-    for _, final in run_pipeline(graph, body.query):
+    for _, final in run_pipeline(graph, body.query, source="api"):
         pass
 
     return finish(final)
@@ -142,7 +142,7 @@ def research_stream(body: QueryRequest, request: Request):
     def event_stream():
         final = None
         try:
-            for event, final in run_pipeline(graph, body.query):
+            for event, final in run_pipeline(graph, body.query, source="api"):
                 yield sse(event)
         except Exception:
             logger.exception("Pipeline failed for query %r", body.query)

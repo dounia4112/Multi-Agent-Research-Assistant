@@ -97,6 +97,9 @@ Copy `.env.example` to `.env` and fill in:
 | `GROQ_FAST_MODEL` / `GROQ_SMART_MODEL` | optional | Override the Groq models (defaults: `openai/gpt-oss-20b` / `openai/gpt-oss-120b`) |
 | `ALLOWED_ORIGINS` | optional | Sites allowed to call the API from another domain (comma-separated). Defaults to `https://dounia4112.github.io` |
 | `RATE_LIMIT_RUNS` / `RATE_LIMIT_WINDOW_SECONDS` | optional | Per-visitor rate limit (default 5 runs / 10 min) |
+| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | optional | Trace every run in [Langfuse](https://langfuse.com) (see [Observability](#-observability)) |
+| `LANGFUSE_BASE_URL` | optional | Langfuse region or self-hosted URL (default `https://cloud.langfuse.com`) |
+| `LANGFUSE_TRACING_ENVIRONMENT` | optional | Separates traces by environment, e.g. `development` / `production` |
 
 ### 3. Run
 
@@ -134,6 +137,28 @@ pytest
 
 ---
 
+## 🔭 Observability
+
+Every run can be traced in [Langfuse](https://langfuse.com). Set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` (free on [Langfuse Cloud](https://cloud.langfuse.com), or [self-host it](https://langfuse.com/self-hosting)). Without them, tracing is off and nothing changes.
+
+Each research run becomes **one trace** named `research`:
+
+| What | Where in Langfuse |
+|---|---|
+| Each agent step (planner, each search, synthesizer, each writer / grader pass) | A span with the step's input and output state |
+| Each supervisor routing decision | A `supervisor_router` span, so you can see why the graph went where it did |
+| Each LLM call | A generation with model, prompt, response, token usage and latency |
+| Which frontend started the run | Trace tag: `api`, `streamlit` or `cli` |
+| Grader verdict | Scores: `grade` (pass / needs_revision), `grader_score` (1–10) and `revisions` |
+
+So you can answer questions like *which agent takes the most time or tokens*, *how often the grader asks for a revision*, and *whether a prompt change moved the average score*.
+
+> Langfuse computes cost from its model price list. If the Groq models show tokens but no cost, add them under **Settings → Models** with Groq's per-token prices.
+
+The code is in [`observability.py`](observability.py): a LangChain `CallbackHandler` is passed to the LangGraph run, so every node and LLM call is traced without changing the agents.
+
+---
+
 ## ☁️ Deployment
 
 **Web app on Render** — `render.yaml` is a ready-made blueprint:
@@ -151,4 +176,5 @@ pytest
    GROQ_API_KEY = "..."
    TAVILY_API_KEY = "..."
    DATABASE_URL = "..."   # optional
+   LANGFUSE_PUBLIC_KEY = "..."   # optional, with LANGFUSE_SECRET_KEY and LANGFUSE_BASE_URL
    ```
