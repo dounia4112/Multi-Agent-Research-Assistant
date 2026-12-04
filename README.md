@@ -73,6 +73,8 @@ The two frontends connect to this pipeline differently:
 - **Streamlit** calls the graph directly in Python, streams agent updates live. Used for the hosted demo on Streamlit Share.
 - **FastAPI** exposes the same pipeline as a REST API with a `/research/stream` SSE endpoint, useful if you want to integrate the pipeline into another app or frontend.
 
+Whichever frontend starts a run, it can be traced end to end in **Langfuse**: every agent step, routing decision and LLM call, plus the grader's verdict as scores (see [Observability](#-observability)).
+
 ---
 
 ## 🚀 Getting Started
@@ -116,7 +118,7 @@ streamlit run frontend/streamlit.py
 
 ### 4. Test
 
-The tests replace Groq and Tavily with fakes, so they need no API keys:
+The tests replace Groq and Tavily with fakes, so they need no API keys. They also never send traces to Langfuse: any Langfuse keys are ignored, and the tracing test captures spans in memory.
 ```bash
 pip install -r requirements-dev.txt
 pytest
@@ -141,6 +143,21 @@ pytest
 
 Every run can be traced in [Langfuse](https://langfuse.com). Set `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` (free on [Langfuse Cloud](https://cloud.langfuse.com), or [self-host it](https://langfuse.com/self-hosting)). Without them, tracing is off and nothing changes.
 
+**Getting your keys**
+1. Sign in to [Langfuse Cloud](https://cloud.langfuse.com) (EU) or [us.cloud.langfuse.com](https://us.cloud.langfuse.com) (US), and create an organization and a project.
+2. In the project, open **Settings → API Keys → Create new API keys**.
+3. Copy the three values into `.env` (or your host's environment variables):
+
+| Langfuse shows | Variable |
+|---|---|
+| Public Key (`pk-lf-...`) | `LANGFUSE_PUBLIC_KEY` |
+| Secret Key (`sk-lf-...`) — shown only once | `LANGFUSE_SECRET_KEY` |
+| Host (your region, e.g. `https://cloud.langfuse.com`) | `LANGFUSE_BASE_URL` |
+
+Run one query and the trace appears under **Tracing** in Langfuse within a few seconds.
+
+**What gets traced**
+
 Each research run becomes **one trace** named `research`:
 
 | What | Where in Langfuse |
@@ -163,7 +180,7 @@ The code is in [`observability.py`](observability.py): a LangChain `CallbackHand
 
 **Web app on Render** — `render.yaml` is a ready-made blueprint:
 1. On Render, choose **New → Blueprint** and select this repository.
-2. Set `GROQ_API_KEY`, `TAVILY_API_KEY` and (optionally) `DATABASE_URL` when prompted. A free Postgres from [Neon](https://neon.tech) or [Supabase](https://supabase.com) works.
+2. Set `GROQ_API_KEY`, `TAVILY_API_KEY` and (optionally) `DATABASE_URL` when prompted. A free Postgres from [Neon](https://neon.tech) or [Supabase](https://supabase.com) works. Add `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` too if you want tracing.
 3. Render runs `uvicorn main:app --host 0.0.0.0 --port $PORT`; the API serves the web page itself, so there is nothing else to deploy.
    If you create the service manually instead of from the blueprint, use exactly this start command: the port must be `$PORT`, the variable Render provides.
 
