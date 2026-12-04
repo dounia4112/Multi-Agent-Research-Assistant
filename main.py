@@ -100,12 +100,13 @@ def finish(state) -> dict:
             "saved": run_id is not None}
 
 
-@app.get("/", include_in_schema=False)
+# HEAD too: Render and uptime monitors probe the root with HEAD requests
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def index():
     return FileResponse(INDEX_HTML)
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     status = {"status": "ok", "history_enabled": db.is_enabled(), "database_reachable": False}
     if db.is_enabled():

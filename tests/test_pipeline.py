@@ -202,3 +202,13 @@ def test_cors_allows_github_pages_only(monkeypatch):
     assert ok.status_code == 200
     assert ok.headers["access-control-allow-origin"] == "https://dounia4112.github.io"
     assert "access-control-allow-origin" not in bad.headers
+
+
+def test_head_requests_are_accepted(monkeypatch):
+    from fastapi.testclient import TestClient
+    import main
+
+    monkeypatch.setenv("DATABASE_URL", "")
+    with TestClient(main.app) as client:
+        assert client.head("/").status_code == 200
+        assert client.head("/health").status_code == 200
