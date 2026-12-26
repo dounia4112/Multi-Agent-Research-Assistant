@@ -1,0 +1,79 @@
+name: Evals
+
+# Runs the golden dataset through the real agents (searches replayed from evals/cassettes),
+# scores it with the LLM judge and fails if quality regressed against evals/baseline.
+#
+# Groq's free tier allows 100 requests per model per day, and one run uses most of that,
+# so this runs on demand and weekly rather than on every pull request:
+#   - before merging a prompt or model change: Actions → Evals → Run workflow (pick your branch)
+#   - weekly: catches model changes made through Render's environment variables, which
+#     never go through a pull request
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"     # Mondays 05:00 UTC
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Prefer a key from a separate Groq account, so evals never use up the live app's daily quota
+      GROQ_API_KEY: ${{ secrets.GROQ_EVAL_API_KEY || secrets.GROQ_API_KEY }}
+      # Set these as repository variables (Settings → Secrets and variables → Actions → Variables)
+      # to the same values as production. Unset means the defaults in agents/models.py.
+      GROQ_FAST_MODEL: ${{ vars.GROQ_FAST_MODEL }}
+      GROQ_SMART_MODEL: ${{ vars.GROQ_SMART_MODEL }}
+      EVAL_JUDGE_MODEL: ${{ vars.EVAL_JUDGE_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide whether evals can run
+        id: gate
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::warning::No Groq key: add a GROQ_EVAL_API_KEY (or GROQ_API_KEY) repository secret. Evals were skipped."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif ! ls evals/cassettes/*.json >/dev/null 2>&1; then
+            echo "::warning::No recorded searches yet. Run 'python -m evals.run --record --update-baseline' locally and commit evals/cassettes and evals/baseline."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r requirements-dev.txt
+
+      # Judge answers are cached by (model, prompt): unchanged reports are not judged twice
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: evals/.cache
+          key: judge-cache-${{ github.run_id }}
+          restore-keys: judge-cache-
+
+      - name: Check the judge still agrees with human labels
+        if: steps.gate.outputs.run == 'true' && hashFiles('evals/calibration.json') != ''
+        run: python -m evals.calibrate --check
+
+      - name: Run evals and compare with the baseline
+        if: steps.gate.outputs.run == 'true'
+        run: python -m evals.run --out evals/runs/ci
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.run == 'true'
+        with:
+          name: eval-results
+          path: evals/runs/ci
+          if-no-files-found: ignore

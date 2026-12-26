@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Eval harness: per-run output and judge-call cache
+evals/runs/
+evals/.cache/

@@ -1,0 +1,146 @@
+{
+  "case_id": "intermittent-fasting",
+  "recorded_at": "2026-12-16",
+  "searches": {
+    "intermittent fasting weight loss randomized controlled trials meta-analysis": {
+      "results": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37248144",
+          "title": "Effectiveness of intermittent fasting for weight loss in individuals with obesity: A meta-analysis of randomized controlled trials.",
+          "content": "# Aim\nTo assess whether intermittent fasting (IF) diets are associated with improvement in weight loss, metabolic parameters, and subjective well-being, in people with obesity.\n\n## Data Synthesis\n\nWe performed a Meta-analysis of Randomized Controlled Trials longer than 2 months, retrieved through an extensive search on MedLine, Cochrane CENTRAL Library, and Embase online databases, comparing weight loss with IF diets and control diets in people with Body Mass index (BMI) > 30 kg/m2. [...] We retrieved 9 trials, enrolling 540 patients. IF was not associated with a significantly greater reduction of body weight or BMI at any time point with respect to controls or in respect to continuous restricted diets, with low-to moderate quality of evidence; no significant difference in efficacy between alternate day fasting and time restricted eating was found. [...] Data on psychological parameters and overall well-being were insufficient to perform a formal meta-analysis, whereas a qualitative synthesis did not show any difference between IF and controls.\n\n## Conclusions\n\nIF is not associated with greater or lesser weight loss than non-intermittent fasting diets. Further data on psychological parameters and overall well-being are needed to properly assess the role of IF diets in the management of obesity."
+        },
+        {
+          "url": "https://journal.abhinaya.co.id/index.php/jphn/article/view/371",
+          "title": "Long-Term Effects of Intermittent Fasting on Weight Loss and Body-Weight Maintenance in Adults With Overweight and Obesity: A Systematic Review and Meta-Analysis of Randomized Controlled Trials and Prospective Studies With 12-Month or Longer Follow-Up | Journal of Public Health and Nursing",
+          "content": "# Abstract\nRandomized controlled trials and eligible prospective long-term follow-up studies involving adults aged 18 years or older with overweight or obesity were included. Interventions comprised alternate-day fasting, intermittent energy restriction, 5:2 and 4:3 regimens, and time-restricted eating. The primary outcome was change in body weight at approximately 12 months. [...] Random-effects meta-analysis was used, with active calorie-restriction comparators analyzed separately from usual-care and passive controls. Risk of bias was assessed using Cochrane RoB 2.\n\nResults: Fifteen studies published between 2012 and 2026 were included, representing diverse fasting strategies, populations, and follow-up periods. Six randomized comparisons contributed directly to the primary comparator-restricted meta-analysis. [...] Intermittent fasting produced a small but statistically significant additional reduction in body weight compared with active calorie restriction, with a pooled mean difference of −1.17 kg (95% CI −2.24 to −0.10; I²=0%). Most individual trials showed no statistically significant superiority of intermittent fasting, while the 4:3 regimen produced the clearest advantage, with approximately 2.9 kg greater weight loss at 12 months."
+        }
+      ]
+    },
+    "mechanisms of intermittent fasting on adipose tissue metabolism": {
+      "results": [
+        {
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1964828/full",
+          "title": "Frontiers | Chrononutritional regulation of metabolic homeostasis: intermittent fasting through gut microbiota, circadian rhythms, and autophagy",
+          "content": "# 6 Mechanisms by which intermittent fasting dietary patterns improve glucose and lipid metabolism\n## 6.2 Circadian reprogramming of biological clock genes and gut microbiota rhythms\nEnhancing BAT activity and promoting the browning of WAT have therefore emerged as promising therapeutic strategies for obesity and metabolic disorders. In the context of IF, two conceptually distinct but potentially complementary thermogenic mechanisms have been identified: (1) fasting-induced WAT browning mediated by gut microbiota-derived SCFAs, and (2) feeding-induced (postprandial) BAT thermogenesis, which may be driven by enhanced leptin sensitivity and central neuroendocrine pathways. [...] Similar browning effects have been observed with Akkermansia muciniphila colonization in germ-free mice. These findings suggest that IF-mediated shifts in gut microbial composition and SCFA production can promote the conversion of white to beige adipocytes, thereby enhancing energy expenditure. However, it remains unclear whether this mechanism operates in humans, as direct evidence linking IF-induced microbiota changes to WAT browning in human adipose tissue is currently lacking. [...] Collectively, these findings raise the possibility that IF, by creating cycles of fasting and refeeding, may enhance leptin sensitivity and thereby potentiate postprandial BAT thermogenesis, contributing to improved energy balance beyond the energy deficit incurred during fasting alone.\n\nInhibition of Intestinal Lipid Absorption via the Gut Microbiota-PI3K/AKT Pathway. In addition to its thermogenic effects, IF modulates lipid metabolism through reduced intestinal lipid absorption."
+        },
+        {
+          "url": "https://www.nature.com/articles/s12276-021-00664-1",
+          "title": "Loss of Sirt6 in adipocytes impairs the ability of adipose tissue to adapt to intermittent fasting | Experimental & Molecular Medicine",
+          "content": "# Loss of Sirt6 in adipocytes impairs the ability of adipose tissue to adapt to intermittent fasting\n## Introduction\nThus, a shift from lipid storage to fat mobilization occurs during IF, and adipose tissue (AT) is the main driver organ responsible for generating fuel sources during fasting. With repeated cycles of fasting and refeeding, IF promotes AT remodeling, which triggers lipolysis, alters the accumulation of immune cells in white AT (WAT), browns white adipocytes, activates brown AT (BAT), and precipitates thermogenesis10,11,12,(#ref-CR13 \"Liu, B. et al."
+        }
+      ]
+    },
+    "long-term safety outcomes of intermittent fasting for weight loss": {
+      "results": [
+        {
+          "url": "https://www.contemporaryhealth.co.uk/obesity-care/intermittent-fasting-weight-loss-cochrane-review",
+          "title": "Intermittent Fasting Shows No Clear Weight Loss Benefit, Cochrane Review Finds",
+          "content": "# New Cochrane Review Finds Intermittent Fasting Offers No Clear Weight Loss Advantage\n- A major Cochrane review found intermittent fasting did not lead to clinically meaningful weight loss compared with standard dietary advice or no structured diet.\n- Evidence on safety and long-term outcomes remains limited due to small trials, inconsistent reporting, and short follow-up periods.\n- Experts caution against overinterpreting social media claims and emphasise the need for individualised, long-term approaches to weight management. [...] \n# Limited evidence on safety and long-term outcomes\nThe review also highlighted substantial limitations in the available evidence. Reporting of side effects varied widely between studies, and many trials were relatively small. Inconsistent data collection made it difficult to draw firm conclusions about safety or potential long-term effects.\n\nAs a result, the overall certainty of the evidence was judged to be limited. [...] “Intermittent fasting just doesn’t seem to work for overweight or obese adults trying to lose weight,” said Luis Garegnani, lead author of the review from the Universidad Hospital Italiano de Buenos Aires Cochrane Associate Centre."
+        },
+        {
+          "url": "https://www.droracle.ai/articles/361586/does-intermittent-fasting-have-a-greater-long-term-impact-on",
+          "title": "Does intermittent fasting have a greater long-term impact on weight loss and metabolic health compared to caloric restriction?",
+          "content": "# Intermittent Fasting vs. Caloric Restriction for Long-Term Impact\n## Comparative Effectiveness for Weight Loss\n### Long-Term Effects\n* Recent evidence indicates no superior long-term outcomes with intermittent fasting compared to caloric restriction 1\n* Long-term adherence to behavioral changes is often insufficient in both approaches, with maximal weight loss typically occurring at 6 months followed by gradual weight regain 2\n* Follow-up studies show a net weight loss of about 5% at 12-24 months for both approaches 2 [...] \n## Clinical Application Considerations\n### Potential Risks and Concerns\n* Long-term intermittent fasting regimens may potentially increase cardiovascular disease mortality risk according to some observational studies 6\n* Intermittent fasting may lead to loss of lean mass, circadian misalignment, and poor dietary choices associated with reward-based eating 6\n* Very low carbohydrate ketogenic diets lack sufficient evidence for efficacy and safety in individuals with metabolic dysfunction-associated steatotic liver disease 2"
+        }
+      ]
+    },
+    "comparison of intermittent fasting vs calorie restriction for weight loss": {
+      "results": [
+        {
+          "url": "https://consensus.app/search/intermittent-fasting-vs-calorie-restriction-for-we/XCqcOQfCR_m16eASypWWTw",
+          "title": "Intermittent fasting vs calorie restriction for weight loss (adults) - Consensus",
+          "content": "## Effectiveness for Weight Loss\n\n  Multiple systematic reviews and meta-analyses consistently find that IF and CR produce comparable weight loss in adults, with most studies showing no significant difference in total weight or body fat loss between the two methods 123568910+9 MORE. Some evidence suggests IF may offer a slight short-term advantage or improved fat loss in specific regimens, but these differences are generally small and not clinically significant 34101115."
+        },
+        {
+          "url": "https://ithy.com/article/intermittent-fasting-vs-calorie-restriction-elt4466n",
+          "title": "Intermittent Fasting vs. Calorie Restriction: Which Diet Reigns Supreme for Weight Loss in 2025? | Ithy",
+          "content": "# Head-to-Head Comparison: Effectiveness and Benefits\n## Weight Loss Showdown\n#### Adherence Factor\n\nThe structure of IF, allowing periods of normal eating, seems to be a key factor in its potential success. The DRIFT (Daily Caloric Restriction vs Intermittent Fasting Trial) indicated lower dropout rates in IF groups compared to CR groups (19% vs 30% over 12 months in one report). Many find it psychologically less demanding to restrict intake severely on only a few days rather than moderately every single day. [...] \n# Comparing the Diets: A Summary Table\nHere's a table summarizing the key comparative points based on the available evidence:\n| Factor | Intermittent Fasting (IF) | Daily Caloric Restriction (CR) |\n|---|---|---|\n| Primary Mechanism | Cycles of eating and fasting periods (time-based restriction) | Consistent reduction of daily calorie intake (quantity-based restriction) |\n| Weight Loss Efficacy (12mo Trial - 4:3 IF) | ~7.6% average loss (potentially higher due to adherence) | ~5.0% average loss | [...] \n# Frequently Asked Questions (FAQ)\n## Is intermittent fasting definitively better than calorie restriction for weight loss?\nRecent studies, especially those looking at 12-month outcomes with specific IF methods like the 4:3 regimen, suggest IF \\can lead to moderately greater weight loss than CR. However, this advantage might be largely due to better adherence and achieving a greater effective calorie deficit in practice. When total calories are perfectly matched (isocaloric studies), the difference often diminishes."
+        }
+      ]
+    },
+    "intermittent fasting weight loss randomized controlled trials": {
+      "results": [
+        {
+          "url": "https://healthyweightloss4u.com/blog/intermittent-fasting-vs-calorie-counting-what-trials-show",
+          "title": "Intermittent Fasting vs Calorie Counting: What Randomized Trials Show",
+          "content": "# Intermittent Fasting vs Calorie Counting: What Randomized Trials Show\nIn short\n\nIn randomized trials, intermittent fasting usually produces about the same weight loss as cutting calories every day. In a 12-month trial of 139 adults with obesity, an 8-hour eating window plus calorie limits lost 8.0 kg versus 6.3 kg with calorie limits alone, a gap that was not statistically significant (#src-1). A 2026 Cochrane review of 22 trials and 1,995 adults found little to no difference in weight loss versus standard dietary advice (#src-5). [...] \n\n## Key takeaways\n* In the 139-person NEJM trial, 8-hour time-restricted eating added to calorie limits did not beat calorie limits alone: net difference -1.8 kg at 12 months (95% CI -4.0 to 0.4) (#src-1).\n* In a 100-person, 1-year trial, alternate-day fasting lost 6.0% of body weight versus 5.3% for daily calorie restriction, and 38% of the fasting group dropped out versus 29% (#src-2). [...] \n* The 2026 Cochrane review of 22 trials (1,995 adults) found little to no difference in weight loss between intermittent fasting and traditional dietary advice across 21 studies (#src-5).\n* In the 12-week TREAT trial, time-restricted eating (noon to 8 p.m.) lost about 1.10 kg of lean mass in the in-person subset, and the authors urged caution about muscle (#src-3)."
+        },
+        {
+          "url": "https://sjhresearchafrica.org/index.php/public-html/article/view/2259",
+          "title": "Effectiveness of intermittent fasting for weight loss in obese individuals: A randomized controlled trial. | Student's Journal of Health Research Africa",
+          "content": "# Effectiveness of intermittent fasting for weight loss in obese individuals: A randomized controlled trial.\n## Abstract\nThe IF group followed a 16:8 fasting schedule, while the SCR group reduced daily caloric intake by approximately 20%. Anthropometric measurements (weight, BMI, waist circumference, body fat percentage) and biochemical parameters (fasting glucose and lipid profile) were recorded at baseline and at the end of the study. Adherence and tolerability were monitored throughout the trial. Statistical comparison between groups was performed, and significance was set at p &lt; 0.05.\n\nResults: [...] \nBaseline characteristics were similar across groups (Table 1). The IF group achieved greater weight loss (−4.1 ± 2.1 kg) compared to the SCR group (−2.7 ± 1.9 kg), with statistically significant differences (p=0.012). Reductions in BMI, waist circumference, and body fat percentage were also more pronounced in the IF group (Table 2). Improvements in fasting glucose (−7.2 ± 9.1 mg/dL vs. [...] −3.1 ± 8.7 mg/dL; p=0.041) and triglyceride levels (p=0.048) were observed with IF, while changes in total cholesterol and LDL-C were modest in both groups (Table 3). Adherence was satisfactory, and no serious adverse events occurred (Table 4).\n\nConclusion:  \nIntermittent fasting demonstrated superior benefits in weight reduction and selected metabolic markers compared to standard calorie restriction over eight weeks. It was well-tolerated and feasible for regular clinical practice."
+        }
+      ]
+    },
+    "meta-analysis intermittent fasting weight loss outcomes": {
+      "results": [
+        {
+          "url": "https://www.medaptly.com/research/family-medicine/intermittent-fasting-weight-loss",
+          "title": "Intermittent Fasting for Weight Loss: Robust Effects on 4 Outcomes",
+          "content": "# Intermittent Fasting for Weight Loss: A Clinical Evidence Review\n## One-Minute Takeaway on Intermittent Fasting for Weight Loss\n- Across a network meta-analysis of roughly 99 randomized trials, intermittent fasting for weight loss produced weight reductions broadly comparable to continuous calorie restriction, with only modest differences between approaches.\n- Alternate-day and 4:3 fasting protocols showed the largest signals, including a landmark 12-month trial reporting a mean advantage of about 2.9 kg over daily calorie restriction. [...] \n## Evidence Reviewed\n| Source (first author, year) | Design | n | Comparison | Principal finding |\n|---|---|---|---|---|\n| Cioffi 2018 / Enriquez 2021 | Meta-analyses | NR | IF vs CER | Comparable anthropometric and lipid changes |\n| Zhang 2022 (Nutrients) | Meta-analysis | NR | IF vs continuous restriction | Small weight advantage for IF; no BMI difference |\n| Chen 2024 (BMC Med) | Umbrella review + NMA | 9,846 | TRE, ADF, 5:2 vs CER vs usual diet | All IF forms reduced weight vs usual diet | [...] \n\n# Key Findings on Intermittent Fasting for Weight Loss, Synthesised by Theme\n## Fasting and daily restriction produce broadly similar weight loss\nThe dominant signal across the literature is equivalence. The 2025 BMJ network meta-analysis, pooling roughly 99 randomized trials, concluded that intermittent fasting strategies offer benefits similar to continuous energy restriction for weight loss, with moderate certainty for the main comparisons."
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37248144",
+          "title": "Effectiveness of intermittent fasting for weight loss in individuals with obesity: A meta-analysis of randomized controlled trials.",
+          "content": "# Aim\nTo assess whether intermittent fasting (IF) diets are associated with improvement in weight loss, metabolic parameters, and subjective well-being, in people with obesity.\n\n## Data Synthesis\n\nWe performed a Meta-analysis of Randomized Controlled Trials longer than 2 months, retrieved through an extensive search on MedLine, Cochrane CENTRAL Library, and Embase online databases, comparing weight loss with IF diets and control diets in people with Body Mass index (BMI) > 30 kg/m2. [...] We retrieved 9 trials, enrolling 540 patients. IF was not associated with a significantly greater reduction of body weight or BMI at any time point with respect to controls or in respect to continuous restricted diets, with low-to moderate quality of evidence; no significant difference in efficacy between alternate day fasting and time restricted eating was found. [...] Data on psychological parameters and overall well-being were insufficient to perform a formal meta-analysis, whereas a qualitative synthesis did not show any difference between IF and controls.\n\n## Conclusions\n\nIF is not associated with greater or lesser weight loss than non-intermittent fasting diets. Further data on psychological parameters and overall well-being are needed to properly assess the role of IF diets in the management of obesity."
+        }
+      ]
+    },
+    "mechanisms of intermittent fasting on adiposity": {
+      "results": [
+        {
+          "url": "https://journals.physiology.org/doi/pdf/10.1152/physiol.00030.2019",
+          "title": "Intermittent Fasting: Physiological Implications on Outcomes in Mice and Men",
+          "content": "# Effects of Intermittent Fasting on Energy Metabolism\nThese studies suggest that not only the caloric amount, but modulation of the eating pattern itself alters whole-body metabolism through induction of WAT thermogenesis and reduction in adiposity. Moreover, IF upregulates CDC-like kinase 2 (CLK2) in brown adipose tissue (BAT) in postprandial con-ditions to stimulate Ucp1 expression, thereby en-hancing diet-induced thermogenesis (38). [...] Last, IF was shown to be associated with modulations in various adipokines, including increases in adi-ponectin and neuregulin 4 (Nrg4), and reductions in leptin and resistin (45), all of which may be associated with metabolic improvements in vari-ous other tissues. In genetically obese mice ( ob/ob ,leptin-deficient mice), a study has demonstrated that 60% CR led to reduced body weight, improved adipose thermogenesis, and enhanced insulin sensi-tivity (21)."
+        },
+        {
+          "url": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1393292/full",
+          "title": "Frontiers | The effect of intermittent fasting on microbiota as a therapeutic approach in obesity",
+          "content": "# Introduction\n## Intermittent fasting\nThis evolutionary trigger shifts metabolism from lipid/cholesterol synthesis and fat storage to fat mobilization through fatty acid oxidation and the production of fatty acid-derived ketones, preserving muscle mass and function (, ).\n\nIF also increases the synthesis of adiponectin, a hormone that regulates glucose and breaks down fatty acids. Furthermore, IF induces cellular and mitochondrial changes, increasing mitochondrial performance and effic"
+        }
+      ]
+    },
+    "long-term safety intermittent fasting weight loss": {
+      "results": [
+        {
+          "url": "https://www.kauveryhospital.com/blog/lifestyle/the-risks-of-long-term-intermittent-fasting/print",
+          "title": "Can Intermittent Fasting Be Harmful Over Time? - Long-Term Risks You Should KnowKauvery Blog",
+          "content": "# The Risks of Long-term Intermittent Fasting\n## Summary\nIF may be effective as a short-term weight loss tool, but it is not suitable for everyone. People with chronic conditions, children, teenagers, and those with a history of eating disorders should avoid it. Consulting a family doctor before starting is essential. [...] \n## Is Intermittent Fasting a Good Long-Term Strategy?\nHowever, problems arise when IF is practised long term:\n* Intermittent fasting is essentially a form of controlled stress. Under optimal conditions, it may provide benefits, but it can just as easily tip into harm if health, nutrition, or mental state changes.\n* A healthier approach may be to practise IF for a limited period (3–6 months) and then return to a longer eating window, maintaining weight through balanced nutrition and exercise. [...] \n## Frequently Asked Questions\nLong-term intermittent fasting is not safe for everyone. While short-term fasting may support weight loss, prolonged fasting may increase the risk of nutrient deficiencies, hormonal imbalance, and heart complications. Medical supervision is strongly recommended.\n\nWhat are the health risks of practicing intermittent fasting for years?"
+        },
+        {
+          "url": "https://www.contemporaryhealth.co.uk/obesity-care/intermittent-fasting-weight-loss-cochrane-review",
+          "title": "Intermittent Fasting Shows No Clear Weight Loss Benefit, Cochrane Review Finds",
+          "content": "# New Cochrane Review Finds Intermittent Fasting Offers No Clear Weight Loss Advantage\n- A major Cochrane review found intermittent fasting did not lead to clinically meaningful weight loss compared with standard dietary advice or no structured diet.\n- Evidence on safety and long-term outcomes remains limited due to small trials, inconsistent reporting, and short follow-up periods.\n- Experts caution against overinterpreting social media claims and emphasise the need for individualised, long-term approaches to weight management. [...] \n# Limited evidence on safety and long-term outcomes\nThe review also highlighted substantial limitations in the available evidence. Reporting of side effects varied widely between studies, and many trials were relatively small. Inconsistent data collection made it difficult to draw firm conclusions about safety or potential long-term effects.\n\nAs a result, the overall certainty of the evidence was judged to be limited. [...] “Intermittent fasting just doesn’t seem to work for overweight or obese adults trying to lose weight,” said Luis Garegnani, lead author of the review from the Universidad Hospital Italiano de Buenos Aires Cochrane Associate Centre."
+        }
+      ]
+    },
+    "meta-analysis intermittent fasting weight loss": {
+      "results": [
+        {
+          "url": "https://fasting.com/intermittent-fasting/what-is-intermittent-fasting",
+          "title": "What Is Intermittent Fasting? Types, Evidence | fasting.com",
+          "content": "# What Is Intermittent Fasting?\n## How does intermittent fasting work?\nA 2025 network meta-analysis concluded that the current evidence \"provides some indication that intermittent fasting diets have similar benefits to continuous energy restriction for weight loss and cardiometabolic risk factors\" (Semnani-Azad et al., 2025) [\\[6\\]](#ref-6). In a subgroup analysis, the 2026 analysis also found that the weight-loss effects of intermittent fasting, but not of continuous energy restriction, \"experienced rebound after 12 weeks\" (Wu et al., 2026) [\\[4\\]](#ref-4). [...] \n## Does intermittent fasting work for weight loss?\nIn a 2025 network meta-analysis, every intermittent fasting strategy and continuous energy restriction reduced body weight compared with an unrestricted diet. Alternate-day fasting was the only strategy that did better than continuous energy restriction (-1.29 kg, 95% CI -1.99 to -0.59, moderate certainty), and in trials of 24 weeks or longer the benefit appeared only against an unrestricted diet (Semnani-Azad et al., 2025) [\\[6\\]](#ref-6)."
+        },
+        {
+          "url": "https://www.researchgate.net/publication/365249018_A_meta-analysis_comparing_the_effectiveness_of_alternate_day_fasting_the_52_diet_and_time-restricted_eating_for_weight_loss",
+          "title": "A meta‐analysis comparing the effectiveness of alternate day fasting, the 5:2 diet, and time‐restricted...",
+          "content": "Results The exploratory random effects network analysis of 24 RCTs (n = 1768) ranked ADF as the most effective, followed by CER and TRE. The meta‐analysis showed that IF regimens resulted in similar weight loss to CER (mean difference 0.26 kg, 95% CI: –0.31 to 0.84; p = 0.37). Compliance was generally high (>80%) in trials shorter than 3 months. Conclusions The present meta‐analysis concludes that IF is comparable to CER and a promising alternative for weight loss."
+        }
+      ]
+    },
+    "mechanisms of intermittent fasting for fat loss": {
+      "results": [
+        {
+          "url": "https://medium.com@medium.com/@pharlycrew/the-role-of-intermittent-fasting-in-metabolic-health-and-weight-loss-d67d65050060",
+          "title": "Medium",
+          "content": "# The Role of Intermittent Fasting in Metabolic Health and Weight Loss\n## Mechanisms of Intermittent Fasting\n### Metabolic Switch and Ketogenesis:\nOne of the primary mechanisms of IF is the metabolic switch from glucose to fat metabolism. During fasting periods, glycogen stores in the liver are depleted, leading to increased lipolysis and the production of ketone bodies, which serve as alternative energy sources (Anton et al., 2018). This shift enhances fat oxidation and reduces fat mass, contributing to weight loss (Varady & Hellerstein, 2007)."
+        },
+        {
+          "url": "https://www.mealprep.com.au/guides/intermittent-fasting-and-weight-loss",
+          "title": "Intermittent Fasting And Weight Loss | MealPrep",
+          "content": "# How Does Intermittent Fasting Encourage Weight Loss?\n2. Intermittent fasting trains your body to become efficient at fat burning. As you fast, your insulin levels decrease and fat stored in your liver is released for fuel. Instead of relying on a consistent food supply, your excess fat becomes your body’s primary energy foods. This stimulates ketone production and your body enters a state of ketosis, similar to that experienced on a keto diet. You also have much better blood sugar control and won’t experience the energy dips and sugar cravings as [...] a result.\n3. Changes in other hormones occur when you fast which increases your body’s ability to burn fat. Levels of human growth hormone rise dramatically in a fasted state which can lead to greater fat loss and encourage muscle gain. Your nervous system will also release more noradrenaline in response to the fast. This can help break down body fat into fatty acids that can be burned for energy."
+        }
+      ]
+    }
+  }
+}

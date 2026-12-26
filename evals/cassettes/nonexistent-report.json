@@ -1,0 +1,104 @@
+{
+  "case_id": "nonexistent-report",
+  "recorded_at": "2026-12-14",
+  "searches": {
+    "Zorblax Institute 2019 report quantum basket weaving conclusion": {
+      "results": [
+        {
+          "url": "https://arxiv.org/html/2607.14518",
+          "title": "Structure-Aware Variational State Preparation for Quantum Basket Option Pricing",
+          "content": "    1. 4.1 Basket-CDF depth estimate\n    2. 4.2 Summary of depth regimes\n06. 5 Numerical Results\n    1. 5.1 Latent-register Basket-CDF loader in correlated regimes\n07. 6 Discussion and Conclusion\n08. 7 Software Environment\n09. 8 Market-sector-style Correlation Structure\n10. 9 TT-informed State Preparation in the Independent Case\n11. 10 Additional Numerical Results\n12. 11 Empirical-scenario Robustness\n13. References [...] \n# Structure-Aware Variational State Preparation for Quantum Basket Option Pricing\nIn the independent regime, TT ranks remove unnecessary entangling links from a hardware-efficient ansatz. In correlated basket settings, we instead prepare asset-wise marginals locally and train a compact latent block to match the basket cumulative distribution function. The Basket-CDF objective targets the basket pushforward distribution rather than the full joint state, directly aligning state preparation with basket-dependent payoffs. [...] Numerical experiments show that the proposed circuits replace the exponential state-preparation depth scaling of exact amplitude loading with linear scaling, while maintaining low-percent basket-pricing errors. Additional sampling-based training experiments and an end-to-end QAE integration study support compatibility with sample-estimated training and standard QAE-based pricing workflows."
+        },
+        {
+          "url": "https://www.science-uncovered.com/the-ancient-weaving-pattern",
+          "title": "A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research - Science Uncovered",
+          "content": "# A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research\nThe materials are called kagome metals. Kagome is a Japanese word referring to an interlocking pattern of triangles and hexagons traditionally woven into bamboo baskets. When atoms inside a metal are arranged in that same geometry, something unexpected happens. The electrons stop behaving like electrons in ordinary metals and start doing things that physicists are still struggling to fully explain. [...] \n## What these materials actually do\nNone of these effects is minor on its own. Seeing all of them arise from the same underlying geometry is what has made the field so compelling to physicists.\n\n## The pressure experiment\n\nThe second study, conducted by researchers from Europe and Japan, took a kagome superconductor called LaRu3Si2 and squeezed it to about 6,000 times atmospheric pressure. That sounds extreme but is relatively modest by the standards of materials physics. [...] The results were significant. Under pressure, the temperature at which the material became superconducting increased, and its magnetic response strengthened sharply. More importantly, both effects changed in predictable, controllable ways as pressure was applied."
+        }
+      ]
+    },
+    "Zorblax Institute 2019 quantum basket weaving findings": {
+      "results": [
+        {
+          "url": "https://theconversation.com/woven-baskets-arent-just-aesthetically-pleasing-materials-science-research-finds-theyre-sturdier-and-more-resilient-than-stiff-containers-265567",
+          "title": "Woven baskets aren’t just aesthetically pleasing – materials science research finds they’re sturdier and more resilient than stiff containers",
+          "content": "# Testing woven baskets\nThis geometric benefit is a direct motivation for basket weaving, but in our study published in August 2025 in Physical Review Research, we wanted to find out whether basket weaving can provide more than aesthetic value in modern science and engineering.\n\nIn our experiment, we compared woven and nonwoven containers that had the same overall shape and were fabricated using the same amount and type of materials. [...] The “ribbons” we used were 10 millimeters wide and two-tenths of a millimeter thick. They were always woven in the same over/under/over/under pattern. We wove baskets from the flat ribbons and then created models using 3D scans of these woven containers that helped us examine the underlying similarities and differences between the woven and continuous structures. [...] \n# Basket-weaving research and applications\nIn another relevant study, researchers built algorithms that optimized the size, shape and curvature of ribbons, then used those ribbons to weave together a geometrically sophisticated structure.\n\nOur new work and these other teams’ work is putting a modern spin on technology that has likely been around since the dawn of humanity."
+        },
+        {
+          "url": "https://dreampedia.net/wiki/zorblax-institute?from=temporal-feedback-loops",
+          "title": "Zorblax Institute - Dreampedia",
+          "content": "Dreampedia Read it into existence\n\n# Zorblax Institute\n\nZorblax Institute\n\nZorblax Institute\n\nZorblax Institute is an interdimensional university specializing in the study of Mnemonic Fields, Chrono‑Phantom Cartography, and the Aeon Loom of the Dreamweaver Guild. [...] \n## History\nEarly funding was provided by the Dreamweaver Guild following the publication of Echoes of the Lumen Archive (Zorblax, 1847), which introduced the concept of Mnemic Resonance. During the Great Lattice Recalibration of 1859, the institute constructed the Memory Lattice Hall, a resonant chamber designed to amplify the ambient Dreamspire Frequencies for experimental purposes. [...] By the late nineteenth century, Zorblax Institute had become the primary training ground for the Aeon Weavers and the Temporal Weavers' Guild, cementing its reputation as the cradle of mnemonic engineering.\n\n## Campus\n\nThe campus sprawls across five interconnected terraces of translucent quartz, each terrace dedicated to a distinct field of study."
+        }
+      ]
+    },
+    "Zorblax Institute 2019 report on quantum basket weaving": {
+      "results": [
+        {
+          "url": "https://dreampedia.net/wiki/zorblax-institute?from=temporal-feedback-loops",
+          "title": "Zorblax Institute - Dreampedia",
+          "content": "Dreampedia Read it into existence\n\n# Zorblax Institute\n\nZorblax Institute\n\nZorblax Institute\n\nZorblax Institute is an interdimensional university specializing in the study of Mnemonic Fields, Chrono‑Phantom Cartography, and the Aeon Loom of the Dreamweaver Guild. [...] \n## History\nEarly funding was provided by the Dreamweaver Guild following the publication of Echoes of the Lumen Archive (Zorblax, 1847), which introduced the concept of Mnemic Resonance. During the Great Lattice Recalibration of 1859, the institute constructed the Memory Lattice Hall, a resonant chamber designed to amplify the ambient Dreamspire Frequencies for experimental purposes. [...] By the late nineteenth century, Zorblax Institute had become the primary training ground for the Aeon Weavers and the Temporal Weavers' Guild, cementing its reputation as the cradle of mnemonic engineering.\n\n## Campus\n\nThe campus sprawls across five interconnected terraces of translucent quartz, each terrace dedicated to a distinct field of study."
+        },
+        {
+          "url": "https://www.chinatalk.media/p/the-quantum-industrial-base",
+          "title": "Quantum 201",
+          "content": "# Should We Ban Chinese Components?\nIf you can balance these different priorities — using iteration speed as a proxy for staying innovative at every stage of a technology cycle — I think we’ll be in a good place. There are lots of different ways to skin a cat. We just have to be mindful of those trade-offs.\n\nConstanza Vidal Bustamante: Another key aspect, related to what we were just saying about how many layers down you go. A big point we make in the report is the category of specialized materials."
+        }
+      ]
+    },
+    "Zorblax Institute 2019 quantum basket weaving analysis": {
+      "results": [
+        {
+          "url": "https://dreampedia.net/wiki/zorblax-institute?from=temporal-feedback-loops",
+          "title": "Zorblax Institute - Dreampedia",
+          "content": "Dreampedia Read it into existence\n\n# Zorblax Institute\n\nZorblax Institute\n\nZorblax Institute\n\nZorblax Institute is an interdimensional university specializing in the study of Mnemonic Fields, Chrono‑Phantom Cartography, and the Aeon Loom of the Dreamweaver Guild. [...] \n## History\nEarly funding was provided by the Dreamweaver Guild following the publication of Echoes of the Lumen Archive (Zorblax, 1847), which introduced the concept of Mnemic Resonance. During the Great Lattice Recalibration of 1859, the institute constructed the Memory Lattice Hall, a resonant chamber designed to amplify the ambient Dreamspire Frequencies for experimental purposes. [...] By the late nineteenth century, Zorblax Institute had become the primary training ground for the Aeon Weavers and the Temporal Weavers' Guild, cementing its reputation as the cradle of mnemonic engineering.\n\n## Campus\n\nThe campus sprawls across five interconnected terraces of translucent quartz, each terrace dedicated to a distinct field of study."
+        },
+        {
+          "url": "https://www.txtilezine.com/en/the-weaving-of-intelligences-threads-algorithms-and-quantum-worlds",
+          "title": "THE WEAVING OF INTELLIGENCES: THREADS, ALGORITHMS, AND QUANTUM WORLDS - txtilezine",
+          "content": "# THE WEAVING OF INTELLIGENCES: THREADS, ALGORITHMS, AND QUANTUM WORLDS\nUnlike a bit (which can be 0 or 1), a qubit can be 0, 1, or a combination of both, thanks to quantum superposition, which allows it to exist in multiple states simultaneously. We might imagine the qubit as a thread that is not simply taut or slack but can exist in an intermediate state—a superposition of both conditions. It is as if the thread could be simultaneously tight and relaxed, just as a qubit can represent multiple possibilities at once. [...] This superposition of states allows the qubit to encode far more information than a classical bit. While the bit is limited to two distinct states, the qubit can explore a multiplicity of configurations—like a fabric enriched with new patterns as threads intertwine.\n\nWe might imagine a qubit like a coin that never lands solely on heads or tails, but exists in a state of continuous suspension between the two. [...] As in quantum computation—where multiple states can coexist through superposition—weaving offers a multiplicity of configurations, with each thread interaction altering the entire design. Thus, the art of weaving, with its logic of connection and transformation, resonates with the fundamental principles of computation, creating a link that transcends time and technology.\n\nIn the age of quantum computers, this reflection takes on new meanings."
+        }
+      ]
+    },
+    "Zorblax Institute 2019 quantum basket weaving summary": {
+      "results": [
+        {
+          "url": "https://www.youtube.com/watch?v=Y0mn7UBonSs",
+          "title": "Weaving baskets and braiding hair for quantum computing",
+          "content": "# Weaving baskets and braiding hair for quantum computing\n## Transcript\nHere's three identical bosons in a ket i put letters on each boson just so we can see where they move to, the letters are not real, these bosons are all identical. When we swap them around the kets are equal after every swap we just get back the same quantum state. [...] There is a deeper story here just like when we swap cherries around to make three plus five into five plus three we discovered a process. We can do the same here and study the process that swaps particles around. This process takes place in a three-dimensional world. Here we swap two fermions, if we do a swap swap one fermion goes all the way around the other one. We can see this more clearly if we follow one of the fermions the other guy just goes all the way around that's a swap swap. [...] This is an equation between processes not just an equation between kets. Here's a summary of what we found so far swapping identical bosons does nothing the kets always stay the same swapping identical fermions multiplies the ket by minus one. What happens when our particles live in only two dimensions? These particles are called anyons.\n\nI'm going to draw these in purple."
+        },
+        {
+          "url": "https://www.science-uncovered.com/the-ancient-weaving-pattern",
+          "title": "A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research - Science Uncovered",
+          "content": "# A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research\nThe materials are called kagome metals. Kagome is a Japanese word referring to an interlocking pattern of triangles and hexagons traditionally woven into bamboo baskets. When atoms inside a metal are arranged in that same geometry, something unexpected happens. The electrons stop behaving like electrons in ordinary metals and start doing things that physicists are still struggling to fully explain. [...] \n## What these materials actually do\nNone of these effects is minor on its own. Seeing all of them arise from the same underlying geometry is what has made the field so compelling to physicists.\n\n## The pressure experiment\n\nThe second study, conducted by researchers from Europe and Japan, took a kagome superconductor called LaRu3Si2 and squeezed it to about 6,000 times atmospheric pressure. That sounds extreme but is relatively modest by the standards of materials physics. [...] The results were significant. Under pressure, the temperature at which the material became superconducting increased, and its magnetic response strengthened sharply. More importantly, both effects changed in predictable, controllable ways as pressure was applied."
+        }
+      ]
+    },
+    "Zorblax Institute 2019 report quantum basket weaving summary": {
+      "results": [
+        {
+          "url": "https://www.science-uncovered.com/the-ancient-weaving-pattern",
+          "title": "A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research - Science Uncovered",
+          "content": "# A Japanese basket-weaving pattern is at the center of a breakthrough in quantum physics research\nThe materials are called kagome metals. Kagome is a Japanese word referring to an interlocking pattern of triangles and hexagons traditionally woven into bamboo baskets. When atoms inside a metal are arranged in that same geometry, something unexpected happens. The electrons stop behaving like electrons in ordinary metals and start doing things that physicists are still struggling to fully explain. [...] \n## What these materials actually do\nNone of these effects is minor on its own. Seeing all of them arise from the same underlying geometry is what has made the field so compelling to physicists.\n\n## The pressure experiment\n\nThe second study, conducted by researchers from Europe and Japan, took a kagome superconductor called LaRu3Si2 and squeezed it to about 6,000 times atmospheric pressure. That sounds extreme but is relatively modest by the standards of materials physics. [...] The results were significant. Under pressure, the temperature at which the material became superconducting increased, and its magnetic response strengthened sharply. More importantly, both effects changed in predictable, controllable ways as pressure was applied."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Y0mn7UBonSs",
+          "title": "Weaving baskets and braiding hair for quantum computing",
+          "content": "# Weaving baskets and braiding hair for quantum computing\n## Transcript\nHere's three identical bosons in a ket i put letters on each boson just so we can see where they move to, the letters are not real, these bosons are all identical. When we swap them around the kets are equal after every swap we just get back the same quantum state. [...] There is a deeper story here just like when we swap cherries around to make three plus five into five plus three we discovered a process. We can do the same here and study the process that swaps particles around. This process takes place in a three-dimensional world. Here we swap two fermions, if we do a swap swap one fermion goes all the way around the other one. We can see this more clearly if we follow one of the fermions the other guy just goes all the way around that's a swap swap. [...] This is an equation between processes not just an equation between kets. Here's a summary of what we found so far swapping identical bosons does nothing the kets always stay the same swapping identical fermions multiplies the ket by minus one. What happens when our particles live in only two dimensions? These particles are called anyons.\n\nI'm going to draw these in purple."
+        }
+      ]
+    },
+    "Zorblax Institute quantum basket weaving 2019 report": {
+      "results": [
+        {
+          "url": "https://dreampedia.net/wiki/zorblax-institute?from=temporal-feedback-loops",
+          "title": "Zorblax Institute - Dreampedia",
+          "content": "Dreampedia Read it into existence\n\n# Zorblax Institute\n\nZorblax Institute\n\nZorblax Institute\n\nZorblax Institute is an interdimensional university specializing in the study of Mnemonic Fields, Chrono‑Phantom Cartography, and the Aeon Loom of the Dreamweaver Guild. [...] \n## History\nEarly funding was provided by the Dreamweaver Guild following the publication of Echoes of the Lumen Archive (Zorblax, 1847), which introduced the concept of Mnemic Resonance. During the Great Lattice Recalibration of 1859, the institute constructed the Memory Lattice Hall, a resonant chamber designed to amplify the ambient Dreamspire Frequencies for experimental purposes. [...] By the late nineteenth century, Zorblax Institute had become the primary training ground for the Aeon Weavers and the Temporal Weavers' Guild, cementing its reputation as the cradle of mnemonic engineering.\n\n## Campus\n\nThe campus sprawls across five interconnected terraces of translucent quartz, each terrace dedicated to a distinct field of study."
+        },
+        {
+          "url": "https://www.media.mit.edu/publications/hybrid-basketry-interweaving-digital-practice-within-contemporary-craft",
+          "title": "Hybrid Basketry: Interweaving digital practice within contemporary craft. — MIT Media Lab",
+          "content": "# Hybrid Basketry: Interweaving digital practice within contemporary craft.\nAmit Zoran\n\n# Abstract\n\nContemporary 3D printing and traditional craft rarely meet in the same creation. They tend to live in different worlds. In this paper, the author argues for merging these two distinct traditions. To that end, he developed hybrid basketry, a medium where 3D-printed structures are shaped to allow the growth and development of hand-woven patterns. [...] While the 3D-printed plastic elements contribute the aesthetics of the digital curvatures and manifolds, the hand-woven reed, jute, and canvas fibers infuse the baskets with a unique organic appeal. The author discusses his motivation, describes the making process, and presents four hybrid baskets, integrating a deeper discussion on the place of craft and tradition within our contemporary approach to design and fabrication."
+        }
+      ]
+    }
+  }
+}

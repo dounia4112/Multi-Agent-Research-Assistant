@@ -1,0 +1,132 @@
+{
+  "case_id": "ev-lifecycle-emissions",
+  "recorded_at": "2026-12-16",
+  "searches": {
+    "Are electric cars better for the environment than petrol cars over their lifetime?": {
+      "results": [
+        {
+          "url": "https://www.motoringelectric.com/buying/electric-cars-better-environment",
+          "title": "Are electric cars really better for the environment?",
+          "content": "# What the experts say\nThey found that in 95 percent of the world, driving an electric car is better for the climate than a conventional petrol car. The study projects that within 30 years, every second car could be electric, helping to reduce worldwide CO2 emissions by up to 1.5 gigatons per year.\n\nIt also says that average lifetime emissions from electric cars are up to 70 percent lower than petrol cars in countries such as Sweden and France, where most electricity is sourced from renewable and nuclear energy. [...] This is a view shared by the European Environment Agency (EEA). In a report published in 2018, it concluded that electric cars emit less greenhouse gases and air pollutants over their entire life cycle than petrol and diesel cars.\n\nIndeed, using the current EU energy mix, the emissions of an electric car are between 17 percent and 30 percent lower than a petrol or diesel car. As the carbon intensity of the energy mix reduces, this could be cut by at least 73 percent within 30 years."
+        },
+        {
+          "url": "https://www.envynature.org/12-reasons-why-electric-cars-are-better-for-the-environment-than-petroleum-cars",
+          "title": "12 Reasons Why Electric Cars Are Better for the Environment Than Petroleum Cars | ENESI",
+          "content": "# 1. Zero Tailpipe Emissions:\nHere’s why: Once an EV is on the road, its emissions drop to almost zero, especially if charged with renewable energy. Gas cars, on the other hand, continue to emit CO2 and other pollutants every time they’re driven.\n\nStudies show that an average electric car produces about half the CO2 emissions of a gas car over its lifetime. And as renewable energy becomes more widespread, that number will only improve."
+        }
+      ]
+    },
+    "Life-cycle greenhouse gas emissions comparison electric vs petrol cars": {
+      "results": [
+        {
+          "url": "https://projetcelsius.com/en/blog/electric-vs-petrol-car-emissions",
+          "title": "Environmental impact of electric vehicles vs petrol cars",
+          "content": "In July 2025 the ICCT, the International Council on Clean Transportation, an independent transport research centre, compared the average cars sold in the European Union: over its life the electric car emits 63 gCO2e/km (grams of CO2 equivalent per kilometre), against 235 for a petrol car.\n\n#### Emissions of an average car over its whole life\n\nMedium-segment cars sold in the European Union in 2025, over 240,000 km. [...] \n# 1Which emits less over its whole life cycle?\n- A petrol car emits 235 gCO2e/km over its life, and a diesel car 234. Fuel, including its production, accounts for about 85% of this.\n- A non-plug-in hybrid emits 188 gCO2e/km, 20% less than a petrol car, thanks to lower fuel consumption.\n- A plug-in hybrid emits 163 gCO2e/km with real-world charging, 30% less than a petrol car.\n- An electric car emits 63 gCO2e/km with the European electricity expected from 2025 to 2044, and 52 on renewable electricity alone."
+        },
+        {
+          "url": "https://medium.com/@erofeev.yury/an-electric-cars-life-cycle-emissions-are-four-times-lower-than-those-of-a-petrol-car-a398b2f017a6",
+          "title": "Medium",
+          "content": "# An electric car’s life cycle emissions are four times lower than those of a petrol car\nThe lifecycle emissions of electric vehicles (BEVs) in the European Union are estimated to be 73% lower than those of petrol cars.\n\nAs shown in the graph, the lifecycle greenhouse gas emissions of BEVs are 63 grams CO2e/km (calculated based on the projected average EU electricity mix for 2025–2044).\n\nThis is 73% lower than the emissions of petrol cars running on a blend of petrol and ethanol (up to 7%), estimated at 235 g CO2e/km. [...] While BEVs are estimated to have around 40% higher production emissions than petrol cars due to emissions from battery production, these “extra” emissions are more than offset after around 17,000 km of driving, or within the first year or two.\n\nCompared to the 2021 ICCT study, BEV lifecycle emissions were found to be 24% lower, driven by the ongoing decarbonisation of the EU electricity sector. [...] Using only renewable electricity, the estimated BEV emissions are 52 g CO2e/km, which is 78% lower than…"
+        }
+      ]
+    },
+    "Electric vehicle battery production environmental impact": {
+      "results": [
+        {
+          "url": "https://felss.com/en/blog/understanding-the-electric-vehicle-ecological-impact",
+          "title": "Understanding the Electric Vehicle Ecological Impact",
+          "content": "# Understanding the Electric Vehicle Ecological Impact\n## The Electric Vehicle Ecological Impact: Production and Resource Extraction\nIn addition to raw material extraction, the manufacturing of EV batteries is energy-intensive. Studies show that producing an electric vehicle battery can generate between 150 to 200 kilograms of CO2 per kilowatt-hour of battery capacity. For a typical 60 kWh battery, this translates to approximately 9 to 12 tons of CO2 emissions during production alone.\n\nLithium mining site showing environmental disruption"
+        },
+        {
+          "url": "https://patentpc.com/blog/the-environmental-impact-of-battery-production-carbon-emissions-and-sustainability-stats",
+          "title": "The Environmental Impact of Battery Production: Carbon Emissions and Sustainability Stats | PatentPC",
+          "content": "# 1. Battery production accounts for approximately 40-60 kg of CO₂ per kWh of battery capacity\nEvery kilowatt-hour of battery capacity produced generates between 40 and 60 kilograms of carbon dioxide emissions. This means that a 100 kWh battery, like the one in a Tesla Model S, could be responsible for up to 6 tons of CO₂ before the car even hits the road. [...] \n# 3. Battery production can contribute up to 40% of the total carbon footprint of an electric vehicle (EV)\nWhile EVs produce zero emissions on the road, their environmental impact starts long before they’re driven. Almost half of an EV’s total emissions come from battery production. This means that even before an electric vehicle replaces a gas-powered car, it has already left a considerable carbon footprint. [...] One way to address this is by developing batteries with lower carbon intensity. Advances in solid-state batteries and lithium iron phosphate (LFP) technology offer promising alternatives.\n\nCar manufacturers should focus on improving efficiency in production, and consumers should consider purchasing EVs from brands that prioritize sustainable battery sourcing."
+        }
+      ]
+    },
+    "Fuel production and distribution emissions for gasoline vehicles": {
+      "results": [
+        {
+          "url": "https://climatechange.academy/mitigation-adaptation-to-climate-change/auto-efficiency-vehicle-life-cycle-ghg",
+          "title": "Auto Efficiency: How Vehicle Life Cycles Impact GHG Emissions • Climate Change Academy",
+          "content": "# GHG emissions breakdown for conventional vehicles\nUnderstanding where emissions originate is essential for developing effective reduction strategies. For a typical gasoline-powered vehicle in the United States, emissions are distributed across three primary categories: tailpipe emissions during operation, upstream fuel production emissions, and vehicle manufacturing emissions. [...] \n## Fuel production emissions\nBefore gasoline ever reaches your tank, significant emissions occur during its production and distribution. These upstream emissions include oil extraction, transportation to refineries, refining processes, and distribution to service stations. According to the Congressional Budget Office, producing and distributing motor fuel creates greenhouse gas emissions that add roughly 30 percent to the emissions released from burning the fuel. [...] The extraction process involves drilling, pumping, and initial processing at wellheads. Transportation occurs via pipelines, tankers, and trucks. Refining converts crude oil into usable gasoline, a process that requires substantial energy input. Finally, distribution networks move the finished product to thousands of retail locations across the country."
+        },
+        {
+          "url": "https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle#:~:text=typical%20passenger%20vehicle%3F-,A%20typical%20passenger%20vehicle%20emits%20about%204.6%20metric%20tons%20of,8%2C887%2",
+          "title": "Greenhouse Gas Emissions from a Typical Passenger Vehicle | US EPA",
+          "content": "# Greenhouse Gas Emissions from a Typical Passenger Vehicle\n  - Driving gasoline vehicles results in tailpipe GHG emissions. Producing and distributing the gasoline used to power your vehicle also creates GHGs. For example, the production of gasoline requires extracting oil from the ground, transporting it to a refinery, refining the oil into gasoline, and transporting the gasoline to service stations. Each of these steps can produce additional GHGs."
+        }
+      ]
+    },
+    "Electricity generation mix impact on EV emissions": {
+      "results": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11705307",
+          "title": "Remarkable results of energy consumption and CO2 emissions for gasoline and electric powered vehicle",
+          "content": "# Remarkable results of energy consumption and CO2 emissions for gasoline and electric powered vehicle\n## Introduction\nWoo et al. stated that the emissions from EVs are significantly influenced by the composition of a country's electricity generation mix. When a substantial reliance on fossil fuels exists in the electricity generation mix, the greenhouse gas emissions produced by EVs tend to be higher when compared to conventional ICEVs. 21 Michealides analyzed the energy needed for EV propulsion and the energy/exergy trade-offs between hydrocarbons and electricity through thermodynamic analysis."
+        },
+        {
+          "url": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2023/05/2023_Spatiotemporal_Operational_Emissions_Associated_with_L-MHD_Transportation_Electrification_ARCHIVE.pdf",
+          "title": "https://overbye.engr.tamu.edu/wp-content/uploads/sites/146/2023/05/2023_Spatiotemporal_Operational_Emissions_Associated_with_L-MHD_Transportation_Electrification_ARCHIVE.pdf",
+          "content": "In , the authors analyzed the extent to which the lowering greenhouse gas emissions associated with EVs differs among 70 countries in the world, in relation to their domestic electricity generation mix and concluded that countries with a high percentage of fossil fuels in their electricity generation mix have higher greenhouse gas emissions for EVs, and even for some of these countries, EVs were associated with more greenhouse gas emissions than ICEs."
+        }
+      ]
+    },
+    "life cycle greenhouse gas emissions comparison electric vs petrol cars": {
+      "results": [
+        {
+          "url": "https://projetcelsius.com/en/blog/electric-vs-petrol-car-emissions",
+          "title": "Environmental impact of electric vehicles vs petrol cars",
+          "content": "In France, about 70 gCO2e/km for an electric compact car, from ADEME's chart, which counts the battery at 140 kgCO2e per kWh against 72.8 for the ICCT. On renewable electricity alone, the ICCT counts 52 gCO2e/km.\n\nThe electric car emits 73 % less than a petrol car over its life. Its manufacturing emits more, because of the battery, and its electricity 12 times less than fuel. [...] \n# 1Which emits less over its whole life cycle?\n- A petrol car emits 235 gCO2e/km over its life, and a diesel car 234. Fuel, including its production, accounts for about 85% of this.\n- A non-plug-in hybrid emits 188 gCO2e/km, 20% less than a petrol car, thanks to lower fuel consumption.\n- A plug-in hybrid emits 163 gCO2e/km with real-world charging, 30% less than a petrol car.\n- An electric car emits 63 gCO2e/km with the European electricity expected from 2025 to 2044, and 52 on renewable electricity alone."
+        },
+        {
+          "url": "https://medium.com/@erofeev.yury/an-electric-cars-life-cycle-emissions-are-four-times-lower-than-those-of-a-petrol-car-a398b2f017a6",
+          "title": "Medium",
+          "content": "# An electric car’s life cycle emissions are four times lower than those of a petrol car\nThe lifecycle emissions of electric vehicles (BEVs) in the European Union are estimated to be 73% lower than those of petrol cars.\n\nAs shown in the graph, the lifecycle greenhouse gas emissions of BEVs are 63 grams CO2e/km (calculated based on the projected average EU electricity mix for 2025–2044).\n\nThis is 73% lower than the emissions of petrol cars running on a blend of petrol and ethanol (up to 7%), estimated at 235 g CO2e/km. [...] While BEVs are estimated to have around 40% higher production emissions than petrol cars due to emissions from battery production, these “extra” emissions are more than offset after around 17,000 km of driving, or within the first year or two.\n\nCompared to the 2021 ICCT study, BEV lifecycle emissions were found to be 24% lower, driven by the ongoing decarbonisation of the EU electricity sector. [...] Using only renewable electricity, the estimated BEV emissions are 52 g CO2e/km, which is 78% lower than…"
+        }
+      ]
+    },
+    "electric vehicle battery production environmental impact": {
+      "results": [
+        {
+          "url": "https://felss.com/en/blog/understanding-the-electric-vehicle-ecological-impact",
+          "title": "Understanding the Electric Vehicle Ecological Impact",
+          "content": "# Understanding the Electric Vehicle Ecological Impact\n## The Electric Vehicle Ecological Impact: Production and Resource Extraction\nIn addition to raw material extraction, the manufacturing of EV batteries is energy-intensive. Studies show that producing an electric vehicle battery can generate between 150 to 200 kilograms of CO2 per kilowatt-hour of battery capacity. For a typical 60 kWh battery, this translates to approximately 9 to 12 tons of CO2 emissions during production alone.\n\nLithium mining site showing environmental disruption"
+        },
+        {
+          "url": "https://poweringautos.com/how-dirty-is-battery-production",
+          "title": "Battery Production: How Dirty It Is and Its Environmental Impact on EVs – PoweringAutos",
+          "content": "# Battery Production: How Dirty It Is and Its Environmental Impact on EVs\nBattery production results in high CO2 emissions, estimated between 2.4 to 16 metric tons. It creates toxic fumes, uses large amounts of water, and generates hazardous waste, threatening soil and water health. Although battery production is not completely clean, efforts are being made to improve its environmental impact compared to gas-powered cars. [...] The production process also generates hazardous waste that can contaminate local environments. Recycling programs for batteries exist but are not yet widespread, leaving many materials to end up in landfills. Each of these factors ties back into the overall lifecycle assessment of EVs, impacting their sustainability credentials. [...] \n## What Environmental Concerns Are Associated with Battery Production?\n5. Greenhouse Gas Emissions: Greenhouse gas emissions result from the energy-intensive processes of battery production. According to the International Energy Agency, the production of lithium-ion batteries can generate substantial carbon dioxide emissions, particularly if fossil fuels are used for energy. A study in 2021 indicated that each electric vehicle battery could release as much as 150 kilograms of CO2 in production. Transitioning to renewable energy sources for manufacturing can help "
+        }
+      ]
+    },
+    "regional electricity generation mix and its effect on EV emissions": {
+      "results": [
+        {
+          "url": "https://publications.anl.gov/anlpubs/2022/07/175635.pdf",
+          "title": "[PDF] Regional Variation in Light-Duty Plug-in Electric Vehicle Emissions",
+          "content": "For PEVs registered in 2021, the label value states 2.7% lower electricity consumption and 0.3% higher gasoline consumption on average than the “real-world” value (weighted by registrations and expected energy usage), and hence yields estimates for emissions rates that differ by these quantities. 7 WTW analysis, while the electricity emissions rate depends on the local mix of electricity generation. [...] 8 g/kWh in California to 747 g/kWh in Hawaii. The grid in California has the lowest emissions due its comparatively low fraction of electricity generated by fossil fuel combustion. To contrast, Hawaii has the highest emissions rates despite its high ratio of distributed solar owing to its utility grid generation mix, which is highly dependent on oil. [...] In this analysis, we compared the per-vehicle emissions using both the registration-weighted grid emissions rates and emissions rates of the national average grid mix (without weighting by PEV registration by grid subregion). 10 3 VEHICLE-LEVEL EMISSIONS-RATE QUANTIFICATION This section demonstrates how changes in the carbon intensity of the grid electricity has impacted the emissions rates of PEVs over time."
+        },
+        {
+          "url": "https://iopscience.iop.org/article/10.1088/1748-9326/11/4/044007/ampdf",
+          "title": "Effect of regional grid mix, driving patterns and climate on the",
+          "content": "# Effect of regional grid mix, driving patterns and climate on the comparative carbon\n## Tugce Yuksel <sup>†</sup>, Mili-Ann M. Tamayao <sup>‡¶</sup>, Chris Hendrickson Inês M.L.\n37 38 39\n\n### 1 Introduction\n\n40 41 Past studies have shown that life cycle plug-in electric vehicle (PEV) emissions depend heavily on the 42 7–9 43 assumed electricity grid mix <sup>1–6</sup>, driving patterns (including drive cycle and distance) and climate 44 (including ambient temperature)¹⁰. These factors vary regionally, so PEV emissions implications also 45 46 vary regionally. [...] \n# comparative carbon footprint of gasoline and plug-in electric vehicles in the United States\n## Effect of regional grid mix, driving patterns and climate on the comparative carbon\n### 1 Introduction\n|Study||Vehicle Types|Regional Resolution|Life Cycle Scope|Electricity Source and Emissions|Pattern|Utility Factor or VMT|Driving Conditions|Temperature|\n|---|---|---|---|---|---|---|---|---|---|\n| Mahmass 4 ani, 2012 | PHEV, BEV | subregion | Electricity upstream and generation; Gasoline upstream and combustion | Average regional generation covering transmission and upstream loss (286 - 983 g CO2e/kWh) |  | (Chevrolet Volt: 0.64) | EPA combined driving cycle | § | [...] \n## 3 Results and Discussion\nThis is due to the combined effect of grid carbon intensity, highway driving, and regional 19 20 temperature. In particular, the Northern Midwest has a combination of a coal-heavy electricity grid, rural 21 22 counties (with an assumed highway driving cycle), and cold weather that all contribute to higher relative 23 emissions for the BEV. 24 25 The Chevrolet Volt PHEV has higher life cycle emissions than the Prius HEV in all counties."
+        }
+      ]
+    },
+    "end-of-life recycling and disposal impacts of electric and petrol vehicles": {
+      "results": [
+        {
+          "url": "https://www.slideshare.net/slideshow/life-cycle-analysis-of-electric-and-internal-combustion-engine-vehicles/282433045",
+          "title": "Life Cycle Analysis of Electric and Internal Combustion Engine Vehicles | PDF",
+          "content": "At end-of-life, BEVs face challenges with battery recycling, while ICEVs have more mature recycling systems for components like metals and fluids. To provide a complete picture, the report also includes an impact assessment based on global warming potential, air pollution, effects on human health and ecosystems, and the consumption of vital resources like water, minerals, and fossil fuels."
+        },
+        {
+          "url": "https://www.refoorest.com/blog/2024/10/11/electric-vehicles-vs-petrol-vehicles-a-comparative-ecological-perspective",
+          "title": "Electric Vehicles vs. Petrol Vehicles: A Green Comparison - Eco-Friendly Living",
+          "content": "# Electric Vehicles vs. Petrol Vehicles: A Comparative Ecological Perspective\nWhen it comes to the end-of-life stage, EVs pose a unique challenge. While the batteries can be recycled, the process is not yet as widespread or efficient as traditional vehicle recycling systems. Battery recycling requires specialized facilities, and improper disposal can lead to environmental hazards such as soil and water contamination. However, innovations in battery recycling technologies are evolving rapidly, which could make EVs even more ecologically advantageous in the future."
+        }
+      ]
+    }
+  }
+}

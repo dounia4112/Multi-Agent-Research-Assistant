@@ -1,0 +1,132 @@
+{
+  "case_id": "transformer-architecture",
+  "recorded_at": "2026-12-14",
+  "searches": {
+    "transformer architecture overview in machine learning": {
+      "results": [
+        {
+          "url": "https://artificial-intelligence-wiki.com/machine-learning/neural-networks-and-deep-learning/transformer-architecture-fundamentals",
+          "title": "Transformer Architecture Fundamentals in Machine Learning | AI Wiki",
+          "content": "# Transformer Architecture Fundamentals\nTransformer architecture fundamentals center on the self-attention mechanism that processes all tokens in parallel, computing relationships between every token simultaneously. Unlike sequential models, transformers use encoder-decoder stacks with multi-head attention and positional encoding to capture context regardless of distance, revolutionizing natural language processing and extending to computer vision and multimodal applications. [...] \n## Overview\nThe transformer architecture consists of stacked encoder and decoder layers, each containing two primary components: multi-head self-attention mechanisms and position-wise feed-forward networks. The encoder processes the input sequence to create contextualized representations where each token's representation incorporates information from all other tokens weighted by their relevance. [...] The decoder generates output sequences autoregressively, using masked self-attention to prevent attending to future positions and cross-attention to incorporate information from encoder outputs. This encoder-decoder structure, combined with residual connections and layer normalization, enables training of very deep networks that capture increasingly abstract representations at higher layers."
+        },
+        {
+          "url": "https://medium.com/@raiyanmd17357/transformer-architecture-in-machine-learning-800b4691264b",
+          "title": "Medium",
+          "content": "# “Transformer Architecture in Machine Learning”\n## 1. Input Embeddings & Positional Encoding\nThe encoder transforms raw input embeddings into meaningful contextual representations.\n\n## 3. Multi-Head Attention\n\nInstead of using a single attention operation, transformers use multiple attention heads. Each head focuses on different relationships such as grammar, semantics, or long-distance dependencies.\n\nThis enables the model to understand language at multiple levels simultaneously.\n\n## 4. Decoder Block\n\nThe decoder is responsible for generating output tokens. It includes:"
+        }
+      ]
+    },
+    "key components of transformer model (self-attention, positional encoding)": {
+      "results": [
+        {
+          "url": "https://blog.gopenai.com/day-2-in-depth-study-of-transformer-architecture-748b24b7129f",
+          "title": "Day 2: In-Depth Study of Transformer Architecture | by Nikhil Kulkarni | GoPenAI",
+          "content": "# Day 2: In-Depth Study of Transformer Architecture\n## 1 Transformer Architecture\n### 1.1 Components of a Transformer:\n- Input Embedding Layer: Converts each token (word or subword) into a fixed-size vector (embedding).\n- Positional Encoding: Since the Transformer processes tokens in parallel (not sequentially like RNNs), it needs to know the order of words. Positional encodings add this information.\n- Self-Attention Layer: Determines which parts of the input sequence are important for each token. We’ll explore this in more detail next."
+        },
+        {
+          "url": "https://atlan.com/know/what-is-a-transformer-model",
+          "title": "What Is a Transformer Model? Architecture, Self-Attention, and Enterprise Use [2026]",
+          "content": "# What Is a Transformer Model?\n## Core components:\n* Self-attention (Q/K/V) — computes relevance weights between all tokens in parallel\n* Multi-head attention — runs multiple attention operations simultaneously for richer representations\n* Positional encoding — injects sequence order information since self-attention is order-agnostic\n* Encoder-decoder architecture — encoder for understanding, decoder for generation [...] \n## How does a transformer work?\nA transformer works by converting input tokens into vector representations, then passing them through stacked encoder or decoder blocks. Each block applies self-attention — computing query, key, and value projections to determine which tokens to attend to — followed by a feedforward network. Positional encoding is added at the start because self-attention is order-agnostic. [...] \n### Positional encoding: in practice\nPositional encodings — sinusoidal functions in the original paper, learned embeddings in BERT and GPT — are added to token embeddings before the first layer. This additive operation injects sequence position into every subsequent attention computation without requiring a separate input pathway.\n\n### Encoder-decoder architecture: in practice\n\n  \n\nThe original Vaswani et al. architecture uses both an encoder and a decoder."
+        }
+      ]
+    },
+    "historical development of transformer architecture (BERT, GPT, etc.)": {
+      "results": [
+        {
+          "url": "https://resources.rework.com/libraries/history-of-ai/history-of-transformer-models",
+          "title": "The History of Transformer Models",
+          "content": "# The History of Transformer Models\n## After \"Attention Is All You Need\" (2017-2019)\n### The Split: encoder, decoder, both\nIn October 2018 Jacob Devlin, Ming-Wei Chang, Kenton Lee and Kristina Toutanova posted BERT, short for Bidirectional Encoder Representations from Transformers, built to pre-train deep bidirectional representations by conditioning on both left and right context. It pushed the GLUE score to 80.5%, a 7.7-point absolute gain, and set new state-of-the-art results on eleven tasks. [...] \n| Family | Example | Core idea |\n|---|---|---|\n| Encoder only | BERT, October 2018 | Read the whole text in both directions, then fine-tune for a task. |\n| Decoder only | GPT, 2018 | Predict the next token, then fine-tune. |\n| Text to text | T5, October 2019 | Cast every task as text in, text out. | [...] \n## The Scaling Years (2020-2022)\nGPT-3 was an autoregressive model with 175 billion parameters, and its architecture section is a reminder that the transformer kept absorbing efficiency ideas: the model used alternating dense and locally banded sparse attention patterns, similar to the Sparse Transformer. In March 2022, Jordan Hoffmann and 21 co-authors trained over 400 models and concluded that for every doubling of model size, the number of training tokens should also double."
+        },
+        {
+          "url": "https://medium.com/@danushidk507/how-do-transformers-work-23efb5077755",
+          "title": "Medium",
+          "content": "# How do Transformers work?\n## A bit of Transformer history\n- June 2018: GPT, the first pretrained Transformer model, used for fine-tuning on various NLP tasks and obtained state-of-the-art results\n- October 2018: BERT, another large pretrained model, this one designed to produce better summaries of sentences (more on this in the next chapter!)\n- February 2019: GPT-2, an improved (and bigger) version of GPT that was not immediately publicly released due to ethical concerns [...] \n- October 2019: DistilBERT, a distilled version of BERT that is 60% faster, 40% lighter in memory, and still retains 97% of BERT’s performance\n- October 2019: BART and T5, two large pretrained models using the same architecture as the original Transformer model (the first to do so)\n- May 2020, GPT-3, an even bigger version of GPT-2 that is able to perform well on a variety of tasks without the need for fine-tuning (called zero-shot learning)"
+        }
+      ]
+    },
+    "applications of transformer models in NLP and vision": {
+      "results": [
+        {
+          "url": "https://www.netguru.com/blog/transformer-models-in-nlp#transformer-models-in-practice",
+          "title": "Transformer Models in Natural Language Processing",
+          "content": "# Transformer Models in Natural Language Processing\n## Core Applications of Transformers\n### Advances in Computer Vision with Transformers\nImage classification: Identifying objects within images with high accuracy Object detection: Locating and labeling multiple objects in a scene Image segmentation: Precisely outlining objects pixel by pixel\n\nThe flexibility of transformer architectures has led to models that can understand both visual and textual information simultaneously. This capability enables systems that can generate image descriptions, answer questions about visual content, and even create images from text prompts."
+        },
+        {
+          "url": "https://www.numberanalytics.com/blog/transformer-models-in-mathematics-for-data-science",
+          "title": "Transformer Models in Mathematics",
+          "content": "# Transformer Models in Mathematics\n## Introduction to Transformer Models\n### Key Applications of Transformer Models in NLP and Other Domains\n- Text classification and sentiment analysis\n- Machine translation and language generation\n- Question answering and text summarization\nIn addition to NLP, Transformer models have also been applied to other domains, such as:\n- Computer vision: Transformer models have been used for image classification, object detection, and image generation tasks6.\n- Multimodal processing: Transformer models have been used to process multimodal data, such as text, images, and audio7. [...] \n## Applications of Transformer Models in Data Science\n### Applying Transformer Models to Machine Translation and Language Generation Tasks\n`graph LR; A[\"Input Text\"] --> | \"Encoder\" | B[\"Encoder Output\"]; B --> | \"Decoder\" | C[\"Decoder Output\"]; C --> | \"Output\" | D[\"Translated Text\"];`\n\n### Leveraging Transformer Models for Multimodal Processing and Computer Vision Tasks\n\nTransformer models have been increasingly applied to multimodal processing and computer vision tasks. They have achieved state-of-the-art results in various benchmark datasets, such as Visual Genome and COCO."
+        }
+      ]
+    },
+    "performance comparison of transformer vs RNN/LSTM models": {
+      "results": [
+        {
+          "url": "https://cloud.baidu.com/article/9517156",
+          "title": "Transformer与RNN/LSTM序列模型对比与选型指南",
+          "content": "# Transformer与RNN/LSTM序列模型对比与选型指南\n## 四、核心差异分析\n### 4.1 信息流动方式：逐步传递 vs 全局直连\nRNN中任意两个位置的信息交互必须经过中间所有时间步，路径长度与序列长度成正比，信息传递类似“传话游戏”，距离越远损耗越大。Transformer中任意两个位置通过注意力直接相连，路径长度为常数级，长距离依赖建模不再依赖信息“接力”，这是其处理长文本能力的根本来源。\n\n### 4.2 并行能力：串行链 vs 大规模并行\n\nRNN在时间维度上必须逐步计算，第t步依赖第t-1步，难以充分利用GPU的并行算力；Transformer对序列内所有位置并行计算，硬件利用率高，训练效率随算力投入显著提升。这正是Transformer能够支撑“大规模预训练+下游微调”范式的前提——没有高并行度，在海量语料上训练超大模型在时间成本上不可行。 [...] \n\n### 4.3 计算复杂度与资源开销：线性 vs 平方\n这是Transformer最主要的代价。标准自注意力的计算量和显存占用与序列长度的平方成正比，序列越长开销增长越快；RNN的计算量与长度呈线性关系，单步显存占用小。因此：处理超长序列时，Transformer需要借助稀疏注意力、滑动窗口、分块处理等变体技术控制开销；而RNN在资源受限环境下反而更轻量。\n\n### 4.4 数据规模与迁移能力：小数据可用 vs 大数据红利\n\nRNN/LSTM结构带有较强的先验假设，在中小规模数据上往往能直接训练出可用模型；Transformer参数量大、先验较弱，通常需要大规模数据才能发挥优势，其价值在“预训练+微调/提示”的迁移范式中被充分释放。可以概括为：数据少、任务单一时，RNN/LSTM性价比更高；数据充足、追求效果上限时，Transformer优势明显。 [...] \n\n### 4.5 推理与部署特性：流式友好 vs 吞吐优先\nRNN天然适合流式处理：每来一个新输入，只需上一步的隐藏状态即可计算，内存占用恒定，适合端侧设备和对时延敏感的在线场景。Transformer生成类任务通常采用自回归方式逐token输出，需要引入键值缓存等机制避免重复计算，并配合量化、蒸馏等手段优化；其单请求吞吐高、批量推理效率好，但对显存和加速硬件的依赖明显更强。\n\n### 4.6 可解释性与调试难度\n\n注意力权重为Transformer提供了一定的可视化分析手段（例如观察模型关注了哪些位置），但其解释性仍存在争议；RNN的隐藏状态随时间演化，较难直接归因。两者在调试上都需要依赖消融实验与评测集，没有本质性的“免调试”方案。\n\n### 4.7 生态与演进速度\n\n当前开源社区中可复用的预训练权重、微调工具与推理优化方案，绝大多数集中在Transformer体系，人才储备与学习资料也更丰富；RNN/LSTM相关生态相对稳定，新进展较少。这意味着选择Transformer更容易复用已有成果，选择RNN/LSTM则可能需要更多自行调优。"
+        },
+        {
+          "url": "https://cloud.baidu.com/article/9517074",
+          "title": "Transformer 与 RNN/LSTM 序列建模方案对比：从并行能力到选型逻辑",
+          "content": "# Transformer 与 RNN/LSTM 序列建模方案对比：从并行能力到选型逻辑\n## 三、相同点分析：目标一致，能力边界不同\n这些相同点意味着，在某些简单、短序列、低资源场景下，RNN/LSTM 仍然可能是一个可用的选择；但在更复杂、更长序列、更大规模训练的场景下，Transformer 的优势会被显著放大。\n\n## 四、核心差异分析：从计算模式到工程效率\n\n### 4.1 计算模式：串行 vs 并行\n\n这是两者最本质的差异。\n\nRNN/LSTM 的计算图在时间维度上是串行的。第 t 步的计算必须等待第 t-1 步完成，因为第 t 步的输入依赖第 t-1 步的隐状态。这种依赖关系导致模型在训练时难以有效利用 GPU 等并行计算硬件。即使序列长度只有几十或几百，计算时间也会随序列长度线性增长，且无法通过增加并行度来显著缩短。\n\nTransformer 的注意力计算是全局并行的。给定一个序列，每个位置都可以独立计算与其他位置的相关性，不同位置之间的注意力计算没有依赖关系。因此，Transformer 非常适合 GPU 等高度并行的计算硬件，训练速度可以大幅提升。这也是 Transformer 能够支撑超大规模语料预训练的基础条件之一。 [...] \n### 4.3 位置信息利用方式：隐式编码 vs 显式编码\nTransformer 抛弃循环结构后，失去了对顺序的天然感知。为了让模型知道位置信息，Transformer 需要在输入端显式加入位置编码。常见的位置编码方式包括固定正弦位置编码和可学习位置编码。这一设计使 Transformer 在保持并行计算优势的同时，仍然能够利用序列中的顺序信息。\n\n### 4.4 可扩展性与训练效率\n\n从可扩展性角度看，Transformer 的优势更为明显。\n\nRNN/LSTM 由于计算串行，序列越长，时间开销越大，且难以通过增加硬件资源来线性加速。这使得 RNN/LSTM 在处理大规模语料或长文本时的训练成本较高。\n\nTransformer 的计算可以高度并行化，训练时间更多取决于硬件并行能力和批处理策略，而不是序列长度的线性累加。这使得 Transformer 更容易扩展到大规模预训练场景，成为当前大模型技术路线的基础架构。\n\n### 4.5 使用复杂度与工程实现\n\nRNN/LSTM 的实现相对直观，模型参数量较小，适合在资源受限环境中快速搭建。对于短序列、小规模数据集的任务，RNN/LSTM 的开发成本较低。 [...] \n## 五、对比表格：关键维度总结\n| 对比维度 | RNN/LSTM | Transformer |\n|---|---|---|\n| 计算模式 | 串行，逐时间步处理 | 并行，一次性处理完整序列 |\n| 长距离依赖 | 通过隐状态逐步传递，长序列易丢失 | 注意力直接建模任意位置依赖 |\n| 位置信息 | 隐式编码，依赖时间顺序 | 显式编码，需额外添加位置表示 |\n| 训练效率 | 较长，难以充分利用并行硬件 | 较优，适合 GPU 并行加速 |\n| 参数规模 | 相对较小 | 通常较大，可扩展性强 |\n| 数据需求 | 小规模数据即可训练 | 大规模数据更能发挥优势 |\n| 实现复杂度 | 较低 | 较高 |\n| 适用序列长度 | 短序列表现稳定 | 长序列优势明显 |"
+        }
+      ]
+    },
+    "transformer architecture overview": {
+      "results": [
+        {
+          "url": "https://apxml.com/zh/courses/introduction-to-transformer-models/chapter-3-transformer-encoder-decoder-architecture/transformer-architecture-overview",
+          "title": "Transformer 模型架构概览",
+          "content": "趋近智\n\nTransformer 模型，在开创性论文《Attention Is All You Need》中提出，具有编码器-解码器架构。这种结构是机器翻译或文本摘要等序列到序列任务的常见设计。值得注意的是，Transformer 实现这些任务不依赖于循环或卷积，主要利用注意力机制 (attention mechanism)。\n\nTransformer 不像循环神经网络 (neural network) (RNN)那样逐一顺序处理输入标记 (token)，而是同时处理整个输入序列。这种并行处理能力是一项重要创新，且非常依赖于我们之前讨论的自注意力 (self-attention)机制。\n\n整体架构由两大部分组成：\n\n让我们描绘出这种高层结构：\n\n> Transformer 架构的整体视图，呈现了输入处理、编码器堆栈、输出处理、解码器堆栈和最终输出层。请注意将编码器输出传输到解码器堆栈中每个层的连接。 [...] 输入（例如，源语言句子标记）首先通过嵌入 (embedding)层，然后添加位置编码 (positional encoding)。这种组合表示输入到编码器堆栈的底部。最终编码器层的输出作为每个解码器层内编码器-解码器注意力机制的 (K) 和值 (V) 输入。\n\n同时，输出（例如，目标语言句子标记，在训练期间向右移位）也经过嵌入，与位置编码结合，并输入到解码器堆栈的底部。解码器使用其带掩码的自注意力来考量已生成的输出序列部分，并使用编码器-解码器注意力来参考编码后的输入表示。最后，来自顶部解码器层的输出通过线性变换和 softmax 函数，生成输出词汇表 (vocabulary)中所有可能下一个标记的概率分布。\n\n本章的后续部分将逐一剖析这些组件，包括位置编码、编码器和解码器层的详细结构（包括相加与归一化 (normalization)步骤以及前馈网络），以及最终的输出生成过程。这种分层方法有助于我们理解 Transformer 如何有效地捕获序列内部和序列之间的复杂依赖关系。"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+          "title": "Transformer (deep learning)",
+          "content": "# Transformer (deep learning)\n## Architecture\n### Encoder–decoder (overview)\nThe purpose of each encoder layer is to create contextualized representations of the tokens, where each representation corresponds to a token that \"mixes\" information from other input tokens via self-attention mechanism. Each decoder layer contains two attention sublayers: (1) cross-attention for incorporating the output of encoder (contextualized input token representations), and (2) self-attention for \"mixing\" information among the input tokens to the decoder (i.e. [...] the tokens generated so far during inference time).\n\nBoth the encoder and decoder layers have a feed-forward neural network for additional processing of their outputs and contain residual connections and layer normalization steps. These feed-forward layers contain most of the parameters in a transformer model.\n\n### Feedforward network\n\nThe feedforward network module. It is a two-layered network that maps -dimensional vectors into -dimensional vectors. [...] \n## Full transformer architecture\n### Sublayers\nEach encoder layer contains 2 sublayers: the self-attention and the feedforward network. Each decoder layer contains 3 sublayers: the causally masked self-attention, the cross-attention, and the feedforward network.\n\nTransformer encoder with norm-first and norm-last\n\nTransformer decoder with norm-first and norm-last\n\nBlock diagram for the full transformer architecture\n\nSchematic object hierarchy for the full transformer architecture, in object-oriented programming style"
+        }
+      ]
+    },
+    "transformer model components": {
+      "results": [
+        {
+          "url": "https://medium.com/@rapidinnovation/what-is-a-transformer-model-1bc2d3466f3c",
+          "title": "Medium",
+          "content": "# What is a Transformer Model?\n2.2 Key Components\n\nThe key components of a Transformer model include the encoder, decoder, and self-attention mechanism. Each encoder layer within the encoder consists of two sub-layers: a multi-head self-attention mechanism, and a simple, position-wise, fully connected feed-forward network. The decoder also has a similar structure but includes an additional third sub-layer that performs multi-head attention over the encoder’s output."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+          "title": "Transformer (deep learning)",
+          "content": "# Transformer (deep learning)\n## Architecture\nAll transformers have the same primary components:\n- Tokenizers, which convert text into tokens.\n- Embedding layer, which converts tokens and positions of the tokens into vector representations. [...] \n- Transformer layers, which carry out repeated transformations on the vector representations, extracting more and more linguistic information. These consist of alternating attention and feedforward layers. There are two major types of transformer layers: encoder layers and decoder layers, with further variants.\n- Un-embedding layer, which converts the final vector representations back to a probability distribution over the tokens."
+        }
+      ]
+    },
+    "transformer self-attention mechanism": {
+      "results": [
+        {
+          "url": "https://www.thelasttech.com/ai/what-is-self-attention-mechanism-in-transformer-models",
+          "title": "What is Self Attention Mechanism in Transformer Models? | The Last Tech",
+          "content": "# What is the Self-Attention Mechanism?\n- Self-attention calculates a weighted sum of all input elements, highlighting relevant parts for each position in the sequence.\n- It allows the model to capture dependencies between words regardless of their distance in the input.\n- This mechanism replaces older methods that processed data sequentially, improving speed and accuracy.\n- Self-attention is a core part of transformer architectures used in language translation, text generation, and more. [...] \nBy focusing on relevant parts of the input, self-attention helps transformers understand meaning and relationships in data effectively.\n\n## How Does Self-Attention Work?\n\nSelf-attention works by comparing each word in a sequence with every other word. It uses three vectors called Query, Key, and Value to do this. These vectors help the model decide how much attention to pay to each word. [...] \n- The Query vector represents the current word seeking information from others in the sequence.\n- The Key vector represents the words being compared to the Query for relevance.\n- The Value vector holds the actual information that will be combined based on attention scores.\n- Attention scores are computed by taking the dot product of Query and Key vectors, then scaled and passed through a softmax function to get weights."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5T38-2J5CcY",
+          "title": "EE599 Project 12: Transformer and Self-Attention mechanism",
+          "content": "# EE599 Project 12: Transformer and Self-Attention mechanism\ncalled intra-attention. In transformer self-attention layer, for each input\nembedded vector, transformer will create its corresponding query, key and value vectors.\nThen, the attention weights with other embedded vector in the input sentence will be\ncomputed by the scaled dot product using query and key vectors. Finally, the summation over\nall weighted value vector will be the output for each input embedded vector. For us, it is not"
+        }
+      ]
+    },
+    "transformer encoder-decoder architecture": {
+      "results": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+          "title": "Transformer (deep learning)",
+          "content": "# Transformer (deep learning)\n## Architecture\n### Encoder\nThe encoder layers are stacked. The first encoder layer takes the sequence of input vectors from the embedding layer, producing a sequence of vectors. This sequence of vectors is processed by the second encoder, and so on. The output from the final encoder layer is then used by the decoder.\n\nAs the encoder processes the entire input all at once, every token can attend to every other token (all-to-all attention), so there is no need for causal masking.\n\n### Decoder\n\nOne decoder layer [...] \n## Full transformer architecture\n### Sublayers\nEach encoder layer contains 2 sublayers: the self-attention and the feedforward network. Each decoder layer contains 3 sublayers: the causally masked self-attention, the cross-attention, and the feedforward network.\n\nTransformer encoder with norm-first and norm-last\n\nTransformer decoder with norm-first and norm-last\n\nBlock diagram for the full transformer architecture\n\nSchematic object hierarchy for the full transformer architecture, in object-oriented programming style [...] \n### Pseudocode\n```\ninput: Encoder input t_e\n       Decoder input t_d\noutput: Array of probability distributions, with shape (decoder vocabulary size x length(decoder output sequence))\n\n/* encoder */\nz_e ← encoder.tokenizer(t_e)\n\nfor each t in 1:length(z_e) do\n    z_e[t] ← encoder.embedding(z_e[t]) + encoder.positional_embedding(t)\n\nfor each l in 1:length(encoder.layers) do\n    layer ← encoder.layers[l]"
+        },
+        {
+          "url": "https://www.emergentmind.com/topics/transformer-encoder-decoder-architecture",
+          "title": "Transformer Encoder–Decoder Architecture",
+          "content": "# Transformer Encoder–Decoder Architecture\n- Transformer encoder–decoder architecture is a deep learning model that uses self-attention for input encoding and masked cross-attention for output generation.\n- It comprises two stacks of identical layers alternating between multi-head attention and feed-forward networks with residual connections and layer normalization.\n- Applied in translation, vision, and multimodal tasks, this architecture achieves state-of-the-art performance and efficient parallel processing. [...] \n## 1. Canonical Transformer Encoder–Decoder Structure\n1. Multi-head self-attention over input sequence.\n2. Position-wise feed-forward network (FFN).\n<!--THE END-->\n- Decoder sublayers:\n<!--THE END-->\n1. Masked multi-head self-attention over generated sequence so far (causal, preventing attention to future positions).\n2. Multi-head cross-attention, using queries from decoder and keys/values from encoder output (the \"memory\").\n3. Position-wise FFN. [...] \n## 3. Data Flow, Masking, and Training Protocols\nKey data pipelines are:\n| Stage | Encoder–Decoder Flow (Canonical) | Alternatives (e.g. TLM) |\n|---|---|---|\n| Input | Tokenization, embedding, pos. encoding | Concatenate source/target, embed both |\n| Encoder stack | 7 layers; self-attention + FFN | Single stack (no dec.) with global self-attn |\n| Decoder stack | 8 layers; masked self-attn, cross-attn, FFN | Masking ensures causal and cross-segment control |"
+        }
+      ]
+    }
+  }
+}

@@ -123,6 +123,7 @@ The tests replace Groq and Tavily with fakes, so they need no API keys. They als
 pip install -r requirements-dev.txt
 pytest
 ```
+To measure report quality rather than code correctness, see [Evaluation](#-evaluation).
 
 ---
 
@@ -173,6 +174,46 @@ So you can answer questions like *which agent takes the most time or tokens*, *h
 > Langfuse computes cost from its model price list. If the Groq models show tokens but no cost, add them under **Settings → Models** with Groq's per-token prices.
 
 The code is in [`observability.py`](observability.py): a LangChain `CallbackHandler` is passed to the LangGraph run, so every node and LLM call is traced without changing the agents.
+
+---
+
+## 🧪 Evaluation
+
+[`evals/`](evals) is a regression harness for the agents: a golden dataset, deterministic checks, an LLM judge checked against human labels, and a CI gate that blocks a prompt or model change that makes reports worse.
+
+**How a run works**
+1. **Golden dataset** ([`evals/datasets/golden.jsonl`](evals/datasets/golden.jsonl)): 20 questions covering explanatory, comparative, nuanced, ambiguous and adversarial ones (a false premise, a made-up institute, a popular myth). Each lists the claims a good report states (`must_include`) and must not assert (`must_not_include`). Questions marked `critical` fail the whole run if they fail.
+2. **Recorded searches** ([`evals/cassettes/`](evals/cassettes)): each question's Tavily results are recorded once and replayed in every run, so scores move because of your change and not because the web changed. A sub-task that was never recorded gets the closest recorded search and is reported as a miss.
+3. **Deterministic checks**: all 4 report sections are present, **every cited URL comes from the search results** (catches invented links), the plan has 3–5 sub-tasks, and the report is long enough.
+4. **LLM judge** ([`evals/judge.py`](evals/judge.py)): one call per report scores every dimension on a 1–5 rubric, with reasoning before each score: **faithfulness** to the sources, **coverage** of the expected claims (judged claim by claim), **relevance**, and **depth** of analysis. With `--pairwise`, the judge also says which of the baseline's and the new report is better, in both orders, and only a consistent answer counts. The judge model (`EVAL_JUDGE_MODEL`, default `qwen/qwen3.8-27b`) comes from a different family than the agents, because models favour their own family's writing.
+5. **Gate** ([`evals/compare.py`](evals/compare.py)): compares with the committed baseline. It fails when a critical case fails, when a dimension's mean drops by more than 0.25 and the paired-bootstrap 95% confidence interval is entirely below zero, or (with `--pairwise`) when the new reports win less than 40% of the comparisons.
+
+**Commands**
+```bash
+python -m evals.run --record --update-baseline    # first time: record searches (needs TAVILY_API_KEY) and create the baseline
+python -m evals.run                               # replay, judge, compare with the baseline (what CI runs)
+python -m evals.run --pairwise                    # also compare each report with the baseline's, head to head
+python -m evals.run --cases tcp-vs-udp --no-judge # quick check of one case
+python -m evals.run --from-run evals/runs/<id>    # re-judge saved reports without re-running the agents
+python -m evals.run --update-baseline             # after an intended improvement: commit evals/baseline/ with it
+```
+Each run writes `results.jsonl`, `summary.md` and `verdict.json` to `evals/runs/<timestamp>/`. The baseline stores every report as Markdown in `evals/baseline/reports/`, so a PR diff shows how each report changed.
+
+**Checking the judge against human labels**
+
+An LLM judge is only useful if it agrees with a person. Label reports yourself, then measure agreement:
+```bash
+python -m evals.label evals/runs/<id>       # score reports 1–5 on the same rubric, and say if each is good enough to ship
+python -m evals.calibrate --split dev       # while improving judge prompts, look at the dev split only
+python -m evals.calibrate                   # held-out test split: writes evals/calibration.json (commit it)
+```
+Labels are split by a stable hash into a dev part (for tuning the judge prompts) and a held-out test part (for measuring them). Agreement is quadratic-weighted Cohen's kappa. A dimension blocks CI only once it reaches **kappa ≥ 0.6 on at least 20 test labels**; below that, its regressions are reported as warnings. Until any labels exist, every dimension gates. Calibration also reports how often the pipeline's own **Grader agent** accepts reports the human rejected. Label reports of varying quality: runs with a weaker model (`GROQ_SMART_MODEL=openai/gpt-oss-20b python -m evals.run --no-judge`) help.
+
+**CI**
+- [`tests.yml`](.github/workflows/tests.yml): `pytest` on every push and pull request (offline: fakes for Groq, Tavily and the judge).
+- [`evals.yml`](.github/workflows/evals.yml): the full eval, **on demand and weekly**. Before merging a prompt or model change, run it from **Actions → Evals → Run workflow** on your branch. The weekly run catches model changes made through Render's environment variables, which never show up in a PR: set `GROQ_FAST_MODEL` / `GROQ_SMART_MODEL` as repository **variables** with the production values. The run summary appears on the workflow page, and the results are uploaded as an artifact.
+
+**Groq's free tier allows 100 requests per model per day**, and one full run uses a large share of it: about 6 agent calls per question (split between the fast and smart models) plus 1 judge call per question (3 with `--pairwise`). That's why evals don't run on every PR. Add a key from a **separate Groq account** as the `GROQ_EVAL_API_KEY` repository secret, so evals never use up your live app's quota (the workflow falls back to `GROQ_API_KEY`). Use `--limit` or `--tags` while iterating.
 
 ---
 

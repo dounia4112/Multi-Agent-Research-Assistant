@@ -1,0 +1,118 @@
+{
+  "case_id": "llm-software-jobs",
+  "recorded_at": "2026-12-14",
+  "searches": {
+    "Impact of large language models on software engineering job market trends": {
+      "results": [
+        {
+          "url": "https://www.mindstudio.ai/blog/software-engineering-job-postings-up-18-percent-2025-ai-exposed",
+          "title": "Software Engineering Job Postings Are Up 18% Since May 2025 — The Most AI-Exposed Job Is Accelerating | MindStudio",
+          "content": "# Software Engineering Job Postings Are Up 18% Since May 2025 — The Most AI-Exposed Job Is Accelerating\n## What the numbers actually say\n›Build a claims app for 400 adjusters.\n\nNone of this means the displacement concerns are wrong. It means the picture is more complicated than either side is admitting.\n\n## Why the doom narrative felt so airtight\n\nThe case for software engineering displacement was never crazy. OpenAI and University of Pennsylvania researchers estimated that roughly 80% of US workers could have at least 10% of their tasks affected by LLMs, and about 1 in 5 workers could see 50% or more of their tasks affected. [...] Anthropic’s Economic Index found that 49% of jobs have already had at least a quarter of their tasks performed using Claude. Microsoft researchers looked at 200,000 Bing Copilot conversations and found the most common AI work was gathering information and writing — exactly the kind of tasks that fill a junior engineer’s first year. [...] \n## The Jevons problem (and why it keeps surprising people)\nApproved\n\nApproved\n\nApproved\n\nApproved\n\nApproved\n\nApproved\n\nApproved\n\nThis is why the Claude Mythos benchmark results on SWE-bench — 93.9% on the coding benchmark — don’t straightforwardly translate into “fewer engineers needed.” A model that can close 93.9% of software issues autonomously doesn’t eliminate the demand for software. It makes software cheaper to produce, which means more of it gets produced."
+        },
+        {
+          "url": "https://rdel.substack.com/p/rdel-134-how-is-ai-already-reshaping",
+          "title": "RDEL #134: How is AI already reshaping the software engineering labor market?",
+          "content": "# RDEL #134: How is AI already reshaping the software engineering labor market?\n## The research\nThis figure shows the share of job tasks that LLMs could theoretically perform (blue area) and our own job coverage measure derived from usage data (red area).\n\nKey findings:\n- AI is far from reaching its theoretical potential. Theoretical capability suggests LLMs could speed up tasks across 94% of Computer & Math occupations, but actual observed coverage is just 33% in that category. The gap between what AI can do and what it is doing remains enormous across nearly every occupational group."
+        }
+      ]
+    },
+    "Case studies of LLM adoption in software development teams and productivity metrics": {
+      "results": [
+        {
+          "url": "https://www.zenml.io/llmops-database/github-copilot-deployment-at-scale-enhancing-developer-productivity",
+          "title": "Mercado Libre: GitHub Copilot Deployment at Scale: Enhancing Developer Productivity - ZenML LLMOps Database",
+          "content": "Mercado Libre, Latin America's largest e-commerce platform, implemented GitHub Copilot across their development team of 9,000+ developers to address the need for more efficient development processes. The solution resulted in approximately 50% reduction in code writing time, improved developer satisfaction, and enhanced productivity by automating repetitive tasks. The implementation was part of a broader GitHub Enterprise strategy that includes security features and automated workflows. [...] \n# The Solution: GitHub Copilot at Enterprise Scale\n## Code Generation and Developer Productivity\nThe primary LLM application in this case study is GitHub Copilot’s code generation capabilities. According to the case study, developers experienced approximately 50% reduction in time spent writing code. SVP of Technology Sebastian Barrios described his experience with Copilot writing an entire script based on a single comment, noting that “in some cases, the code was even better than what I would have done myself.” [...] \n# Outcomes and Impact\nDespite the marketing context, the case study does highlight several concrete outcomes:\n- Developer satisfaction reportedly improved through automation of repetitive tasks\n- The platform enables approximately 100,000 pull requests merged daily\n- Security feedback is provided early in the development cycle through automated scanning\n- New product features like facial recognition for Mercado Pago were developed and deployed"
+        },
+        {
+          "url": "https://www.devobsessed.com/case-studies",
+          "title": "Case Studies — DevObsessed",
+          "content": "# 20% SDLC Efficiency Gains Across 70+ Enterprise Teams\n## Results\n- Fewer repetitive tasks\n- Clearer context and expectations\n- Reduced context switching\n- More time spent on creative and architectural work\nThese results were not due to individual heroics or niche use cases — they were a direct result of structured, team-level adoption of our LLM-integrated development framework. [...] \n\n## Lessons Learned\n- Structure beats spontaneity. Teams that relied on individual Copilot usage saw uneven gains. Teams that followed the Slingshot methodology saw system-wide improvement.\n- Context continuity compounds. LLM Kanban's persistent memory and task lifecycle tracking allowed AI to stay aligned with evolving team goals.\n- The biggest bottleneck isn't technical — it's behavioral. Without addressing developer psychology and transformation patterns, even the best tools stall out."
+        }
+      ]
+    },
+    "Changes in required skill sets for software engineers due to LLM integration": {
+      "results": [
+        {
+          "url": "https://www.infowok.com/software-engineer-skills-2026",
+          "title": "Software Engineer Skills in 2026: What the Job Now Expects — InfoWok",
+          "content": "# Software Engineer Skills in 2026: What the Job Now Expects\n* Writing code became the floor, not the differentiator. Most developers now use AI assistants, so “can code” is assumed. The value moved to directing and vouching for what the AI produces.\n* Four new expectations show up in ordinary SWE posts: AI-assisted coding fluency, judging AI output, basic LLM integration, and agent literacy. [...] \n## The new baseline: software engineer skills that now matter\n| What used to be enough | What’s now the baseline |\n| --- | --- |\n| Write clean, working code | Ship faster with AI while quality holds |\n| Review a teammate’s pull request | Review AI-generated code just as critically |\n| Call third-party REST APIs | Call an LLM: prompts as spec, structured outputs |\n| Know your framework | Know when to wire in retrieval (RAG) over raw prompts |\n| Understand services and queues | Know what agents do — and when not to use one | [...] \nUnderneath that table sit four skills. They now surface in ordinary posts that are not labelled “AI engineer” at all.\n* Basic LLM integration — calling a model from your own code. Writing a prompt as a specification, getting structured output back, grounding answers in your data when a plain prompt is not enough.\n* Agent literacy — knowing what an AI agent is, what MCP and tool-use do, and when a plain service is the better call."
+        },
+        {
+          "url": "https://www.alphaxiv.org/abs/2507.07548",
+          "title": "From Requirements to Code: Understanding Developer Practices in LLM-Assisted Software Engineering | alphaXiv",
+          "content": "# From Requirements to Code: Understanding Developer Practices in LLM-Assisted Software Engineering\n## Implications for Software Engineering Practice\n### The Persistence of Traditional Skills\nThe study reveals that fundamental requirements engineering and software design skills remain essential in LLM-assisted development. Developers must still:\n- Decompose abstract requirements into actionable programming tasks\n- Identify critical contextual information for prompt construction\n- Understand architectural constraints and design decisions\n- Verify and integrate generated code"
+        }
+      ]
+    },
+    "Economic analysis of LLMs on software engineering salaries and hiring rates": {
+      "results": [
+        {
+          "url": "https://www.finalroundai.com/blog/software-engineering-job-market-2026",
+          "title": "Software Engineering Job Market 2026: Data, Trends and Outlook",
+          "content": "# Software Engineering Job Market 2026: Data, Trends and Outlook\n- AI/ML engineers face a 63% talent shortage and 500,000+ open roles, while CS graduates carry a 6.1% unemployment rate in 2026.\n- Google L4 total comp averages $305,712; AI engineers earn 15-25% above the benchmark at the same level, with LLM specialists commanding $220,000-$280,000 in base salary alone.\n- The median time-to-hire stretched to 67 days in Q1 2026. Engineers with LLM integration or cloud infrastructure experience report 3-5x higher callback rates than generalist applicants."
+        },
+        {
+          "url": "https://www.acceler8talent.com/resources/blog/what-an-llm-engineer-earns-in-the-us-in-2027",
+          "title": "What an LLM Engineer Earns in the US in 2027 | Acceler8 Talent",
+          "content": "# What an LLM Engineer Earns in the US in 2027\n## LLM Engineer Pay at a Glance for 2027 Hiring\nLLM engineer pay in the US sits between roughly $140,000 and $210,000 in base salary for most hires. That band comes from Glassdoor's AI software engineer data, where the middle half of 283 salaries runs from $140,928 to $209,893. The top 10% clear $251,385. [...] \n| Source | Role measured | Figure |\n|---|---|---|\n| Remote Rocketship | Remote LLM engineer, 71 US openings | $185,690 average |\n| Built In | AI engineer, self-reported | $184,757 base, $211,243 total |\n| Glassdoor | AI software engineer, 283 salaries | $170,870 average |\n| BLS, May 2025 | Computer and information research scientists | $140,300 median |\n| BLS, May 2024 | Same occupation, software publishers only | $237,990 median | [...] \n## Where LLM Hiring Demand Is Heading\nProduction work creates new roles fast. A company that ships one LLM feature then needs evaluation, monitoring, cost control and safety review around it. Each of those becomes its own hire once usage grows.\n\nThe title is also splitting. Prompt engineer pay has separated from LLM engineer pay, because prompt work sits closer to product and LLM engineering sits closer to model training and serving."
+        }
+      ]
+    },
+    "Future projections for software engineering roles with widespread LLM usage": {
+      "results": [
+        {
+          "url": "https://opper.ai/ai-roundtable/questions/will-llms-replace-software-engineers-in-the-near-future-67a0291b",
+          "title": "Will LLM's replace software… | AI Roundtable by Opper",
+          "content": "# Will LLM's replace software engineers in the near future?\n## Model Responses\n### Claude Haiku 4.5\nThe realistic trajectory is that LLMs will enhance engineer productivity and shift focus toward higher-level problem-solving, rather than elimination of the role.\n\n### GPT-5.4\n\nVote: No\n\nLLMs will automate parts of software engineering, but replacing software engineers in the near future is unlikely. Software development is not just writing code. [...] The near-term impact is much more likely to be role transformation than replacement: smaller teams may do more, routine coding may be automated, and engineers will shift toward architecture, review, integration, and oversight. So the strongest answer is no: LLMs will significantly change software engineering, but not fully replace software engineers soon.\n\n### Mistral Large\n\nVote: No [...] \n### GLM 5\nLLMs will not replace software engineers in the near future because software engineering encompasses far more than code generation. Engineers must understand business requirements, make architectural trade-offs, navigate complex legacy systems, ensure security compliance, and maintain accountability for critical decisions—areas where LLMs currently fall short. The term 'replace' implies making engineers obsolete, but evidence suggests augmentation rather than replacement."
+        },
+        {
+          "url": "https://www.finalroundai.com/blog/software-engineering-job-market-2026",
+          "title": "Software Engineering Job Market 2026: Data, Trends and Outlook",
+          "content": "# Software Engineering Job Market 2026: Data, Trends and Outlook\nThe software engineering job market in 2026 is defined by a split: AI/ML engineers face a 63% talent shortage with 500,000+ open roles globally, while entry-level generalist software engineering positions have declined 25% from their 2023 peak. Google L4 median total compensation averages $305,712 including base, stock, and bonus. The engineers finding roles fastest are those who have added LLM integration, MLOps, cloud infrastructure, or security engineering to their backgrounds.\n\nQuick Answer [...] \n- AI/ML engineers face a 63% talent shortage and 500,000+ open roles, while CS graduates carry a 6.1% unemployment rate in 2026.\n- Google L4 total comp averages $305,712; AI engineers earn 15-25% above the benchmark at the same level, with LLM specialists commanding $220,000-$280,000 in base salary alone.\n- The median time-to-hire stretched to 67 days in Q1 2026. Engineers with LLM integration or cloud infrastructure experience report 3-5x higher callback rates than generalist applicants."
+        }
+      ]
+    },
+    "How LLMs are changing software development workflows and productivity": {
+      "results": [
+        {
+          "url": "https://www.linkedin.com/pulse/ai-action-how-large-language-models-llms-transforming-hassan-naqvi-dj1pf",
+          "title": "AI in Action: How Large Language Models (LLMs) are Transforming Software Programming",
+          "content": "# AI in Action: How Large Language Models (LLMs) are Transforming Software Programming\n## Enhancing Developer Productivity\nThe integration of Large Language Models (LLMs) into software development processes has significantly enhanced developer productivity by automating repetitive tasks and streamlining workflows. By leveraging advanced natural language processing capabilities, LLMs reduce the cognitive load on developers, allowing them to focus on more complex and creative aspects of programming. [...] Repetitive tasks, such as writing boilerplate code, generating documentation, and conducting code reviews, often consume a significant portion of developers' time. LLMs mitigate these challenges by automating mundane processes, thereby increasing overall efficiency. By offloading routine tasks to LLMs, developers can allocate more time to high-value activities, such as architecture design, debugging, and feature development.\n\nProductivity Improvements"
+        },
+        {
+          "url": "https://stayrelevant.globant.com/en/technology/high-tech/maximizing-software-development-efficiency-with-ai-and-llms",
+          "title": "AI in software development: Maximizing efficiency with LLMs | Globant Blog",
+          "content": "# Maximizing software development efficiency with AI and LLMs\n## Reduced development coding time and quality\nIntegrating AI and LLMs into the development workflow leads to:\n* Faster development cycles: Automated code generation and review significantly reduce development time.\n* Higher code quality: Smart recommendations plus automated reviews enhance the overall standard of your coding.\n* Boost productivity with AI coding: Developers can concentrate on solving complex problems rather than routine coding and debugging."
+        }
+      ]
+    },
+    "Job displacement and new role creation due to LLM adoption in software engineering": {
+      "results": [
+        {
+          "url": "https://opper.ai/ai-roundtable/questions/will-llms-replace-software-engineers-in-the-near-future-67a0291b",
+          "title": "Will LLM's replace software… | AI Roundtable by Opper",
+          "content": "# Will LLM's replace software engineers in the near future?\n## Model Responses\n### Claude Haiku 4.5\nThe realistic trajectory is that LLMs will enhance engineer productivity and shift focus toward higher-level problem-solving, rather than elimination of the role.\n\n### GPT-5.4\n\nVote: No\n\nLLMs will automate parts of software engineering, but replacing software engineers in the near future is unlikely. Software development is not just writing code. [...] The near-term impact is much more likely to be role transformation than replacement: smaller teams may do more, routine coding may be automated, and engineers will shift toward architecture, review, integration, and oversight. So the strongest answer is no: LLMs will significantly change software engineering, but not fully replace software engineers soon.\n\n### Mistral Large\n\nVote: No"
+        },
+        {
+          "url": "https://medium.com/data-science-in-your-pocket/i-asked-will-software-engineering-be-dead-to-10-llms-6a1fbe41c3d5",
+          "title": "Medium",
+          "content": "# I asked “Will Software Engineering be Dead to 10 LLMs ?”\n## Why Software Engineering Is More Than Writing Code\nThey can suggest solutions, but they cannot decide which compromises are acceptable in a real-world environment. When systems fail in production, accountability still rests with engineers, not models.\n\n> This gap between generating code and owning outcomes is where human engineers remain irreplaceable.\n\n## The Shift Toward Higher-Level Engineering Work\n\n> Rather than eliminating engineers, LLMs are pushing the role upward. [...] \n## New Roles, Not Fewer Engineers\nSeveral models drew parallels with earlier technology shifts. Cloud computing did not remove engineers; it created DevOps. Machine learning did not remove developers; it created ML engineers. Similarly, AI-assisted development is likely to create new roles focused on orchestrating, validating, and maintaining AI-driven systems."
+        }
+      ]
+    },
+    "Case studies of companies integrating LLMs into their engineering teams": {
+      "results": [
+        {
+          "url": "https://www.engineermd.com/2026/09/large-language-models-in-engineering.html",
+          "title": "Large Language Models in Engineering",
+          "content": "# Large Language Models in Engineering: The Complete 2026 Guide to AI-Powered Innovation and Efficiency\n## Real-World Case Studies: Large Language Models in Action\nAutodesk has deployed autonomous engineering agents that integrate with its AI Assistant and VIKTOR MCP platform. Engineers use natural language to trigger complex workflows: “Optimize this bracket for 3D printing with titanium alloy.” The system generates STL files, simulates stress, and suggests manufacturing parameters—all while maintaining design intent. Early adopters report 50%+ reductions in iteration cycles for mechanical components. [...] Siemens Xcelerator integrates generative AI at scale across its portfolio. In 2026, Siemens expanded LLM capabilities for CAE (Computer-Aided Engineering) workflows, allowing engineers to ask questions in plain English and receive optimized simulation results or design alternatives. The platform supports thousands of users simultaneously while maintaining security and governance. Companies using Siemens Copilot have shortened product development cycles by 30-40%. [...] Mechanical Design and Mechatronics\n\nReviews on LLMs in mechanical design highlight integration with tools like SolidWorks and ANSYS. Engineers generate thousands of design variants, analyze trade-offs, and validate against real-world constraints. One aerospace manufacturer reported 60% faster concept-to-prototype cycles using LLM-augmented generative design.\n\nConstruction and Smart Infrastructure"
+        },
+        {
+          "url": "https://medium.com/@darshilmodi/enterprise-success-stories-companies-that-hire-llm-developers-in-2025-ee0c4dcfba1a",
+          "title": "Enterprise Success Stories: Companies That Hire LLM Developers in 2025 | by Darshil Modi | Dec, 2025 | Medium",
+          "content": "# Enterprise Success Stories: Companies That Hire LLM Developers in 2025\n## 3. Airbnb — Smarter Host Support and Fraud Detection Through AI Agents\n### Results\nAirbnb now considers LLM developers crucial to scaling trust and safety operations.\n\n## 4. Siemens — Predictive Docs, Engineering Assistance & Automation\n\nSiemens hired LLM developers to transform industrial documentation and engineering workflow automation. [...] \n\n### What Their Developers Built\n* A generative engineering knowledge assistant\n* Predictive maintenance documentation systems\n* AI copilots embedded into industrial IoT dashboards\n* Multimodal LLMs capable of understanding schematics and sensor logs\n### Results\n* Engineer productivity increased by 40%\n* Fewer documentation errors\n* Safer and more compliant industrial operations [...] \nSiemens now includes LLM engineering as part of its core Industry 4.0 strategy.\n\n## 5. Shopify — Personalized Merchant Support & Seller Intelligence\n\nShopify merchants generate millions of support requests and documentation queries per month. To improve merchant experience, Shopify began hiring LLM developers to:"
+        }
+      ]
+    }
+  }
+}

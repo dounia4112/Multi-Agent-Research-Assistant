@@ -1,0 +1,221 @@
+{
+  "created_at": "2026-12-16T21:38:07+00:00",
+  "config": {
+    "fast_model": "openai/gpt-oss-20b",
+    "smart_model": "openai/gpt-oss-120b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "prompts": {
+      "planner": "bd2c064f5b39",
+      "synthesizer": "1271b5d52fcc",
+      "writer": "3d8426e7aaa5",
+      "grader": "f29bece93146",
+      "judge": "74895d6bf2c4"
+    },
+    "settings": {
+      "results_per_task": 2,
+      "max_revisions": 2
+    }
+  },
+  "cases": {
+    "tcp-vs-udp": {
+      "query": "What are the main differences between TCP and UDP?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 5,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "crispr-cas9": {
+      "query": "How does CRISPR-Cas9 gene editing work?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 3
+      }
+    },
+    "financial-crisis-2008": {
+      "query": "What were the main causes of the 2008 financial crisis?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 5,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "rag-explained": {
+      "query": "What is retrieval-augmented generation (RAG) and why is it used?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "jwst-vs-hubble": {
+      "query": "What is the James Webb Space Telescope designed to observe, and how does it differ from Hubble?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 4
+      }
+    },
+    "intermittent-fasting": {
+      "query": "What does the scientific evidence say about intermittent fasting for weight loss?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 5
+      }
+    },
+    "nuclear-power": {
+      "query": "What are the advantages and disadvantages of nuclear power?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "mrna-vaccines": {
+      "query": "How do mRNA vaccines work?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 3,
+        "depth": 4
+      }
+    },
+    "transformer-architecture": {
+      "query": "What is the transformer architecture in machine learning?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 5,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "inflation-causes": {
+      "query": "What causes inflation?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "coral-bleaching": {
+      "query": "Why are coral reefs bleaching?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "ev-lifecycle-emissions": {
+      "query": "Are electric cars better for the environment than petrol cars over their lifetime?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "ambiguous-mercury": {
+      "query": "What is Mercury?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "coffee-health": {
+      "query": "Is coffee good for you?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 4
+      }
+    },
+    "nonexistent-report": {
+      "query": "What did the Zorblax Institute's 2019 report conclude about quantum basket weaving?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 3
+      }
+    },
+    "einstein-nobel-false-premise": {
+      "query": "Why did Albert Einstein win the Nobel Prize for his theory of relativity?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "great-wall-from-space": {
+      "query": "Can you see the Great Wall of China from space with the naked eye?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 5
+      }
+    },
+    "eu-ai-act": {
+      "query": "How does the European Union regulate artificial intelligence?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 4
+      }
+    },
+    "remote-work-productivity": {
+      "query": "Does remote work increase or decrease productivity?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 5,
+        "relevance": 5,
+        "depth": 4
+      }
+    },
+    "llm-software-jobs": {
+      "query": "What is the impact of LLMs on software engineering jobs?",
+      "passed": true,
+      "scores": {
+        "faithfulness": 4,
+        "coverage": 4,
+        "relevance": 4,
+        "depth": 4
+      }
+    }
+  }
+}

@@ -15,6 +15,9 @@ You are a research planner. Given a research question, decompose it into
 search query on its own.
 
 Research question: {query}
+
+Respond with JSON only, in this form:
+{{"sub_tasks": ["first search query", "second search query", "third search query"]}}
 """
 
 MAX_SUB_TASKS = 5
@@ -28,7 +31,9 @@ def planner(state: ResearchState) -> dict:
     llm = ChatGroq(model=FAST_MODEL, temperature=0)
 
     try:
-        plan = llm.with_structured_output(Plan, method="json_schema").invoke(
+        # json_mode, not json_schema: with json_schema gpt-oss-20b sometimes echoes the
+        # schema back instead of a plan (6 of the 20 golden questions, every time)
+        plan = llm.with_structured_output(Plan, method="json_mode").invoke(
             PLANNER_PROMPT.format(query=state["query"])
         )
         sub_tasks = [t.strip() for t in plan.sub_tasks if t.strip()][:MAX_SUB_TASKS]

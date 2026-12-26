@@ -1,0 +1,118 @@
+{
+  "case_id": "crispr-cas9",
+  "recorded_at": "2026-12-14",
+  "searches": {
+    "CRISPR-Cas9 mechanism of action": {
+      "results": [
+        {
+          "url": "https://www.facebook.com/ecogenezap/videos/how-does-crispr-cas9-edit-dna-the-molecular-mechanism-of-gene-editing-crispr-cas/1145940834851300",
+          "title": "EcoGeneZap on Facebook: \"How Does CRISPR-Cas9 Edit DNA? 🧬 | The Molecular Mechanism of Gene Editing CRISPR-Cas9 is a revoluti…\"",
+          "content": "Once the target is recognised, Cas9 acts as a molecular nuclease. Its HNH and RuvC domains cut the two DNA strands, creating a double-strand break at the selected location. The cell's natural DNA repair machinery can then repair this break, making it possible to introduce genetic changes. [...] 🔬 How the CRISPR-Cas9 mechanism works:\n🧬 Guide RNA identifies a complementary DNA sequence.\n🔍 Cas9 recognises a nearby PAM sequence.\n✂️ Cas9 cuts both strands of the target DNA.\n🧫 Cellular DNA repair mechanisms process the resulting break.\n\nQuick Fact: The commonly used SpCas9 protein recognises an NGG PAM sequence. The PAM is essential for target recognition and efficient DNA cleavage.\n\n🧠 Quick Quiz: Which protein in the CRISPR-Cas9 system actually cuts the DNA?"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2pp17E4E-O8",
+          "title": "Genome Editing with CRISPR-Cas9",
+          "content": "# Genome Editing with CRISPR-Cas9\n## Transcript\nOnce inside the nucleus, the resulting complex will lock onto a short sequence known as the PAM. The Cas9 will unzip the DNA and match it to its target RNA. If the match is complete, the Cas9 will use two tiny molecular scissors to cut the DNA. When this happens, the cell tries to repair the cut, but the repair process is error prone, leading to mutations that can disable the gene, allowing researchers to understand its function."
+        }
+      ]
+    },
+    "Cas9 protein structure and DNA recognition": {
+      "results": [
+        {
+          "url": "https://www.biotechacademy.dk/en/high-school-projects/crispr-cas9-the-genetic-engineering-revolution/cas9-and-dna-identification",
+          "title": "Cas9 and DNA identification",
+          "content": "# Cas9 and DNA identification\n## Description of the Cas9 protein and identification of a specific DNA sequence\n### Cas9 protein structure\nThe protein consists of two main parts, the identification part (REC), which is responsible for the identification of the specific DNA sequence, and the nuclease part (NUC), which is responsible for the cleavage of the DNA sequence. A PAM interacting (PI) domain sits in NUC and is part of Cas9 that recognizes the PAM sequence 5′-NGG-3′. [...] The fact that Cas9 is an endonuclease means that it can split in the middle of DNA and not just at the ends. In NUC, there are two endonuclease domains, each cleaving their own strand of the wanted DNA. The HNH domain cleaves the DNA strand that contains the sequence sought by gRNA. The RuvC domain cleaves the opposite DNA strand, which contains the PAM sequence. Together, the two endonucleases form the precise double-strand break in the DNA.\n\nFigure 3. The structure of Cas9 with gRNA. [...] Cas9 consists of 2 main parts, called REC and NUC. gRNA is bound in the REC, which stands for identifying DNA sequences. NUC contains a domain that recognizes the PAM sequence (5′-NGG-3′). NUC stands for the cleavage of DNA and has 2 endonuclease domains, of which RuvC cuts the DNA strand with the PAM sequence and HNH cuts the DNA strand recognized by gRNA. The double-strand break is formed between 3. and 4. bp after the PAM sequence, inside the recognized sequence."
+        },
+        {
+          "url": "https://www.creativebiomart.net/protein-unveiling-the-molecular-scissors-of-gene-editing_2454.htm",
+          "title": "Cas9 Protein: Unveiling the \"Molecular Scissors\" of Gene Editing - Creative BioMart",
+          "content": "# Cas9 Protein: Unveiling the \"Molecular Scissors\" of Gene Editing\n## Detailed Analysis of Cas9 Protein Structure and Function Domains\n### DNA Recognition Domains\nThe Cas9 protein contains two main DNA recognition domains: the REC domain (Repeat-binding domain) and the Bridge Helix domain. The REC domain binds to the guide RNA and undergoes a conformational change upon binding to recognize the target DNA sequence. A specific sequence on the guide RNA (about 20 nucleotides) complements the target DNA sequence through base pairing, with the REC domain facilitating accurate localization to the target DNA region through its interaction with the guide RNA. [...] \n## Mechanism of Cas9 Protein in Gene Editing\n### Recognition of Target DNA Sequence\nUpon binding with the guide RNA, the Cas9 protein forms a Cas9-sgRNA complex. This complex continuously searches for DNA within cells, and when it encounters the target DNA sequence complementary to the guide RNA, a stable double-strand structure forms through base pairing between the guide RNA and target DNA. Concurrently, the Cas9 protein's PAM recognition domain identifies the PAM sequence downstream of the target DNA sequence."
+        }
+      ]
+    },
+    "Guide RNA design and targeting": {
+      "results": [
+        {
+          "url": "https://biostate.ai/blogs/designing-guide-rna-crispr-genome-editing",
+          "title": "Designing Guide RNA for CRISPR Genome Editing",
+          "content": "# Designing Guide RNA for CRISPR Genome Editing\n## Design Principles for Guide RNA in CRISPR\nThe first step in designing guide RNA (gRNA) is selecting a unique target sequence in the genome. High specificity is crucial for maximizing on-target activity and minimizing off-target effects. Additionally, the target site must be next to a compatible PAM (Protospacer Adjacent Motif) sequence. Without a PAM site, Cas9 (CRISPR-associated protein 9) won’t bind or cut the DNA, no matter how perfect the gRNA matches the target. [...] \n\n### Optimizing Specificity and Efficiency\nIn addition to target uniqueness and the PAM site, there are other key factors to consider for optimal gRNA design:\n* GC Content: A GC content between 40% and 80% is ideal for gRNA stability and efficient binding to the target DNA.\n* Target Sequence Length: Shorter sequences can reduce off-target effects, but overly short ones may lose specificity.\n* Seed Sequence: The 8-10 base pair region at the 3’ end is critical for binding and specificity. [...] \n* Chromatin Accessibility: DNA is tightly packaged into chromatin, which can be compact (heterochromatin) or open (euchromatin). Even a perfectly matched gRNA may fail to bind if the target is in a region of compact chromatin. To ensure accessibility, gRNA design must incorporate epigenomic data, such as chromatin structure and histone modifications."
+        },
+        {
+          "url": "https://www.woolfsoftware.bio/blog/design-guide-rna-for-crispr",
+          "title": "Design Guide RNA for CRISPR | Pothos",
+          "content": "# Design Guide RNA for CRISPR\n## Ground Rules for Effective gRNA Target Selection\nFor knockout work, the genomic address matters as much as the sequence. A guide in a non-essential exon can cut cleanly and still leave residual protein function. A guide near the termini can also give a weak result if the edited product retains enough structure or if the gene has alternative initiation options downstream.\n\nAn infographic detailing four ground rules for selecting effective gRNA targets for reliable CRISPR-Cas9 genome editing. [...] \n### Start with the nuclease\nFor CRISPRa, guide placement relative to the transcription start site (TSS) matters enough that it belongs in the first pass of the workflow. The same NIH/PMC review notes that activation is maximized when guides fall in a window of about −400 to −50 bp upstream of the TSS in the studies it reviewed. For this reason promoter-aware targeting is preferable to generic guide ranking for activation experiments. [...] \n### Pick genomic real estate that can produce the phenotype you want\n- Is the exon functionally important: Prioritize exons that are essential to protein function rather than any exon that happens to contain a strong-looking guide.\n- Is the exon broadly relevant across transcripts: A guide that hits a dispensable isoform can produce a clean edit and a weak phenotype.\n- Is the cut positioned to favor loss of function: Frameshift potential matters more when the affected region is upstream of critical domains."
+        }
+      ]
+    },
+    "CRISPR-Cas9 delivery methods in cells": {
+      "results": [
+        {
+          "url": "https://www.excedr.com/resources/crispr-delivery-methods",
+          "title": "Delivery Methods to Maximize Genome Editing with CRISPR-Cas9",
+          "content": "# Delivery Methods for CRISPR-Cas Systems\n- Microinjection: Microinjection is the most common physical method for delivering CRISPR-Cas components into cells. Microinjection is most often done on the embryonic stem cells of animal models. There, a needle punctures the cell membrane and injects the cargo into target cells. The approach enables cargo of any size and type to be injected into cells. However, microinjection raises the risk of cell death when cells are injected twice in quick succession or even hours apart. [...] \n- Electroporation: In electroporation, researchers pulse high-voltage electric current at the cell membranes. The current transiently produces nanosized-diameter pores at the cell membrane. The pores allow the CRISPR-Cas9 cargo to enter cells while enabling the cells to reseal the pores once the cargo is introduced. Its biggest advantage lies in its flexibility; electroporation can be used on many cell types and at various cell cycle stages. Nonetheless, care must be taken to minimize the [...] \n- Lipid nanoparticles: Lipid nanoparticles stabilize nucleic acids inside their packaging and help them get transported into cells. The lipids are cationic, carrying a positive charge that stabilizes its cargo for delivery into cells. Lipofectamine is the first commercialized lipid nanoparticle for molecular delivery. For CRISPR-based applications, the lipofectamine CRISPRMAX has shown substantial promise for delivering the entire Cas9 RNP into cells.‍"
+        },
+        {
+          "url": "https://karger.com/mpp/article/doi/10.1159/000547334/930642/Challenges-and-Opportunities-in-the-Application-of",
+          "title": "Challenges and Opportunities in the Application of CRISPR-Cas9: A Review on Genomic Editing and Therapeutic Potentials | Medical Principles and Practice | Karger Publishers",
+          "content": "# Introduction\n## Methods of Delivering the CRISPR System into Cells\nMicroinjection is a common method where the CRISPR-Cas9 complex is directly introduced into target cells using a glass micropipette, allowing precise control over the delivery of the Cas9-sgRNA complex without molecular weight limitations \\. To date, microinjection has been successfully applied to embryos of various organisms \\. [...] Comparison of strategies to enhance sgRNA specificity and minimize off-target effects in CRISPR-Cas9 systems\n| Category | Delivery method | Application type | In vivo/ex vivo | Human/non-human |\n|---|---|---|---|---|\n| Physical methods | Microinjection | Animal models/embryonic editing | Ex vivo | Non-human |\n|  | Hydrodynamic injection | Preclinical models (e.g., mice) | In vivo | Animal |\n|  | Biolistics | Plant systems/experimental models | Ex vivo | Non-human | [...] \nCommon delivery methods include nanoparticle systems, extracellular vesicles (EVs), and viral vectors \\. Recently, nanoparticles (NPs) have emerged as a reliable and efficient method for delivering the CRISPR system \\. A diverse range of nanomaterials, including lipids, polymers, and gold NPs, are commonly utilized and optimized for the effective transport of CRISPR-Cas9 components into cells \\."
+        }
+      ]
+    },
+    "CRISPR-Cas9 mechanism of action in bacterial adaptive immunity": {
+      "results": [
+        {
+          "url": "https://www.biotechniques.com/crispr/cryo-em-reveals-new-aspects-of-crispr-cas-biology",
+          "title": "Furthering Our Understanding Of CRISPR-Cas9 - BioTechniques",
+          "content": "# Cryo-EM reveals new aspects of CRISPR-Cas biology\n## The mechanism behind bacterial immune memory\n“During adaptation, a roughly 30–base pair fragment of viral DNA – called a spacer – is inserted into a specific region of the bacterial genome known as the CRISPR locus. This effectively allows the bacterium to ‘remember’ the attacker. Later, CRISPR RNA (crRNA) is transcribed from this region and, together with Cas proteins, forms a surveillance complex. If the same virus infects the cell again, this complex recognizes the matching nucleic acid sequence and cleaves it."
+        },
+        {
+          "url": "https://geneticeducation.co.in/how-does-the-crispr-mediated-adaptive-immune-system-work-in-bacteria",
+          "title": "How does the CRISPR-Mediated Adaptive Immune System Work in Bacteria? – Genetic Education",
+          "content": "# The foundation of CRISPR-CAS in bacteria:\n## How does the system work in bacteria?\nFurther in the process, it cleaved off into smaller crRNAs (depending upon each spacer sequence). Recent studies suggest that perhaps, the Cas itself performs the crRNA partition which after bindings to Cas itself directs at the target location.  \n\nWhen the crRNA binds its complementary location on the target or invading nucleic acid, the nuclease cleaves it off on two different locations, prevents infectivity and thereby protects the host. [...] \n# Steps in CRISPR mediated adaptive immune response:\n## crRNA maturation:\nTheir findings also suggest that the Cas9 protein provides the complementary binding between tracrRNA and crRNA for more specific interference. Moreover, any acquired mutation in Cas9 protein prevents duplex formation.\n\n### Interference:\n\nIn the last and final step, the mature crRNA complex (crRNA and Cas9) migrates toward the foreign or phage nucleic acid. Here the crRNA works as a guide for Cas9 to find the exact target location or sequence to cleave. [...] Once the hassle of finding the invader completes, the crRNA binds to the complementary location followed by localizing of Cas9 to two strands of the dsDNA. Once the DNA binding domain is attached to each stand, the catalytic domain breaks the phosphodiester bonds and the dsDNA, afterward. \n\nResultantly, the phage DNA can’t metabolize into the host and is eventually destroyed. Nonetheless, the process may vary a bit from system to system.\n\nNote:"
+        }
+      ]
+    },
+    "Cas9 protein structure and DNA recognition sequence": {
+      "results": [
+        {
+          "url": "https://www.creativebiomart.net/protein-unveiling-the-molecular-scissors-of-gene-editing_2454.htm",
+          "title": "Cas9 Protein: Unveiling the \"Molecular Scissors\" of Gene Editing - Creative BioMart",
+          "content": "# Cas9 Protein: Unveiling the \"Molecular Scissors\" of Gene Editing\n## Detailed Analysis of Cas9 Protein Structure and Function Domains\n### DNA Recognition Domains\nThe Cas9 protein contains two main DNA recognition domains: the REC domain (Repeat-binding domain) and the Bridge Helix domain. The REC domain binds to the guide RNA and undergoes a conformational change upon binding to recognize the target DNA sequence. A specific sequence on the guide RNA (about 20 nucleotides) complements the target DNA sequence through base pairing, with the REC domain facilitating accurate localization to the target DNA region through its interaction with the guide RNA. [...] \n## Mechanism of Cas9 Protein in Gene Editing\n### Recognition of Target DNA Sequence\nUpon binding with the guide RNA, the Cas9 protein forms a Cas9-sgRNA complex. This complex continuously searches for DNA within cells, and when it encounters the target DNA sequence complementary to the guide RNA, a stable double-strand structure forms through base pairing between the guide RNA and target DNA. Concurrently, the Cas9 protein's PAM recognition domain identifies the PAM sequence downstream of the target DNA sequence."
+        },
+        {
+          "url": "https://www.dl1.en-us.nina.az/Cas9.html",
+          "title": "Cas9",
+          "content": "# Cas9\n## Structural studies\nCas9 features a bi-lobed structure with an alpha-helical lobe (REC) and a nuclease lobe (NUC) containing HNH and RuvC domains, connected by a bridge helix. The HNH domain cleaves the target DNA strand, while RuvC cleaves the non-target strand. The PAM-interacting domain (PI, orange) recognizes the NGG PAM sequence. The sgRNA, replacing the crRNA-tracrRNA complex, forms a T-shaped structure with the target DNA."
+        }
+      ]
+    },
+    "Guide RNA design and target specificity in CRISPR-Cas9 editing": {
+      "results": [
+        {
+          "url": "https://www.genscript.com/gsfiles/techfiles/Design_high_specificity_CRISPR_Cas9_gRNAs_principles_tools.pdf",
+          "title": "https://www.genscript.com/gsfiles/techfiles/Design_high_specificity_CRISPR_Cas9_gRNAs_principles_tools.pdf",
+          "content": "Existing of PAM sequence • NGG • NAG Sequence similarity • higher similarity, higher risk Sequence similarity at 3’ increase off-target risk Step 3: Off-target Analysis 13 Target site: 5’- GTGTAAACGGATAATGGACANGG Distal Seed PAM Make Research Easy Knock-out: NHEJ to induce indels • early exons • function domain Knock-in: HR with donor template • Both exon and intron can be targeted • CDS (Coding DNA sequence) on exon can be better than intron for donor design • Avoid mis-targeting of donor [...] 32:279-284 gRNA sequences can be 17-20 nt in length to achieve similar levels of on-target gene editing Up to 10,000 fold improvement in target specificity when truncated (17 or 18 base pair) gRNA is used Using a shorter gRNA (17 or 18 nt) can greatly improve off-target specificity Make Research Easy Paired Cas9 nickases (Cas9n) • D10A Cas9 mutant allows for single strand nicking 17 5’ 3’ 3’ 5’ sgRNA 2 sgRNA 1 Target 2 Target 1 Cas9n N-bp sgRNA offset 5’ overhang Adapted from Ran AF. et al. [...] • FokI was fused to a catalytically inactive Cas9 (dCas9) mutant Make Research Easy Similar principle as gRNA design for wild-type Cas9 Two gRNAs are needed to target each strand of the target gene respectively Off-set, the distance between two gRNAs, should be considered • Cas9n: -4 to 20bp, wider range -8 to 100bp • FokI-dCas9: 14-17bp Paired gRNA Design for Cas9n and FokI-dCas9 18 Ran AF. et al. Double nicking by RNA-guided CRISPR Cas9 for enhanced genome editing specificity. Cell (2013)."
+        },
+        {
+          "url": "https://journal.hep.com.cn/fib/EN/10.1007/s11515-015-1366-y",
+          "title": "Overview of guide RNA design tools for CRISPR-Cas9 genome editing technology",
+          "content": "Chu et al., 2012; Enuameh et al., 2013) and transcription activator-like effector nucleases (TALENs) ( Joung and Sander, 2013), the target specificity of CRISPR-Cas9 is primarily dictated by a Watson-Crick pairing of a 20-base sequence at the 5′-end of the sgRNA with the target site instead of protein-DNA recognition, providing a much easier system to target multiple genes simultaneously. [...] pyogenes. The challenge is to be able to design a predictive algorithm to identify target sites that can be cleaved efficiently(aka efficacy) and for which the cognate gRNAs have little or no cleavage at other genomic locations (aka specificity). Therefore, ideal gRNAs would have high efficacy with great specificity."
+        }
+      ]
+    },
+    "Delivery methods for CRISPR-Cas9 components in eukaryotic cells": {
+      "results": [
+        {
+          "url": "https://www.youtube.com/watch?v=aXUlf4wWZ5g",
+          "title": "Delivery of CRISPR-Cas9 into Cells",
+          "content": "# Delivery of CRISPR-Cas9 into Cells\n## Transcript\nThe second method is to electroporate plasmids, which either contain the Cas9 molecule, the guide RNA, or where relevant the homology directed template. Once inside the cell these plasmids are then transcribed into RNA. The RNA for Cas9 is translated into the protein, which is then able to carry out the gene editing process. Chemical delivery allows the introduction of outside nucleic acids into the cell using chemicals."
+        },
+        {
+          "url": "https://bitesizebio.com/32080/getting-crispr-reagents-inside-cells",
+          "title": "4 Ways to Deliver CRISPR into Your Cells",
+          "content": "# Four Ways to Get CRISPR Reagents Into Your Cells\n## Four Methods to Deliver CRISPR Reagents\n### 1. Plasmid/Expression Vectors for CRISPR Explained!\n#### 2. Viral Vectors for CRISPR\n\nAnother option is to introduce the DNA encoding Cas9 and your gRNA into cells using viral vectors. Lentivirus is a popular choice, but other retroviruses (such as MSCV) may be used depending on the cell type.\n\nAs with using plasmids, this method will generally require you to clone your gRNA sequence into a vector. And the efficiency will depend in part on the transduction efficiency you can achieve in the cells you chose. [...] You have the option of introducing a selection marker or other tag to identify transduced cells and the ability to use separate vectors for Cas9 and your gRNA. As with stable transfection, viral integration may have a negative impact on your cells, so keep this in mind if you choose one of these methods. [...] \n### 3. Cas9 mRNA and gRNA\nIf cost isn’t an issue you can even pay someone to make them for you, saving you even more time! Then, introduce them into your cells by electroporation or microinjection.  You’ll have transient expression of Cas9 and the gRNA, which might be preferable, although you might lose some efficiency. Another drawback of this approach is that you won’t have a way to select for the cells that express both Cas9 and your gRNA. Again, this may or may not be a problem for your system."
+        }
+      ]
+    }
+  }
+}

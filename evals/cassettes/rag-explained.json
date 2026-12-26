@@ -1,0 +1,104 @@
+{
+  "case_id": "rag-explained",
+  "recorded_at": "2026-12-16",
+  "searches": {
+    "What is retrieval-augmented generation (RAG) and why is it used?": {
+      "results": [
+        {
+          "url": "https://www.redhat.com/en/blog/redefining-development-retrieval-augmented-generation-rag-revolution-software-engineering?dyn_redirect=es_en",
+          "title": "Redefining development: The retrieval-augmented generation (RAG) revolution in software engineering",
+          "content": "# What is retrieval-augmented generation (RAG)?\nIn simple terms, RAG uses the retriever to find useful information from a vast collection of texts, and then the generator uses that information to augment its LLM-based training to create new, coherent text. This approach helps improve the quality and relevance of AI-generated content by leveraging new and often more domain-specific knowledge outside of the vast dataset used to train the original LLM. It's commonly used in tasks like answering questions or summarizing text."
+        },
+        {
+          "url": "https://www.clarifai.com/blog/what-is-rag-retrieval-augmented-generation",
+          "title": "What is RAG? (Retrieval Augmented Generation)",
+          "content": "# What is RAG? (Retrieval Augmented Generation)\nRetrieval‑augmented generation (RAG) was proposed to solve this problem by grounding a model’s answers in external knowledge sources. In a RAG pipeline, a user’s query triggers a search over a knowledge base, relevant documents are retrieved and combined with the user’s prompt, and the LLM generates an answer that cites its sources. This simple idea makes answers more accurate, builds user trust and is cheaper to implement than retraining a model. [...] \n## Why do we need RAG?\nBecause LLMs like GPT‑4 have knowledge cut‑offs, they struggle to answer questions about recent events or domain‑specific facts. RAG addresses these issues by allowing models to search external sources and incorporate the retrieved evidence into their responses.\n\nMarket research underscores the growing importance of RAG. Menlo Ventures’ 2024 report noted that 51 % of generative AI teams use RAG, up from 31 % the prior year; only 9 % rely on fine‑tuning and 12 % on agentic architectures. [...] LLMs hallucinate and quickly become outdated. RAG solves these issues by retrieving relevant documents at inference time. Adoption studies show over half of generative AI teams already use RAG, and 86 % of organisations augment LLMs with RAG."
+        }
+      ]
+    },
+    "retrieval-augmented generation definition and components": {
+      "results": [
+        {
+          "url": "https://www.ibm.com/think/topics/retrieval-augmented-generation",
+          "title": "What is RAG (Retrieval Augmented Generation)? | IBM",
+          "content": "# The latest AI trends, brought to you by experts\nThis process showcases how RAG gets its name. The RAG system retrieves data from the knowledge base, augments the prompt with added context and generates a response.\n\nRAG systems contain four primary components:\n\nOther components might include a ranker, which ranks retrieved data based on relevance, and an output handler, which formats the generated response for the user."
+        },
+        {
+          "url": "https://scholarlens-iota.vercel.app/research-topics/retrieval-augmented-generation",
+          "title": "Retrieval-Augmented Generation: concepts, questions, and papers | ScholarLens",
+          "content": "# Retrieval-Augmented Generation\n## How it works\nDocuments are collected, segmented, indexed, and represented for retrieval. A query selects candidates through lexical, vector, or hybrid search; reranking can improve relevance. The model receives selected context and generates a response, ideally with citations and checks for unsupported claims.\n## Key concepts\n* Chunking and indexing\n* Dense and sparse retrieval\n* Reranking\n* Context selection\n* Grounded generation\n* Attribution and faithfulness"
+        }
+      ]
+    },
+    "how retrieval-augmented generation improves language model performance": {
+      "results": [
+        {
+          "url": "https://www.linkedin.com/top-content/artificial-intelligence/retrieval-augmented-generation-guide/how-retrieval-augmented-generation-improves-llm-performance",
+          "title": "How Retrieval-Augmented Generation Improves LLM Performance",
+          "content": "Query comes in - embed that too → The user prompt is embedded using the same embedding model → Perform a top-k nearest neighbor search to fetch the most relevant document chunks 4. Context injection → Combine retrieved chunks with the user query → Format this into a structured prompt for the generation model (e.g., Mistral, Claude, Llama) 5. [...] Generate the final output → LLM uses both the query and retrieved context to generate a grounded, context-rich response → Minimizes hallucinations and improves factuality at inference time 📚 What changes with RAG? Without RAG: 🧠 “I don’t have data on that.” With RAG: 🤖 “Based on \\[retrieved source], here’s what’s currently known…” Same model, drastically improved quality. [...] 🔍 Why this matters You need RAG when: → Your data changes daily (support tickets, news, policies) → You can’t afford hallucinations (legal, finance, compliance) → You want your LLMs to access your private knowledge base without retraining It’s the most flexible, production-grade approach to bridge static models with dynamic information."
+        },
+        {
+          "url": "https://www.researchgate.net/publication/393590507_A_Retrieval-augmented_Generation_Framework_with_Retriever_and_Generator_Modules_for_Enhancing_Factual_Consistency",
+          "title": "A Retrieval-augmented Generation Framework with Retriever and Generator Modules for Enhancing Factual...",
+          "content": "The RAG-augmented model significantly reduces the hallucination rate from 68% to 10% and increases the Knowledge F1 score from 17.7 to 26.0, outperforming a baseline LLM without retrieval. These results demonstrate that augmenting LLMs with retrieval substantially enhances their factual accuracy and reliability. This improvement is significant for time-sensitive and domain-specific applications, such as healthcare and legal contexts, where up-to-date and accurate information is critical. [...] Microsoft Machine Reading Comprehension Dataset (MS MARCO), and Covid-19 Open\n\nResearch Dataset (CORD-19). The RAG-augmented model significantly reduces the\n\nhallucination rate from 68% to 10% and increases the Knowledge F1 score from 17.7 to\n\n26.0, outperforming a baseline LLM without retrieval. These results demonstrate that\n\naugmenting LLMs with retrieval substantially enhances their factual accuracy and reliability."
+        }
+      ]
+    },
+    "examples of retrieval-augmented generation applications": {
+      "results": [
+        {
+          "url": "https://www.developnsolve.com/post/retrieval-augmented-generation-use-guide",
+          "title": "What Retrieval-Augmented Generation Is and When to Use It — DevelopNSolve",
+          "content": "# What Retrieval-Augmented Generation Is and When to Use It\n## What are practical examples of Retrieval-Augmented Generation in use?\n- Customer support chatbots: Delivering precise answers by retrieving product manuals or policy documents in real-time.\n- Legal document analysis: Assisting lawyers by generating summaries grounded in relevant case law and statutes.\n- Healthcare diagnostics: Providing clinicians with AI-generated insights supported by the latest medical research.\n- Educational tools: Creating personalized learning content based on up-to-date textbooks and resources."
+        },
+        {
+          "url": "https://www.gnani.ai/resources/blogs/what-is-retrieval-augmented-generation-rag",
+          "title": "What Is Retrieval Augmented Generation (RAG)? | Gnani AI",
+          "content": "# Common Use Cases of Retrieval Augmented Generation\n## Customer Support and Contact Centers\nAI agents use retrieval augmented generation to answer customer queries based on internal knowledge bases, policy documents, and historical tickets.\n\nThis improves first-contact resolution and reduces agent dependency.\n\n### Sales Enablement\n\nSales teams use retrieval augmented generation to query product documentation, pricing, competitive intelligence, and proposals in real time. [...] \n\n## Compliance and Risk Management\nRetrieval augmented generation enables AI systems to answer compliance queries using approved regulatory documents and internal SOPs.\n\n### Enterprise Search\n\nInternal teams use retrieval augmented generation as a conversational interface over enterprise data silos.\n\n### Analytics and Insights\n\nAI systems retrieve structured and unstructured data, then generate insights using retrieval augmented generation."
+        }
+      ]
+    },
+    "challenges and limitations of retrieval-augmented generation": {
+      "results": [
+        {
+          "url": "https://www.linkedin.com/top-content/artificial-intelligence/retrieval-augmented-generation-guide/challenges-of-retrieval-augmented-generation",
+          "title": "Challenges of Retrieval Augmented Generation",
+          "content": "LLMs don’t know what’s new. They hallucinate when uncertain. They can’t store or update knowledge. So we give them memory (vector databases). But memory without structure becomes noise. That’s where most RAG pipelines break: • Chunks are too small → no meaning • Chunks are too big → no precision • Retrieval pulls irrelevant context • Prompts can’t constrain hallucinations • No reasoning over multiple sources So “simple RAG” works in demos… and collapses in production."
+        },
+        {
+          "url": "https://www.emergentmind.com/topics/retrieval-augmented-generation-rag-pipeline",
+          "title": "Retrieval-Augmented Generation Pipeline",
+          "content": "# Retrieval-Augmented Generation Pipeline\n## 4. Benchmarks, Evaluation Protocols, and Known Limitations\n- Retrieval noise leading to irrelevant or even adversarial context\n- Increased pipeline complexity and computational overhead due to multi-stage design\n- Disalignment between retriever and generator latent spaces, risking poor knowledge integration\n- Hyperparameter proliferation (e.g., top-k tuning), complicating operational deployment\n- Prompt/context length inflation and associated slowdowns—especially acute in models with tight context windows"
+        }
+      ]
+    },
+    "retrieval-augmented generation definition and core components": {
+      "results": [
+        {
+          "url": "https://support@answerthis.io/questions/what-is-retrieval-augmented-generation-wXU",
+          "title": "What is retrieval augmented generation? | AnswerThis",
+          "content": "# What is retrieval augmented generation?\nRetrieval-augmented generation (RAG) is a method that combines information retrieval with a generative language model. Instead of relying only on the model’s internal, parameterized knowledge, a RAG system searches an external knowledge source at inference time, selects relevant documents or passages, adds them to the model’s input, and generates an answer conditioned on that retrieved context. [...] Its core components are therefore a retriever, which finds evidence, and a generator, which uses that evidence to produce fluent text \\[citation\\_10xdba] \\[citation\\_1167z0].\n\nA typical workflow is: (1) split and index documents, often using lexical, vector, or hybrid representations; (2) convert the user’s question into a search query; (3) retrieve and sometimes rerank relevant passages; and (4) place the selected passages in the prompt for answer generation."
+        },
+        {
+          "url": "https://www.pinecone.io/learn/retrieval-augmented-generation",
+          "title": "Retrieval-Augmented Generation (RAG) | Pinecone",
+          "content": "# Retrieval-Augmented Generation (RAG)\n## What is Retrieval-Augmented Generation?\n1. Ingestion: authoritative data like company proprietary data is loaded into a data source, like a Pinecone vector database\n2. Retrieval: relevant data is retrieved from an external data source based on a user query\n3. Augmentation: the retrieved data and the user query are combined into a prompt to provide the model with context for the generation step\n4. Generation: the model generates output from the augmented prompt, using the context to drive a more accurate and relevant response. [...] \nShows traditional RAG from user query and chunking/embedding to vector search and rerank to generated LLM output.\n\nTraditional RAG\n\nBy combining relevant data from an external data source with the user’s query and providing it to the model as context for the generation step, the model will use it to generate a more accurate and relevant output.\n\nRAG provides the following benefits: [...] \n### RAG in support of agentic workflows\nBut this traditional RAG approach is simple, often with a vector database and a one-shot prompt with context sent to the model to generate output. With the rise of AI agents, agents are now orchestrators of the core RAG components to:\n* construct more effective queries\n* access additional retrieval tools\n* evaluate the accuracy and relevance of the retrieved context\n* apply reasoning to validate retrieved information, to trust or discard it."
+        }
+      ]
+    },
+    "applications of retrieval-augmented generation in industry": {
+      "results": [
+        {
+          "url": "https://www.gnani.ai/resources/blogs/what-is-retrieval-augmented-generation-rag",
+          "title": "What Is Retrieval Augmented Generation (RAG)? | Gnani AI",
+          "content": "# Common Use Cases of Retrieval Augmented Generation\n## Customer Support and Contact Centers\nAI agents use retrieval augmented generation to answer customer queries based on internal knowledge bases, policy documents, and historical tickets.\n\nThis improves first-contact resolution and reduces agent dependency.\n\n### Sales Enablement\n\nSales teams use retrieval augmented generation to query product documentation, pricing, competitive intelligence, and proposals in real time. [...] \n\n## Compliance and Risk Management\nRetrieval augmented generation enables AI systems to answer compliance queries using approved regulatory documents and internal SOPs.\n\n### Enterprise Search\n\nInternal teams use retrieval augmented generation as a conversational interface over enterprise data silos.\n\n### Analytics and Insights\n\nAI systems retrieve structured and unstructured data, then generate insights using retrieval augmented generation."
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-use-cases.html#skip-link",
+          "title": "Use cases for Retrieval Augmented Generation - AWS Prescriptive Guidance",
+          "content": "# Use cases for Retrieval Augmented Generation\nThe following are common use cases for using a RAG approach:\n- Industrial or manufacturing – In manufacturing, RAG helps you quickly access critical information, such as factory plant operations. It can also help with decision-making processes, troubleshooting, and organizational innovation. For manufacturers who operate within stringent regulatory frameworks, RAG can swiftly retrieve updated regulations and compliance standards from internal and external sources, such as from industry standards "
+        }
+      ]
+    }
+  }
+}

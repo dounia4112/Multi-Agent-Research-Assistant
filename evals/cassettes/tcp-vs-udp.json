@@ -1,0 +1,174 @@
+{
+  "case_id": "tcp-vs-udp",
+  "recorded_at": "2026-12-14",
+  "searches": {
+    "TCP vs UDP protocol differences in reliability and ordering": {
+      "results": [
+        {
+          "url": "https://algoinsight.io/articles/tcp-vs-udp",
+          "title": "TCP vs UDP | AlgoInsight",
+          "content": "# TCP vs UDP\n## UDP: fast and connectionless\nUDP (User Datagram Protocol) is connectionless and unreliable (in the technical sense - it makes no delivery guarantees). It just sends data - packets called datagrams - to the destination without establishing a connection, without acknowledgments, without retransmission, and without ordering. Fire and forget. If a packet is lost, it's lost; UDP doesn't notice or care. If packets arrive out of order, UDP delivers them as they come. [...] \n## The core trade-off\nTCP gives you reliability and ordering at the cost of overhead and latency. UDP gives you speed and low overhead at the cost of reliability. Everything else follows from this. TCP is the right default when your data must arrive correctly and completely - losing or scrambling it would break things. UDP is the right choice when speed matters more than perfection, and the occasional lost packet is acceptable or can be handled by the application. [...] \n|  | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (handshake) | Connectionless (no setup) |\n| Reliability | Guaranteed delivery (retransmits lost data) | No guarantee (lost packets stay lost) |\n| Ordering | In-order delivery | No ordering |\n| Speed / overhead | Slower, more overhead | Faster, low overhead |\n| Error handling | Built-in (acks, retransmission) | None (up to the application) |\n| Best for | Data that must arrive intact | Speed-critical, loss-tolerant data |"
+        },
+        {
+          "url": "https://www.pubnub.com/guides/tcp-vs-udp",
+          "title": "TCP vs UDP comparison",
+          "content": "# TCP vs UDP Comparison\n## Key Differences Between TCP and UDP\n#### Reliability\n\nTCP is built to ensure that all data sent by the application is received by the other side, and in the correct order. It uses acknowledgments (ACKs) to confirm receipt of data and retransmits any packets that are lost during transmission. In contrast, UDP does not provide any reliability mechanisms. Once a datagram (packet) is sent, UDP does not check whether it was received or retransmit it if it was lost. As a result, UDP is faster but less reliable than TCP. [...] \n\n#### Data Transmission\n\nTCP transmits data as a continuous stream, ensuring that the packets are received in the same order they were sent. If packets arrive out of order, TCP will reorder them. UDP, on the other hand, sends data in distinct, independent packets called datagrams. Since there’s no reordering, packets can arrive in any sequence or may even be lost, making UDP suitable for applications that don’t require perfectly ordered data."
+        }
+      ]
+    },
+    "TCP vs UDP connection-oriented vs connectionless characteristics": {
+      "results": [
+        {
+          "url": "https://networkinterview.com/tcp-vs-udp",
+          "title": "TCP vs UDP » Network Interview",
+          "content": "# TCP vs UDP\n## 1. Connection Handling\n- TCP: Connection-oriented. Establishes a connection (3-way handshake: SYN, SYN-ACK, ACK) before data transfer and terminates it (FIN/ACK) afterward.\n- UDP: Connectionless. No handshake; data is sent immediately without setup.\n### 2. Reliability\n- TCP: Reliable. Guarantees delivery using acknowledgments (ACKs), retransmissions, and error checking.\n- UDP: Unreliable. No ACKs, retransmissions, or guarantees of delivery. [...] \n# Difference between TCP and UDP\nBelow table summarizes the difference between UDP and TCP:\n|  |  |  |\n|---|---|---|\n| Feature | TCP | UDP |\n| Connection | Connection-oriented | Connectionless |\n| Reliability | Reliable (ACKs, retransmits) | Unreliable (no guarantees) |\n| Ordering | In-order delivery | No ordering |\n| Speed | Slower (overhead) | Faster (minimal overhead) |\n| Flow Control | Yes (adjusts rate) | No |\n| Header Size | 20-60 bytes | 8 bytes |\n| Use Cases | Web, Email, File Transfer | Streaming, Gaming, VoIP |"
+        },
+        {
+          "url": "https://algoinsight.io/articles/tcp-vs-udp",
+          "title": "TCP vs UDP | AlgoInsight",
+          "content": "# TCP vs UDP\n## The core trade-off\n|  | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (handshake) | Connectionless (no setup) |\n| Reliability | Guaranteed delivery (retransmits lost data) | No guarantee (lost packets stay lost) |\n| Ordering | In-order delivery | No ordering |\n| Speed / overhead | Slower, more overhead | Faster, low overhead |\n| Error handling | Built-in (acks, retransmission) | None (up to the application) |\n| Best for | Data that must arrive intact | Speed-critical, loss-tolerant data |"
+        }
+      ]
+    },
+    "TCP vs UDP overhead and header size comparison": {
+      "results": [
+        {
+          "url": "https://medium.com/@nay1228/exploring-the-differences-between-tcp-and-udp-a-deep-dive-comparison-d6c42b2b1688",
+          "title": "Medium",
+          "content": "# Exploring the Differences Between TCP and UDP: A Deep-Dive Comparison\n## Overhead and latency (TCP higher than UDP)\n- TCP has higher overhead compared to UDP due to its reliability mechanisms and larger header size. The TCP header is typically 20 bytes long (without options) and contains fields for source and destination ports, sequence number, acknowledgment number, flags, window size, checksum, and urgent pointer. Additionally, TCP’s three-way handshake, acknowledgments, retransmissions, and flow control mechanisms introduce extra packets and processing overhead. This overhead contributes to higher latency, [...] \n- UDP has lower overhead and latency compared to TCP. The UDP header is only 8 bytes long and contains fields for source and destination ports, length, and checksum. UDP’s connectionless nature eliminates the need for connection establishment and termination, reducing the number of packets exchanged. Moreover, UDP does not employ reliability mechanisms like acknowledgments or retransmissions, further reducing the overhead and latency. This makes UDP suitable for applications that prioritize fast "
+        },
+        {
+          "url": "https://www.openpcap.com/protocols/tcp-vs-udp",
+          "title": "TCP vs UDP: Key Differences, Headers, and Use Cases",
+          "content": "# TCP vs UDP: The Definitive Comparison\n> \n> In Wireshark, filter with\n> \n> `tcp` or `udp`, and check Protocol Hierarchy to see the traffic mix at a glance.\n\n## Header Comparison: 20+ Bytes vs 8 Bytes\n\nThe fastest way to tell the protocols apart on the wire is the header. A TCP segment carries a minimum 20-byte header (up to 60 bytes with options). A UDP datagram carries a fixed 8-byte header. That difference matters: on a 1460-byte MSS Ethernet frame, TCP overhead plus IP is 40 bytes, while UDP plus IP is only 28 bytes. [...] \n## What the overhead looks like in two real captures\nThe tables above describe the protocols. These numbers come from two files in our sample library, one exchange each:\n| TCP — tcp-connection-lifecycle.pcap | UDP — dns-query-response.pcap |  |\n|---|---|---|\n| Transport header per segment | 20 bytes, 40 on the two packets that carry options | 8 bytes |\n| Payload in the exchange | 66 bytes, then 116 bytes back | eight datagrams, 33–61 bytes of payload each (41–69 bytes on the wire) | [...] \n## TCP vs UDP FAQ\n### Is UDP faster than TCP?\nUDP has lower per-packet overhead (an 8-byte header vs TCP's 20-60 bytes) and skips the handshake, so it delivers each packet with less latency. But on a lossy network, TCP's retransmissions actually get more data through reliably. UDP is \"faster\" only for latency-sensitive real-time traffic where a dropped packet is preferable to a delayed one."
+        }
+      ]
+    },
+    "TCP vs UDP use cases in real-world applications": {
+      "results": [
+        {
+          "url": "https://ostinato.org/guides/tcp-vs-udp-understanding-differences-and-use-cases",
+          "title": "TCP vs UDP - Understanding the differences and use cases",
+          "content": "# Choosing the Right Communication Mode\nReliable Communication: Use TCP for applications that require guaranteed delivery and order, like sending important files or emails where errors are unacceptable.\n\nReal-Time Interaction: Use UDP for applications that prioritize speed over perfect delivery, such as online gaming or live streaming where slight delays or occasional missing data can be tolerated. [...] \n# Real-World Examples\nEmails rely on TCP to ensure reliable delivery of messages and attachments, even if it takes a bit longer.\n\nVoIP calls leverage UDP to prioritize real-time voice chat, even if there might be occasional dropped packets causing brief audio glitches or distortions. Apart from voice/video applications, UDP finds usage in service provider networks where the underlay is a (layer 3) IP network. We shall talk about this in detail in a future guides post."
+        },
+        {
+          "url": "https://codewithvenu.com/blog/SystemDesign/02-Networking-And-Web-Fundamentals/03-TCP-vs-UDP",
+          "title": "TCP vs UDP for System Design | CodeWithVenu | CodeWithVenu",
+          "content": "# TCP Use Cases\nUse TCP when:\n* Banking Transactions\n* REST APIs\n* Spring Boot Applications\n* Database Communication\n* File Uploads\n* Email\n* E-commerce Orders\n* User Authentication\n# UDP Use Cases\n\nUse UDP when:\n* Live Video Streaming\n* Voice Calls\n* Online Gaming\n* Live Sports Streaming\n* DNS Queries\n* IoT Sensor Data\n* Real-time Telemetry"
+        }
+      ]
+    },
+    "Differences between TCP and UDP protocols": {
+      "results": [
+        {
+          "url": "https://www.openpcap.com/protocols/tcp-vs-udp",
+          "title": "TCP vs UDP: Key Differences, Headers, and Use Cases",
+          "content": "# TCP vs UDP: The Definitive Comparison\nTCP is a connection-oriented, reliable transport protocol that guarantees ordered delivery of every byte; UDP is a connectionless, best-effort protocol that sends datagrams with no acknowledgment, no retransmission, and no ordering. The practical difference between TCP and UDP is that TCP trades latency for reliability, while UDP trades reliability for speed and low overhead. [...] > Key Takeaways\n> \n> TCP uses a 20–60 byte header with sequence numbers, flags, and a window field; UDP uses a fixed 8-byte header with only four fields.\n> \n> TCP guarantees delivery through ACKs and retransmission; UDP sends each datagram once and forgets it.\n> \n> TCP requires a three-way handshake before any data; UDP sends data immediately with zero setup.\n> \n> TCP provides flow control and congestion control; UDP provides neither, so applications like QUIC and WebRTC implement their own."
+        },
+        {
+          "url": "https://mundobytes.com/en/Differences-between-TCP-and-UDP",
+          "title": "Differences between TCP and UDP and when to use each one",
+          "content": "# Differences between TCP and UDP: Complete Guide to Network Protocols\n## Fundamental differences between TCP and UDP\n* Connection-oriented: TCP establishes a pre-channel, UDP does not.\n* Guaranteed delivery: TCP guarantees that everything arrives, UDP does not.\n* Order: TCP reorders packets, UDP delivers them as they fall.\n* Header: TCP uses a minimum of 20 bytes, UDP only 8.\n* Speed: UDP is much faster.\n* Reliability: TCP is the most reliable.\n* Broadcast/Multicast: UDP allows it, TCP does not."
+        }
+      ]
+    },
+    "TCP vs UDP performance comparison": {
+      "results": [
+        {
+          "url": "https://devops-daily.com/posts/udp-vs-tcp-performance-comparison",
+          "title": "UDP vs TCP: How Much Faster Is UDP Really?",
+          "content": "# UDP vs TCP: How Much Faster Is UDP Really?\nIn our localhost test, TCP sent 2 to 6 times more messages per second than UDP, and UDP lost up to 2.8% of them. The UDP header is 8 bytes and the TCP header 20 bytes (32 with timestamps), so headers are rarely the difference. Choose UDP for traffic where a late packet is worth less than a lost one, such as calls, games and DNS, and TCP or QUIC for everything that must arrive complete. [...] \n## Header Overhead Comparison\nFor a 1500-byte packet, TCP uses about 32 bytes (2.1%) while UDP uses 8 bytes (0.5%). This difference is minimal. For tiny packets like gaming updates or DNS queries, the percentage is higher but still not the main factor.\n\n## Real Performance Numbers\n\nTo see what the protocols cost on one machine, we sent 100,000 messages of three sizes from one Python process to a receiver process over localhost, once with UDP and once with TCP, and counted what arrived: [...] \nWe ran it twice; the numbers of the two runs differ by less than 6%:\n| Message size | UDP messages/s | UDP delivered | TCP messages/s | TCP delivered |\n|---|---|---|---|---|\n| 100 bytes | 53,788-55,403 | 100% | 323,061-341,262 | 100% |\n| 1,400 bytes | 50,817-52,482 | 99.3-99.7% | 299,205-309,291 | 100% |\n| 8,000 bytes | 43,072-44,953 | 97.2-99.2% | 91,334-94,371 | 100% |"
+        },
+        {
+          "url": "https://www.linkedin.com/pulse/tcp-vs-udp-understanding-key-differences-use-cases-alvis-cheng-0izqe",
+          "title": "TCP vs. UDP: Understanding Key Differences and Use Cases",
+          "content": "# TCP vs. UDP: Understanding Key Differences and Use Cases\n## 7. Performance Comparison: TCP vs. UDP\n- Latency: UDP has lower latency than TCP because it lacks the overhead of connection establishment and acknowledgment.\n- Throughput: TCP can handle larger data sizes more efficiently, thanks to its flow control and congestion management.\n- Reliability: TCP is inherently more reliable due to its error-checking and retransmission capabilities, while UDP sacrifices reliability for speed."
+        }
+      ]
+    },
+    "TCP reliability mechanisms vs UDP reliability": {
+      "results": [
+        {
+          "url": "https://www.pubnub.com/guides/tcp-vs-udp",
+          "title": "TCP vs UDP comparison",
+          "content": "# TCP vs UDP Comparison\n## Key Differences Between TCP and UDP\n#### Reliability\n\nTCP is built to ensure that all data sent by the application is received by the other side, and in the correct order. It uses acknowledgments (ACKs) to confirm receipt of data and retransmits any packets that are lost during transmission. In contrast, UDP does not provide any reliability mechanisms. Once a datagram (packet) is sent, UDP does not check whether it was received or retransmit it if it was lost. As a result, UDP is faster but less reliable than TCP."
+        },
+        {
+          "url": "https://medium.com/@nay1228/exploring-the-differences-between-tcp-and-udp-a-deep-dive-comparison-d6c42b2b1688",
+          "title": "Medium",
+          "content": "# Exploring the Differences Between TCP and UDP: A Deep-Dive Comparison\n## Reliable (TCP) vs unreliable (UDP)\n<!--THE END-->\n- UDP does not guarantee reliable delivery of data packets. It does not employ acknowledgments, retransmissions, or extensive error checking mechanisms. Once a UDP datagram is sent, the sender does not track its delivery status or attempt to resend it if it gets lost in transit. This lack of reliability makes UDP suitable for applications that can handle occasional data loss or prefer faster transmission over guaranteed delivery. [...] \n## Error checking and recovery (TCP) vs minimal error checking (UDP)\n- TCP performs extensive error checking and recovery to ensure data integrity. It uses checksums to detect errors in the transmitted data and headers. If an error is detected, TCP discards the corrupted segment and requests retransmission from the sender. It also implements sequence numbers and acknowledgments to identify and recover from lost or duplicated segments. These error checking and recovery mechanisms make TCP highly reliable but introduce additional overhead and latency. [...] \n## UDP In-Depth\n### Lack of Reliability Mechanisms\nUDP does not implement reliability mechanisms like TCP. It does not perform sequencing, acknowledgments, retransmissions, flow control, or congestion control.\n\n## Case Studies\n\n### File Transfer (TCP)\n\nFile transfer protocols like FTP and SFTP utilize TCP to ensure reliable and ordered delivery of file data."
+        }
+      ]
+    },
+    "UDP use cases and limitations": {
+      "results": [
+        {
+          "url": "https://www.exam-topics.net/blog/understanding-the-user-datagram-protocol-udp-in-networking",
+          "title": "Understanding the User Datagram Protocol (UDP) in Networking – ExamTopics",
+          "content": "# Advantages and Limitations of UDP\nIts small header size contributes to minimal processing overhead, allowing applications to achieve high throughput. UDP is particularly suitable for applications where real-time performance is critical, such as gaming, live streaming, and voice or video communication. Its ability to send data to multiple recipients simultaneously further enhances its efficiency in scenarios requiring distribution to large groups.\n\nDespite these advantages, UDP has notable limitations. [...] It does not guarantee the delivery or ordering of packets, and it provides only basic error detection through the checksum. Applications that require reliable delivery, such as file transfers, database synchronization, or email, typically use TCP instead. Additionally, the connectionless nature of UDP makes it more vulnerable to certain types of attacks, including IP spoofing and amplification attacks, which can be exploited in distributed denial-of-service scenarios."
+        },
+        {
+          "url": "http://cylospark.liveblog365.com/2024/12/25/udp-advantages-disadvantages-and-expert-guide",
+          "title": "UDP: Advantages, Disadvantages, and Expert Guide - CyloSpark",
+          "content": "# UDP: Advantages, Disadvantages, and Expert Guide\nUDP is often used in situations where timely delivery of data is important, such as live video streaming, online gaming, and Voice over IP (VoIP) applications. The protocol has very low overhead and is very simple which allows for data to be sent very fast but lacks reliability and error correction. UDP does not guarantee that packets will arrive in order or that they will arrive at all, making it unsuitable for scenarios where data delivery must be guaranteed. [...] \n# Disadvantages of UDP\n1. Lack of Reliability  \n   UDP protocol does not guarantee that the data will arrive intact. Because of its connectionless nature, packets can be lost, duplicated, or arrive out of order. It has no retransmission or acknowledgment features like TCP, so it is not a fit for applications that need accurate and complete data. This lack of guaranteed delivery can lead to degraded performance in certain use cases (e.g., file transfers where 100% of all packets must be delivered correctly)."
+        }
+      ]
+    },
+    "TCP vs UDP protocol differences": {
+      "results": [
+        {
+          "url": "https://www.scribd.com/document/841660659/Difference-between-TCP-UDP",
+          "title": "TCP vs UDP: Key Differences Explained | PDF | Transmission Control Protocol | Computer Engineering",
+          "content": "TCP and UDP are both communication protocols used for data transmission over networks, with TCP being connection-oriented and providing error-checking and guaranteed delivery, while UDP is connectionless and does not guarantee delivery or error recovery. TCP is slower and more reliable, using sequencing and handshakes, whereas UDP is faster, has a fixed header size, and supports broadcasting. Common applications of TCP include HTTP and FTP, while UDP is used in DNS and VoIP."
+        },
+        {
+          "url": "https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp",
+          "title": "TCP vs. UDP - GeeksforGeeks",
+          "content": "# TCP vs. UDP\n## Differences between TCP and UDP\n| TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n| --- | --- |\n| Connection-oriented; uses a three-way handshake | Connectionless; no handshake |\n| Guarantees reliable data delivery | Does not guarantee delivery |\n| Uses acknowledgements (ACKs) | No acknowledgements |\n| Supports retransmission of lost packets | No retransmission support | [...] \n| Ensures packets are delivered in order | Does not ensure ordering |\n| Provides flow control and congestion control | No flow or congestion control |\n| Slower due to higher overhead | Faster with minimal overhead |\n| Variable header size (20–60 bytes) | Fixed header size (8 bytes) | [...] \n| Treats data as a continuous byte stream | Treats data as independent messages |\n| Does not support broadcasting or multicasting | Supports broadcasting and multicasting |\n| Used by HTTP, HTTPS, FTP, SMTP | Used by DNS, DHCP, VoIP, Streaming |"
+        }
+      ]
+    },
+    "TCP reliability mechanisms vs UDP": {
+      "results": [
+        {
+          "url": "https://www.pubnub.com/guides/tcp-vs-udp",
+          "title": "TCP vs UDP comparison",
+          "content": "# TCP vs UDP Comparison\n## Key Differences Between TCP and UDP\n#### Reliability\n\nTCP is built to ensure that all data sent by the application is received by the other side, and in the correct order. It uses acknowledgments (ACKs) to confirm receipt of data and retransmits any packets that are lost during transmission. In contrast, UDP does not provide any reliability mechanisms. Once a datagram (packet) is sent, UDP does not check whether it was received or retransmit it if it was lost. As a result, UDP is faster but less reliable than TCP."
+        },
+        {
+          "url": "https://medium.com@medium.com/@nay1228/exploring-the-differences-between-tcp-and-udp-a-deep-dive-comparison-d6c42b2b1688",
+          "title": "Medium",
+          "content": "# Exploring the Differences Between TCP and UDP: A Deep-Dive Comparison\n## Reliable (TCP) vs unreliable (UDP)\n<!--THE END-->\n- UDP does not guarantee reliable delivery of data packets. It does not employ acknowledgments, retransmissions, or extensive error checking mechanisms. Once a UDP datagram is sent, the sender does not track its delivery status or attempt to resend it if it gets lost in transit. This lack of reliability makes UDP suitable for applications that can handle occasional data loss or prefer faster transmission over guaranteed delivery. [...] \n## Error checking and recovery (TCP) vs minimal error checking (UDP)\n- TCP performs extensive error checking and recovery to ensure data integrity. It uses checksums to detect errors in the transmitted data and headers. If an error is detected, TCP discards the corrupted segment and requests retransmission from the sender. It also implements sequence numbers and acknowledgments to identify and recover from lost or duplicated segments. These error checking and recovery mechanisms make TCP highly reliable but introduce additional overhead and latency. [...] \n## UDP In-Depth\n### Lack of Reliability Mechanisms\nUDP does not implement reliability mechanisms like TCP. It does not perform sequencing, acknowledgments, retransmissions, flow control, or congestion control.\n\n## Case Studies\n\n### File Transfer (TCP)\n\nFile transfer protocols like FTP and SFTP utilize TCP to ensure reliable and ordered delivery of file data."
+        }
+      ]
+    },
+    "TCP connection-oriented vs UDP connectionless": {
+      "results": [
+        {
+          "url": "https://www.masaischool.com/resources/tcp-vs-udp-difference",
+          "title": "TCP vs UDP: Differences, Handshake and When to Use UDP",
+          "content": "Short answer\n\nTCP is connection-oriented: it sets up a connection with a three-way handshake, then delivers bytes reliably and in order, with flow and congestion control. UDP is connectionless: it sends independent datagrams with no handshake, no retransmission and no ordering, which makes it lighter and lower-latency for real-time traffic. [...] \n# TCP vs UDP: the difference table\n| Feature | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented: handshake before data | Connectionless: just send |\n| Reliability | Acknowledgements and retransmission of lost data | None built in; lost datagrams stay lost |\n| Ordering | Bytes delivered in order | No ordering guarantee across datagrams |\n| Data model | Byte stream, no message boundaries | Datagrams, boundaries preserved |"
+        },
+        {
+          "url": "https://algoinsight.io/articles/tcp-vs-udp",
+          "title": "TCP vs UDP | AlgoInsight",
+          "content": "# TCP vs UDP\n## The core trade-off\n|  | TCP | UDP |\n|---|---|---|\n| Connection | Connection-oriented (handshake) | Connectionless (no setup) |\n| Reliability | Guaranteed delivery (retransmits lost data) | No guarantee (lost packets stay lost) |\n| Ordering | In-order delivery | No ordering |\n| Speed / overhead | Slower, more overhead | Faster, low overhead |\n| Error handling | Built-in (acks, retransmission) | None (up to the application) |\n| Best for | Data that must arrive intact | Speed-critical, loss-tolerant data |"
+        }
+      ]
+    },
+    "Use cases for TCP and UDP": {
+      "results": [
+        {
+          "url": "https://www.designgurus.io/blog/udp-vs-tcp",
+          "title": "TCP vs UDP: The Key Differences Every Developer Should Know",
+          "content": "# TCP vs UDP: The Key Differences Every Developer Should Know\n## TCP vs UDP: Key Differences\nBoth are transport-layer protocols used to send data over the internet, but they operate quite differently:\n| Feature | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n|---|---|---|\n| Speed & Overhead | Slower due to added reliability mechanisms | Faster with minimal overhead |\n| Use Cases | Web pages, file transfers, emails | Video streaming, online games, VoIP, DNS |\n| Header Size | Larger (typically 20 bytes) | Smaller (8 bytes) | [...] \n## When to Use TCP vs UDP (Use Cases)\n- TCP – Reliability First: Use TCP when every piece of data must arrive intact, even if it's a bit slower. Examples: web pages, file transfers, emails – missing data in these can cause big problems, so TCP's strict delivery is essential.\n- UDP – Speed First: Use UDP when speed matters more than perfect accuracy, and a little data loss is okay. Examples: live video streams, online games, VoIP calls – a quick glitch is better than a long lag. Even DNS lookups use UDP for fast responses."
+        },
+        {
+          "url": "https://www.enveu.com/blog/tcp-vs-udp",
+          "title": "TCP vs UDP: Advantages, Differences & When to Use",
+          "content": "# TCP vs UDP: What's the Difference and When to Use Each?\n## When to use UDP vs TCP\nThe rule of thumb: choose TCP when every byte must arrive; choose UDP when a late byte is worse than a missing one.\n| Use case | Protocol | Why |\n|:--|:--|:--|\n| File transfer, email, web (HTTP/1-2) | TCP | Completeness and order are essential |\n| On-demand / VOD streaming (HLS, DASH) | TCP | Buffered playback tolerates retransmission |\n| Live low-latency video, VoIP | UDP | Speed beats perfection; late packets are useless | [...] \n| Online gaming | UDP | Real-time state updates need minimal delay |\n| DNS lookups | UDP | Tiny, fast, single request/response |\n| Modern web (HTTP/3) | UDP (via QUIC) | QUIC adds reliability on top of UDP's speed |"
+        }
+      ]
+    }
+  }
+}
