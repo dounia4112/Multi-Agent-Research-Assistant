@@ -310,6 +310,30 @@ def test_harness_end_to_end(fake_pipeline, eval_dirs):
     assert "Evals failed" in (eval_dirs / "r3" / "summary.md").read_text(encoding="utf-8")
 
 
+def test_replay_needs_no_tavily_key(fake_pipeline, eval_dirs, monkeypatch):
+    """CI has no Tavily key: the recorded results must still reach the pipeline."""
+    fake_pipeline(quality=4)
+    run.main(["--record", "--no-judge", "--out", str(eval_dirs / "r1")])
+    monkeypatch.delenv("TAVILY_API_KEY")
+    run.main(["--no-judge", "--out", str(eval_dirs / "r2")])
+    results = [json.loads(l) for l in (eval_dirs / "r2" / "results.jsonl").read_text().splitlines()]
+    assert all(r["error"] is None and len(r["search_results"]) == 3 for r in results)
+    assert "TAVILY_API_KEY" not in run.os.environ
+
+
+def test_failed_searches_are_an_error_not_a_low_score(fake_pipeline, eval_dirs, monkeypatch):
+    fake_pipeline(quality=4)
+    run.main(["--record", "--no-judge", "--out", str(eval_dirs / "r1")])
+
+    def broken_search(self, *args, **kwargs):
+        raise RuntimeError("search down")
+
+    monkeypatch.setattr(replay.Cassette, "search", broken_search)
+    assert run.main(["--no-judge", "--out", str(eval_dirs / "r2")]) == 1
+    results = [json.loads(l) for l in (eval_dirs / "r2" / "results.jsonl").read_text().splitlines()]
+    assert "no search results" in results[0]["error"]
+
+
 def test_missing_cassette_fails_the_run(fake_pipeline, eval_dirs):
     fake_pipeline(quality=4)
     assert run.main(["--no-judge", "--out", str(eval_dirs / "r")]) == 1

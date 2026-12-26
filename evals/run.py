@@ -72,6 +72,11 @@ def run_case(graph, case: Case, mode: str) -> dict:
     result = {"case_id": case.id, "query": case.query, "tags": case.tags, "critical": case.critical,
               "report": "", "sub_tasks": [], "search_results": [], "facts": [], "error": None}
     real_client = search_mod.TavilyClient
+    # The web searcher reads the key even when searches are replayed; without one (as in CI)
+    # every search would fail and the reports would be scored as if nothing had been found.
+    placeholder_key = mode == "replay" and not os.environ.get("TAVILY_API_KEY")
+    if placeholder_key:
+        os.environ["TAVILY_API_KEY"] = "replay"
     started = time.monotonic()
     try:
         cassette = Cassette(case.id, mode)
@@ -81,6 +86,8 @@ def run_case(graph, case: Case, mode: str) -> dict:
             for _, state in run_pipeline(graph, case.query, source="eval"):
                 pass
         cassette.save()
+        if not state["search_results"] and any(s["results"] for s in cassette.searches.values()):
+            raise RuntimeError("the pipeline got no search results although some are recorded")
         result.update(
             report=state["draft"], sub_tasks=state["sub_tasks"], search_results=state["search_results"],
             facts=state["synthesized_facts"], checks=run_checks(state), stats=run_stats(state),
@@ -93,6 +100,8 @@ def run_case(graph, case: Case, mode: str) -> dict:
         result["error"] = f"{type(exc).__name__}: {exc}"
     finally:
         search_mod.TavilyClient = real_client
+        if placeholder_key:
+            del os.environ["TAVILY_API_KEY"]
     result.setdefault("checks", {})
     result["seconds"] = round(time.monotonic() - started, 1)
     return result
