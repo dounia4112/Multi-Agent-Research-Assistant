@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   evals:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # newer images have no build of the Python in .python-version
     timeout-minutes: 60
     env:
       # Prefer a key from a separate Groq account, so evals never use up the live app's daily quota

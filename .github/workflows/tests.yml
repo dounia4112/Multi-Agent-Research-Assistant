@@ -8,7 +8,7 @@ on:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # newer images have no build of the Python in .python-version
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
