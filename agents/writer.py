@@ -6,8 +6,13 @@ from state import ResearchState
 WRITER_PROMPT = """
 Write a well-structured research report in Markdown about: "{query}"
 
-Use these verified facts:
+Facts gathered from web searches:
 {facts}
+
+Use only these facts. Do not add findings, numbers or sources that are not in them.
+If they do not answer the question, or do not mention the person, organization or document
+it asks about, say so clearly in the Executive Summary and do not guess the answer.
+If the question rests on something the facts contradict, correct it.
 
 {revision_instruction}
 
@@ -22,7 +27,7 @@ Bullet points covering the most important facts.
 2-3 paragraphs with deeper interpretation.
 
 ## References
-List the sources mentioned in the facts.
+List the sources mentioned in the facts, or write "No relevant sources were found."
 
 Write the full report now. No preamble, start directly with ## Executive Summary.
 """

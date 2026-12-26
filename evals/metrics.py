@@ -1,9 +1,12 @@
 """Deterministic checks: free, instant, and the same answer every time."""
 import re
 
+from agents.synthesizer import NO_ANSWER_FACT, NO_RESULTS_FACT
+
 REQUIRED_SECTIONS = ["Executive Summary", "Key Findings", "Analysis", "References"]
 MIN_SUB_TASKS, MAX_SUB_TASKS = 3, 5
 MIN_WORDS = 150
+MIN_WORDS_NOTHING_FOUND = 60
 
 URL_RE = re.compile(r"https?://[^\s<>()\[\]\"'`]+")
 
@@ -71,9 +74,12 @@ def check_plan(sub_tasks: list[str]) -> tuple[bool, str]:
     return ok, f"{n} sub-tasks" + ("" if ok else f" (expected {MIN_SUB_TASKS}-{MAX_SUB_TASKS}; planner may have failed)")
 
 
-def check_length(draft: str) -> tuple[bool, str]:
+def check_length(draft: str, facts: list[str] = ()) -> tuple[bool, str]:
+    """Catch truncated or empty reports. "Nothing was found" is rightly short, so it needs less."""
+    nothing_found = list(facts) in ([NO_ANSWER_FACT], [NO_RESULTS_FACT])
+    minimum = MIN_WORDS_NOTHING_FOUND if nothing_found else MIN_WORDS
     words = len(draft.split())
-    return words >= MIN_WORDS, f"{words} words" + ("" if words >= MIN_WORDS else f" (minimum {MIN_WORDS})")
+    return words >= minimum, f"{words} words" + ("" if words >= minimum else f" (minimum {minimum})")
 
 
 def run_checks(state: dict) -> dict[str, dict]:
@@ -82,7 +88,7 @@ def run_checks(state: dict) -> dict[str, dict]:
         "sections":  check_sections(draft),
         "citations": check_citations(draft, state.get("search_results", [])),
         "plan":      check_plan(state.get("sub_tasks", [])),
-        "length":    check_length(draft),
+        "length":    check_length(draft, state.get("synthesized_facts", [])),
     }
     return {name: {"passed": ok, "detail": detail} for name, (ok, detail) in results.items()}
 

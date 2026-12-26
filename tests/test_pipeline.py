@@ -97,6 +97,28 @@ def test_synthesizer_falls_back_to_snippets(monkeypatch):
     assert synth_mod.synthesizer(state)["synthesized_facts"] == ["c (u)"]
 
 
+def test_synthesizer_does_not_pass_on_irrelevant_results(monkeypatch):
+    """No relevant facts is an answer: the raw snippets must not reach the writer as facts."""
+    monkeypatch.setattr(synth_mod, "ChatGroq", FakeLLM({"Facts": synth_mod.Facts(facts=[])}))
+    state = state_with(search_results=[{"url": "u", "title": "t", "content": "unrelated"}])
+    assert synth_mod.synthesizer(state)["synthesized_facts"] == [synth_mod.NO_ANSWER_FACT]
+
+
+def test_grader_sees_the_facts(monkeypatch):
+    prompts = []
+
+    class RecordingLLM(FakeLLM):
+        def with_structured_output(self, schema, **kwargs):
+            def invoke(prompt):
+                prompts.append(prompt)
+                return grader_mod.Grade(grade="pass", score=8)
+            return type("Structured", (), {"invoke": staticmethod(invoke)})
+
+    monkeypatch.setattr(grader_mod, "ChatGroq", RecordingLLM())
+    grader_mod.grader(state_with(draft="the draft", synthesized_facts=["the only fact"]))
+    assert "- the only fact" in prompts[0] and "the draft" in prompts[0]
+
+
 def test_synthesizer_without_results():
     assert synth_mod.synthesizer(initial_state("q"))["synthesized_facts"] == [synth_mod.NO_RESULTS_FACT]
 

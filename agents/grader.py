@@ -13,11 +13,19 @@ GRADER_PROMPT = """
 You are a research quality reviewer. Grade this research report.
 
 Check all of the following:
-1. Does it directly answer the query: "{query}"?
+1. Does it directly answer the query: "{query}"? If the facts below do not contain the
+   answer, a report that clearly says so is correct: do not ask it for an answer.
 2. Does it have an Executive Summary section?
 3. Does it have a Key Findings section?
 4. Does it have an Analysis section?
 5. Is the analysis meaningful (not just repeated bullet points)?
+6. Is it supported by the facts below? Reasonable interpretation and common background
+   knowledge are fine. Specific findings, numbers or sources that the facts do not contain,
+   or that are attributed to the wrong person, organization or document, need revision:
+   name them in the feedback.
+
+Facts the report was written from:
+{facts}
 
 Report to grade:
 {draft}
@@ -38,6 +46,7 @@ def grader(state: ResearchState) -> dict:
     try:
         result = llm.with_structured_output(Grade, method="json_schema").invoke(GRADER_PROMPT.format(
             query=state["query"],
+            facts="\n".join(f"- {f}" for f in state["synthesized_facts"])[:8000],
             draft=state["draft"][:5000],
         ))
     except Exception:

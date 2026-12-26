@@ -44,7 +44,8 @@ def grader_agreement(labels: list[dict]) -> dict:
     matrix = {"tp": 0, "fp": 0, "fn": 0, "tn": 0}
     human, grader, failed = [], [], 0
     for l in labels:
-        out = grader_mod.grader({"query": l["query"], "draft": l["report"], "revision": 0})
+        out = grader_mod.grader({"query": l["query"], "draft": l["report"], "revision": 0,
+                                 "synthesized_facts": l["facts"]})
         if out["score"] == 0:          # the grader's own fallback after an error
             failed += 1
             continue

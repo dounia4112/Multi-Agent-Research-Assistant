@@ -317,10 +317,17 @@ def test_missing_cassette_fails_the_run(fake_pipeline, eval_dirs):
     assert "MissingCassette" in results[0]["error"]
 
 
+def test_reports_that_found_nothing_may_be_short():
+    draft = " ".join(["word"] * 100)
+    assert not metrics.check_length(draft, ["a real fact"])[0]
+    assert metrics.check_length(draft, [synth_mod.NO_ANSWER_FACT])[0]
+    assert not metrics.check_length("too short", [synth_mod.NO_ANSWER_FACT])[0]
+
+
 # ── Labels and calibration ────────────────────────────────────────────
 
 def test_labelling_writes_one_record_per_report(eval_dirs):
-    results = [{"case_id": "tcp-vs-udp", "query": "q", "report": report(), "search_results": []}]
+    results = [{"case_id": "tcp-vs-udp", "query": "q", "report": report(), "search_results": [], "facts": ["f"]}]
     answers = iter(["", "5", "4", "4", "3", "y", "clear"])
     assert label.label_results(results, "run1", read=lambda _: next(answers), out=lambda *_: None) == 1
     saved = label.load_labels()
@@ -334,6 +341,7 @@ def test_calibration_marks_agreeing_dimensions_reliable(eval_dirs, monkeypatch):
     monkeypatch.setattr(judge, "ChatGroq", ScriptedJudge())
     monkeypatch.setattr(grader_mod, "ChatGroq", FakeLLM({"Grade": grader_mod.Grade(grade="pass", score=8)}))
     labels = [{"case_id": f"c{i}", "query": "q", "report": report(quality=1 + i % 5), "search_results": [],
+               "facts": ["f"],
                "must_include": [], "labels": {"faithfulness": 1 + i % 5, "relevance": 1 + i % 5,
                                               "depth": 5 - i % 5},
                "acceptable": i % 5 >= 3} for i in range(25)]

@@ -13,12 +13,16 @@ SYNTH_PROMPT = """
 You are a research analyst. Given these search results about "{query}",
 extract a list of unique, factual claims. Remove duplicates.
 Mention the source (title or URL) a claim comes from where possible.
+Only include claims that help answer the question, and never attribute a claim to a
+person, organization or document that the source itself does not name.
+If the search results do not answer the question, return an empty list.
 
 Search results:
 {results_text}
 """
 
 NO_RESULTS_FACT = "No web search results were found for this query."
+NO_ANSWER_FACT = "The web search results contain no information that answers this query."
 
 
 class Facts(BaseModel):
@@ -41,13 +45,13 @@ def synthesizer(state: ResearchState) -> dict:
             query=state["query"],
             results_text=results_text[:8000],
         ))
-        facts = [f.strip() for f in parsed.facts if f.strip()]
     except Exception:
+        # The call itself failed: use the raw snippets so the writer still has material
         logger.exception("Synthesizer failed, falling back to raw snippets")
-        facts = []
-
-    # Fall back to the raw snippets so the writer always has material
-    if not facts:
         facts = [f"{r['content']} ({r['url']})" for r in results if r.get("content")]
+        return {"synthesized_facts": facts or [NO_RESULTS_FACT]}
 
-    return {"synthesized_facts": facts or [NO_RESULTS_FACT]}
+    # An empty list is an answer, not a failure: nothing relevant was found. Passing the raw
+    # snippets on here made the writer present unrelated pages as the answer.
+    facts = [f.strip() for f in parsed.facts if f.strip()]
+    return {"synthesized_facts": facts or [NO_ANSWER_FACT]}

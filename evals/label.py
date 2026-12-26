@@ -107,6 +107,7 @@ def label_results(results: list[dict], source: str, path: Path | None = None, re
         record = {
             "id": lid, "split": split_for(lid), "case_id": r["case_id"], "query": r["query"],
             "report": r["report"], "search_results": r["search_results"],
+            "facts": r["facts"],
             "must_include": case.must_include if case else [],
             "must_not_include": case.must_not_include if case else [],
             "labels": labels, "acceptable": acceptable, "comment": comment,
