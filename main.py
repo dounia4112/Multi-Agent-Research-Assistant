@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from database import db
 from graph import build_graph, run_pipeline, result_summary
 from models.query_class import QueryRequest
+from sources import linked_report
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO)
@@ -88,15 +89,16 @@ def check_rate_limit(request: Request):
 def finish(state) -> dict:
     """Stamp the report with its creation date, store it, and build the response."""
     created_at = datetime.now(timezone.utc)
+    report = linked_report(state)
     run_id = db.save_run(
         query=state["query"],
-        report=state["draft"],
+        report=report,
         facts=state["synthesized_facts"],
         grade=state["grade"],
         revision=state["revision"],
         created_at=created_at,
     )
-    return {**result_summary(state), "id": run_id, "created_at": created_at.isoformat(),
+    return {**result_summary(state), "draft": report, "id": run_id, "created_at": created_at.isoformat(),
             "saved": run_id is not None}
 
 

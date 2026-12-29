@@ -586,10 +586,15 @@
     return plain ? `${hashes} ${plain}` : line;
   });
 
-  // Some reports come back without a sources section, but the facts say which pages were used
+  // The server lists its sources as links. Reports saved before it did may only have them in the facts
+  const urlsIn = text => [...new Set(text.match(URL_PATTERN) || [])];
+  const sourceUrls = (md, facts) => {
+    const listed = urlsIn(md.split(/^#{1,3} Sources$/m)[1] || '');
+    return listed.length ? listed : urlsIn(facts.join('\n'));
+  };
   function withSources(md, facts) {
     if (/^#{1,3} Sources$/m.test(md)) return md;
-    const urls = [...new Set(facts.flatMap(f => f.match(URL_PATTERN) || []))];
+    const urls = sourceUrls(md, facts);
     return urls.length ? `${md}\n\n## Sources\n${urls.map(u => `- <${u}>`).join('\n')}` : md;
   }
 
@@ -613,12 +618,11 @@
     $('answer').hidden = false;
     $('reportDate').textContent = formatDate(report.created_at, { day: 'numeric', month: 'long', year: 'numeric' });
 
-    const urls = [...new Set(facts.flatMap(f => f.match(URL_PATTERN) || []))];
+    const urls = sourceUrls(draft, facts);
     $('sources').hidden = !urls.length;
     $('sources').innerHTML = urls.map((u, i) =>
       `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><b>${i + 1}</b>${escapeHtml(siteOf(u))}</a>`).join('');
 
-    // With links listed above, only show a sources section the writer wrote itself
     $('report').innerHTML = markdownToSafeHtml(draft);
     const first = $('report').querySelector('p');
     if (first?.previousElementSibling?.textContent === 'Short answer') first.className = 'short';

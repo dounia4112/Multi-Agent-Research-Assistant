@@ -176,6 +176,7 @@ def test_report_is_saved_with_its_date(offline, monkeypatch):
 
     assert body["saved"] is True and body["id"] == 42
     assert saved["query"] == "dated query"
+    assert "](<https://example.com/a>)" in saved["report"] and saved["report"] == body["draft"]
     assert isinstance(saved["created_at"], datetime) and saved["created_at"].tzinfo is not None
     assert body["created_at"] == saved["created_at"].isoformat()
 

@@ -8,6 +8,7 @@ import streamlit as st
 
 from database import db
 from graph import build_graph, run_pipeline
+from sources import linked_report
 
 st.set_page_config(page_title="Multi-Agent Research Assistant", page_icon="🔬", layout="wide")
 
@@ -171,13 +172,14 @@ elif run:
         st.stop()
 
     created_at = datetime.now(timezone.utc)
+    report = linked_report(final)
     run_id, save_error = None, None
     db_ok, db_message = database_status()
     if db_ok:
         try:
             run_id = db.insert_run(
                 query=final["query"],
-                report=final["draft"],
+                report=report,
                 facts=final["synthesized_facts"],
                 grade=final["grade"],
                 revision=final["revision"],
@@ -194,7 +196,7 @@ elif run:
             st.warning(f"The report could not be saved to the database ({save_error}).")
         elif not db_ok:
             st.info(db_message)
-        st.markdown(final["draft"])
+        st.markdown(report)
 
     m1, m2, m3 = st.columns(3)
     m1.metric("Facts", len(final["synthesized_facts"]))
@@ -203,7 +205,7 @@ elif run:
 
     st.download_button(
         "⬇️ Download report (.md)",
-        data=final["draft"],
+        data=report,
         file_name=f"research_report_{created_at:%Y-%m-%d}.md",
         mime="text/markdown",
     )
