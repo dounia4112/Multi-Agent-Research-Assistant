@@ -3,672 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Research Desk</title>
-<meta name="description" content="Five AI agents plan, report, fact-check, write and edit a dated research report.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1714'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' text-anchor='middle' fill='%23f3efe6'%3ER%3C/text%3E%3Crect x='6' y='26' width='20' height='2' fill='%23d2401e'/%3E%3C/svg%3E">
+<title>Research Assistant</title>
+<meta name="description" content="Five AI agents research your question on the web and write you a report with its sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='6' r='4' fill='%232f5bff'/%3E%3Ccircle cx='26' cy='13.5' r='4' fill='%230b8f77'/%3E%3Ccircle cx='22' cy='25' r='4' fill='%23d07a00'/%3E%3Ccircle cx='10' cy='25' r='4' fill='%23d13d75'/%3E%3Ccircle cx='6' cy='13.5' r='4' fill='%235a9a26'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<script>
+  // Before the first paint, so a saved theme doesn't flash
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
 <style>
-  /* ───────────── Tokens ───────────── */
   :root {
-    --paper:      #f3efe6;
-    --paper-2:    #ebe5d8;
-    --paper-3:    #e2dac9;
-    --ink:        #1a1714;
-    --ink-2:      #4a443c;
-    --muted:      #7d7566;
-    --rule:       #cdc4b1;
-    --rule-soft:  #ddd5c4;
-    --accent:     #d2401e;   /* the editor's red pen */
-    --accent-txt: #b3351a;   /* darker for small text contrast */
-    --accent-bg:  rgba(210, 64, 30, 0.08);
-    --ok:         #2f6b4f;
-    --grain-opacity: 0.05;
-
-    --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-    --serif:   'Newsreader', 'Iowan Old Style', Georgia, serif;
-    --mono:    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-    --page-max: 1240px;
-    --gutter: 32px;
+    --bg: #ffffff; --side: #f4f6f9; --raised: #ffffff; --bubble: #eef1f7;
+    --text: #15181e; --soft: #596273; --line: #dfe3ea;
+    --accent: #2f5bff; --link: #2348d6; --error: #b3261e; --error-bg: #fdeeec;
+    --shadow: 0 12px 36px rgb(34 56 110 / .10);
+    --planner: #2f5bff; --web_searcher: #0b8068; --synthesizer: #a65f00; --writer: #c2316a; --grader: #44801a;
     color-scheme: light;
   }
-
+  :root[data-theme="dark"] {
+    --bg: #13151b; --side: #0d0f13; --raised: #1c1f28; --bubble: #252936;
+    --text: #eceef3; --soft: #a0a9b9; --line: #303542;
+    --accent: #3d66ff; --link: #9db2ff; --error: #ffb4ab; --error-bg: #3b1f1d;
+    --shadow: 0 12px 36px rgb(0 0 0 / .35);
+    --planner: #8fa8ff; --web_searcher: #55d0b4; --synthesizer: #f0b050; --writer: #ff8fb6; --grader: #9ad068;
+    color-scheme: dark;
+  }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper:      #14120f;
-      --paper-2:    #1c1915;
-      --paper-3:    #26221c;
-      --ink:        #ede6d6;
-      --ink-2:      #c3baa7;
-      --muted:      #8e8573;
-      --rule:       #3b352c;
-      --rule-soft:  #2c2822;
-      --accent:     #ff6b42;
-      --accent-txt: #ff8a66;
-      --accent-bg:  rgba(255, 107, 66, 0.10);
-      --ok:         #7cc4a0;
-      --grain-opacity: 0.08;
+    :root:not([data-theme]) {
+      --bg: #13151b; --side: #0d0f13; --raised: #1c1f28; --bubble: #252936;
+      --text: #eceef3; --soft: #a0a9b9; --line: #303542;
+      --accent: #3d66ff; --link: #9db2ff; --error: #ffb4ab; --error-bg: #3b1f1d;
+      --shadow: 0 12px 36px rgb(0 0 0 / .35);
+      --planner: #8fa8ff; --web_searcher: #55d0b4; --synthesizer: #f0b050; --writer: #ff8fb6; --grader: #9ad068;
       color-scheme: dark;
     }
   }
-  :root[data-theme="dark"] {
-    --paper:      #14120f;
-    --paper-2:    #1c1915;
-    --paper-3:    #26221c;
-    --ink:        #ede6d6;
-    --ink-2:      #c3baa7;
-    --muted:      #8e8573;
-    --rule:       #3b352c;
-    --rule-soft:  #2c2822;
-    --accent:     #ff6b42;
-    --accent-txt: #ff8a66;
-    --accent-bg:  rgba(255, 107, 66, 0.10);
-    --ok:         #7cc4a0;
-    --grain-opacity: 0.08;
-    color-scheme: dark;
-  }
 
-  /* ───────────── Base ───────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    line-height: 1.55;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    position: relative;
-  }
-  /* Newsprint grain */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .page { position: relative; z-index: 1; max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter) 80px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 Onest, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  [hidden] { display: none !important; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  svg.mark { width: 26px; height: 26px; stroke: none; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  h1:focus { outline: none; }
 
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* ───── Sidebar ───── */
+  .app { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+  .side { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--side); padding: 18px 12px 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 10px; color: var(--text); font-weight: 600; font-size: 1.0625rem; text-decoration: none; }
+  .new { display: flex; align-items: center; gap: 10px; margin: 18px 0 22px; padding: 11px 12px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); color: var(--text); font-weight: 600; text-decoration: none; }
+  .new:hover { border-color: var(--accent); }
+  .side h2 { padding: 0 12px 6px; font-size: .875rem; font-weight: 500; color: var(--soft); }
+  .recent { flex: 1; min-height: 0; overflow-y: auto; }
+  .recent a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: .9375rem; line-height: 1.35; }
+  .recent a:hover { background: var(--bubble); }
+  .recent a[aria-current] { background: var(--bubble); font-weight: 500; }
+  .recent a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .recent time { color: var(--soft); font-size: .8125rem; font-weight: 400; }
+  .side-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; padding: 12px 4px 0; font-size: .875rem; }
+  .side-foot > * { padding: 6px 8px; border-radius: 8px; color: var(--soft); text-decoration: none; }
+  .side-foot > *:hover { color: var(--text); background: var(--bubble); }
 
-  .kicker {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
+  .mobile-bar, .scrim { display: none; }
 
-  /* ───────────── Masthead ───────────── */
-  .masthead { padding-top: 22px; }
-  .masthead-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding-bottom: 14px;
-  }
-  .masthead-top .kicker b { color: var(--ink); font-weight: 500; }
-  .masthead-tools { display: flex; align-items: center; gap: 10px; }
+  /* ───── Main column ───── */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .wrap { width: 100%; max-width: 788px; margin: 0 auto; padding: 0 24px; }
+  body[data-view="home"] .main { justify-content: center; padding: 40px 0 56px; }
 
-  .status {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 5px 11px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
-  .status[data-kind="open"] .status-dot    { background: var(--ok); }
-  .status[data-kind="running"]             { border-color: var(--accent); color: var(--accent-txt); }
-  .status[data-kind="running"] .status-dot { background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
-  .status[data-kind="filed"] .status-dot   { background: var(--ink); }
-  .status[data-kind="error"]               { border-color: var(--accent); color: var(--accent-txt); }
-  .status[data-kind="error"] .status-dot   { background: var(--accent); }
-  .status[data-kind="opening"] .status-dot { animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: 0.25; } }
+  .hero h1 { font-size: clamp(1.875rem, 1.4rem + 2vw, 2.625rem); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+  .hero p { text-wrap: balance; margin: 10px 0 26px; font-size: 1.125rem; color: var(--soft); }
 
-  .theme-toggle {
-    width: 32px; height: 32px;
-    border: 1px solid var(--rule); border-radius: 50%;
-    display: grid; place-items: center;
-    color: var(--ink-2);
-  }
-  .theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
-  .theme-toggle svg { width: 15px; height: 15px; }
+  /* ───── Composer: centred on the home screen, pinned to the bottom afterwards ───── */
+  body[data-view="thread"] .composer { position: sticky; bottom: 0; margin-top: auto; padding-top: 14px; padding-bottom: 14px; background: linear-gradient(transparent, var(--bg) 14px); }
+  .box { background: var(--raised); border: 1px solid var(--line); border-radius: 22px; padding: 8px; box-shadow: var(--shadow); display: flex; align-items: flex-end; gap: 8px; }
+  .box:focus-within { border-color: var(--accent); }
+  .box textarea { flex: 1; min-width: 0; min-height: 48px; max-height: 200px; padding: 11px 12px; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; font-size: 1.0625rem; line-height: 1.5; }
+  body[data-view="home"] .box { flex-direction: column; align-items: stretch; padding: 10px; }
+  body[data-view="home"] .box textarea { min-height: 82px; }
+  body[data-view="home"] .box .go { align-self: flex-end; }
+  .box textarea::placeholder { color: var(--soft); opacity: 1; }
+  .go { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 600; }
+  .go:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+  .go.stop { background: var(--text); color: var(--bg); }
+  .note { margin-top: 10px; font-size: .875rem; color: var(--soft); }
+  .problem { margin-bottom: 12px; padding: 12px 16px; border-radius: 14px; background: var(--error-bg); color: var(--error); font-weight: 500; }
 
-  .nameplate {
-    border-top: 3px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding: 10px 0 12px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: end;
-    gap: 16px;
-  }
-  .nameplate h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-variation-settings: 'opsz' 144, 'SOFT' 30;
-    font-size: clamp(2.6rem, 7vw, 5.4rem);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    text-align: center;
-  }
-  .nameplate h1 em { font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.02em; }
-  .nameplate .side { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--ink-2); line-height: 1.35; }
-  .nameplate .side.right { text-align: right; }
-  .underline-rule { height: 4px; border-bottom: 1px solid var(--ink); }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .examples button { padding: 9px 15px; border: 1px solid var(--line); border-radius: 18px; font-size: .9375rem; line-height: 1.4; }
+  .examples button:hover { border-color: var(--accent); }
 
-  .ticker {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--muted);
-  }
-  .ticker span::before { content: '◆'; color: var(--accent); margin-right: 8px; font-size: 0.55rem; vertical-align: 1px; }
+  /* ───── Agents ───── */
+  .token { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--bg)); }
+  .team { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 52px; }
+  .team b { display: block; margin-top: 10px; font-weight: 600; font-size: .9375rem; }
+  .team p { font-size: .875rem; line-height: 1.45; color: var(--soft); }
 
-  /* ───────────── Composer ───────────── */
-  .composer {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 28px;
-    padding: 40px 0 34px;
-    border-bottom: 1px solid var(--ink);
-  }
-  .composer-label { padding-top: 10px; }
-  .composer-label .kicker { color: var(--accent-txt); display: block; margin-bottom: 8px; }
-  .composer-label p { font-style: italic; color: var(--ink-2); font-size: 0.95rem; line-height: 1.4; }
+  /* ───── Thread ───── */
+  .thread { padding-top: 32px; padding-bottom: 28px; }
+  .asked { width: fit-content; max-width: 88%; margin: 0 0 28px auto; padding: 12px 18px; border-radius: 20px 20px 6px 20px; background: var(--bubble); font-size: 1.125rem; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
 
-  .query-field { position: relative; }
-  .query-field textarea {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 2px solid var(--ink);
-    color: var(--ink);
-    font-family: var(--display);
-    font-variation-settings: 'opsz' 96;
-    font-weight: 500;
-    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    padding: 6px 0 14px;
-    resize: none;
-    outline: none;
-    min-height: 1.3em;
-    overflow: hidden;
-  }
-  .query-field textarea::placeholder { color: var(--muted); font-style: italic; font-weight: 300; opacity: 0.85; }
-  .query-field textarea:focus { border-bottom-color: var(--accent); }
-  .query-field.shake { animation: shake 0.35s; }
-  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .activity > summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; border-radius: 12px; }
+  .activity > summary::-webkit-details-marker { display: none; }
+  .activity > summary strong { font-weight: 600; }
+  .activity > summary .time { margin-left: auto; color: var(--soft); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chevron { color: var(--soft); transition: transform .2s; }
+  .activity[open] .chevron { transform: rotate(180deg); }
+  .bar { height: 6px; margin: 16px 0 24px; border-radius: 3px; background: var(--bubble); overflow: hidden; }
+  .bar div { height: 100%; width: 0; border-radius: 3px; background: var(--accent); transition: width .5s ease-out; }
+  .slow { margin: -10px 0 18px; color: var(--soft); }
+  .slow:empty { display: none; }
 
-  .composer-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    margin-top: 16px;
-  }
-  .leads { font-size: 0.98rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; }
-  .leads .kicker { margin-right: 10px; }
-  .lead-chip {
-    text-align: left;
-    font-family: var(--serif); font-style: italic; font-size: 0.98rem;
-    color: var(--ink);
-    text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;
-    padding: 2px 0;
-  }
-  .lead-chip:hover { text-decoration-color: var(--accent); color: var(--accent-txt); }
-  .lead-sep { color: var(--rule); margin: 0 10px; }
+  .steps li.step { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 14px; padding-bottom: 22px; }
+  /* The line between agents is the hand-over from one to the next */
+  .step:not(:last-child)::before { content: ''; position: absolute; left: 18px; top: 44px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--line); }
+  .step[data-state="done"]:not(:last-child)::before { background: var(--c); }
+  .step .who { font-weight: 600; line-height: 1.35; }
+  .step .what { color: var(--soft); font-size: .9375rem; line-height: 1.45; }
+  .step[data-state="waiting"] .token { color: var(--soft); background: var(--bubble); }
+  .step[data-state="waiting"] .who { color: var(--soft); font-weight: 500; }
+  .step[data-state="now"] .what { color: var(--text); }
+  .step[data-state="now"] .token { animation: working 1.6s ease-out infinite; }
+  @keyframes working { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 55%, transparent); } to { box-shadow: 0 0 0 11px transparent; } }
+  .out { grid-column: 2; }
+  .out:empty { display: none; }
+  .out li { display: flex; gap: 8px; margin-top: 7px; font-size: .9375rem; line-height: 1.45; color: var(--soft); overflow-wrap: anywhere; }
+  .out li::before { content: ''; flex: none; width: 7px; height: 7px; margin-top: .5em; border: 1.5px solid var(--soft); border-radius: 50%; }
+  .out li.done { color: var(--text); }
+  .out li.done::before { background: var(--c); border-color: var(--c); }
 
-  .composer-actions { display: flex; align-items: center; gap: 18px; margin-left: auto; }
-  .counter { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
-  .counter.over { color: var(--accent-txt); }
-  .file-btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: var(--ink); color: var(--paper);
-    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 14px 22px;
-    border-radius: 2px;
-    transition: background 0.2s, transform 0.2s;
-  }
-  .file-btn:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
-  .file-btn:disabled { opacity: 0.45; cursor: progress; }
-  .file-btn .arrow { transition: transform 0.2s; }
-  .file-btn:hover:not(:disabled) .arrow { transform: translateX(4px); }
-  .hint { font-size: 0.85rem; color: var(--accent-txt); font-style: italic; margin-top: 8px; min-height: 1.2em; }
+  /* ───── Report ───── */
+  .answer-block { margin-top: 28px; }
+  .report-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 18px; }
+  .report-head span { margin-right: auto; color: var(--soft); font-size: .9375rem; }
+  .tool { padding: 6px 12px; border-radius: 10px; font-size: .9375rem; font-weight: 500; }
+  .tool:hover { background: var(--bubble); }
+  .sources { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .sources a { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 7px 13px; border-radius: 12px; background: var(--side); border: 1px solid var(--line); color: var(--text); font-size: .875rem; text-decoration: none; overflow-wrap: anywhere; }
+  .sources a:hover { border-color: var(--accent); }
+  .sources b { color: var(--link); font-weight: 600; }
 
-  /* ───────────── Newsroom pipeline ───────────── */
-  .newsroom { padding: 30px 0 8px; }
-  .section-head {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-    margin-bottom: 14px;
-  }
-  .section-head h2 {
-    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
-    font-variation-settings: 'opsz' 24;
-    letter-spacing: -0.01em;
-  }
-  .progress-meta { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .report { font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .report h1, .report h2 { margin: 34px 0 10px; font-size: 1.3125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+  .report > :first-child { margin-top: 0; }
+  .report h3 { margin: 24px 0 6px; font-size: 1.0625rem; font-weight: 600; }
+  .report p { margin-bottom: 14px; }
+  .report .short { font-size: 1.25rem; line-height: 1.6; letter-spacing: -.005em; }
+  .report ul, .report ol { padding-left: 22px; margin-bottom: 14px; }
+  .report ul { list-style: disc; } .report ol { list-style: decimal; }
+  .report li { margin-bottom: 7px; }
+  .report li::marker { color: var(--soft); }
+  .report strong { font-weight: 600; }
+  .report blockquote { margin: 0 0 14px; padding-left: 16px; border-left: 3px solid var(--line); color: var(--soft); }
+  .report pre { overflow-x: auto; }
+  .report table { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 14px; overflow-wrap: normal; }
+  .report th, .report td { text-align: left; vertical-align: top; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--line); }
+  .facts { margin-top: 26px; border: 1px solid var(--line); border-radius: 16px; }
+  .facts summary { padding: 13px 18px; cursor: pointer; font-weight: 500; border-radius: 16px; }
+  .facts ul { display: grid; gap: 12px; padding: 4px 18px 18px; font-size: .9375rem; overflow-wrap: anywhere; }
+  .caution { margin-top: 18px; font-size: .9375rem; color: var(--soft); }
 
-  .stations-wrap { position: relative; border-top: 1px solid var(--ink); }
-  .stations {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .progress-line {
-    position: absolute; top: -2px; left: 0; height: 3px;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.6s cubic-bezier(.2,.7,.2,1);
-  }
-  .station {
-    position: relative;
-    padding: 18px 16px 20px;
-    border-right: 1px solid var(--rule-soft);
-    min-height: 168px;
-    transition: background 0.3s;
-  }
-  .station:last-child { border-right: 0; }
-  .station-num {
-    font-family: var(--display); font-weight: 300; font-style: italic;
-    font-size: 2.3rem; line-height: 1;
-    font-variation-settings: 'opsz' 144;
-    color: var(--rule);
-    transition: color 0.3s;
-  }
-  .station-role {
-    font-family: var(--display); font-weight: 600; font-size: 1.08rem;
-    font-variation-settings: 'opsz' 36;
-    margin-top: 10px; letter-spacing: -0.01em;
-  }
-  .station-agent { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
-  .station-msg {
-    font-size: 0.88rem; color: var(--ink-2); margin-top: 10px; line-height: 1.4;
-    font-style: italic;
-  }
-
-  .station.active { background: var(--paper-2); }
-  .station.active .station-num { color: var(--accent); }
-  .station.active .station-msg::after {
-    content: '▍'; font-style: normal; color: var(--accent); margin-left: 2px;
-    animation: caret 0.9s steps(1) infinite;
-  }
-  @keyframes caret { 50% { opacity: 0; } }
-  .station.done .station-num, .station.sent-back .station-num { color: var(--ink); }
-
-  .stamp {
-    position: absolute; top: 16px; right: 12px;
-    font-family: var(--mono); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.16em;
-    padding: 3px 7px 2px;
-    border: 1.5px solid currentColor;
-    border-radius: 3px;
-    transform: rotate(-8deg) scale(0.6);
-    opacity: 0;
-    transition: opacity 0.25s, transform 0.35s cubic-bezier(.3,1.6,.5,1);
-    pointer-events: none;
-  }
-  .station.done .stamp, .station.sent-back .stamp { opacity: 1; transform: rotate(-8deg) scale(1); }
-  .station.done .stamp      { color: var(--ink-2); }
-  .station.sent-back .stamp { color: var(--accent); }
-
-  /* ───────────── Edition: main + rail ───────────── */
-  .edition {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 48px;
-    padding-top: 34px;
-    border-top: 1px solid var(--ink);
-    margin-top: 18px;
-  }
-  .rail { border-left: 1px solid var(--rule); padding-left: 28px; }
-  .rail-section + .rail-section { margin-top: 34px; }
-  .rail h3 {
-    font-family: var(--mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink);
-    padding-bottom: 8px; margin-bottom: 12px;
-    border-bottom: 2px solid var(--ink);
-    display: flex; justify-content: space-between;
-  }
-  .rail h3 small { color: var(--muted); font-size: inherit; font-weight: 400; }
-  .rail-empty { font-style: italic; color: var(--muted); font-size: 0.92rem; }
-
-  .lead-list { list-style: none; counter-reset: lead; }
-  .lead-list li {
-    counter-increment: lead;
-    display: grid; grid-template-columns: 22px 1fr; gap: 8px;
-    font-size: 0.92rem; line-height: 1.35; color: var(--ink-2);
-    padding: 7px 0;
-    border-bottom: 1px dotted var(--rule);
-    animation: rise 0.35s ease both;
-  }
-  .lead-list li::before {
-    content: counter(lead, lower-roman) '.';
-    font-family: var(--display); font-style: italic; color: var(--muted);
-  }
-  .lead-list li.checked { color: var(--ink); }
-  .lead-list li.checked::before { content: '✓'; color: var(--ok); font-style: normal; font-weight: 700; }
-
-  .fact-cards { display: grid; gap: 10px; }
-  .fact-card {
-    background: var(--paper-2);
-    border: 1px solid var(--rule-soft);
-    border-top: 3px solid var(--accent);
-    padding: 10px 12px 11px;
-    font-size: 0.88rem; line-height: 1.4; color: var(--ink-2);
-    animation: rise 0.35s ease both;
-  }
-  .fact-card b { display: block; font-family: var(--mono); font-weight: 500; font-size: 0.62rem; letter-spacing: 0.14em; color: var(--accent-txt); margin-bottom: 3px; }
-  .facts-more { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); padding-top: 4px; }
-
-  .archive-list { list-style: none; }
-  .archive-list button {
-    width: 100%; text-align: left;
-    display: grid; gap: 3px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .archive-list button:hover .archive-q { color: var(--accent-txt); }
-  .archive-date { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-  .archive-q { font-family: var(--display); font-weight: 500; font-size: 1rem; line-height: 1.25; font-variation-settings: 'opsz' 24; transition: color 0.2s; }
-
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  /* ───────────── Front page placeholder ───────────── */
-  .blank-front { display: grid; gap: 14px; padding-bottom: 20px; }
-  .blank-front .kicker { color: var(--accent-txt); }
-  .blank-front h2 {
-    font-family: var(--display); font-weight: 400; font-style: italic;
-    font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.02; letter-spacing: -0.03em;
-    font-variation-settings: 'opsz' 144;
-    max-width: 16ch;
-  }
-  .blank-front p.lede { font-size: 1.12rem; color: var(--ink-2); max-width: 54ch; }
-  .ghost-columns { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 22px; margin-top: 18px; }
-  .ghost-col { display: grid; gap: 9px; align-content: start; }
-  .ghost-col i { display: block; height: 9px; background: var(--paper-3); border-radius: 1px; }
-  .ghost-col i:nth-child(3n) { width: 82%; }
-  .ghost-col i:nth-child(5n) { width: 64%; }
-  .ghost-col i.title { height: 20px; width: 90%; background: var(--rule-soft); margin-bottom: 4px; }
-  .ghost-col i.photo { height: 92px; background: repeating-linear-gradient(135deg, var(--paper-3) 0 6px, transparent 6px 12px); border: 1px solid var(--rule-soft); }
-  .how-it-works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); }
-  .how-it-works div { font-size: 0.92rem; color: var(--ink-2); line-height: 1.45; }
-  .how-it-works b { display: block; font-family: var(--display); font-size: 1rem; color: var(--ink); margin-bottom: 4px; font-variation-settings: 'opsz' 24; }
-
-  /* ───────────── Wire feed ───────────── */
-  .wire { font-family: var(--mono); font-size: 0.78rem; }
-  .wire-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .wire-head h2 { font-family: var(--display); font-size: 1.6rem; font-weight: 600; font-variation-settings: 'opsz' 72; letter-spacing: -0.02em; }
-  .wire-head .live {
-    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em;
-    color: var(--paper); background: var(--accent); padding: 3px 7px 2px; border-radius: 2px;
-  }
-  .wire-line {
-    display: grid; grid-template-columns: 70px 120px 1fr; gap: 12px;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule);
-    color: var(--ink-2);
-    animation: rise 0.25s ease both;
-  }
-  .wire-time { color: var(--muted); }
-  .wire-who { color: var(--accent-txt); text-transform: uppercase; letter-spacing: 0.06em; }
-  .wire-line.system .wire-who { color: var(--muted); }
-
-  /* ───────────── Correction (error) ───────────── */
-  .correction {
-    border: 1px solid var(--accent);
-    background: var(--accent-bg);
-    padding: 14px 16px;
-    margin-bottom: 22px;
-    font-size: 0.98rem;
-    animation: rise 0.3s ease both;
-  }
-  .correction strong { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; color: var(--accent-txt); margin-right: 8px; }
-
-  /* ───────────── Article (the report) ───────────── */
-  .article { animation: rise 0.5s ease both; }
-  .article .kicker { color: var(--accent-txt); }
-  .article-title {
-    font-family: var(--display); font-weight: 700;
-    font-variation-settings: 'opsz' 144, 'SOFT' 20;
-    font-size: clamp(2rem, 4.4vw, 3.4rem);
-    line-height: 1.02; letter-spacing: -0.035em;
-    margin: 10px 0 16px;
-    text-wrap: balance;
-  }
-  .dateline {
-    display: flex; flex-wrap: wrap; gap: 6px 18px;
-    padding: 10px 0;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2);
-  }
-  .dateline b { color: var(--ink); font-weight: 500; }
-  .grade-pass { color: var(--ok) !important; }
-
-  .article-body { margin-top: 26px; font-size: 1.12rem; line-height: 1.7; max-width: 68ch; }
-  .article-body h2 {
-    font-family: var(--mono); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--ink);
-    display: flex; align-items: center; gap: 12px;
-    margin: 34px 0 12px;
-  }
-  .article-body h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-  .article-body h2:first-child { margin-top: 0; }
-  .article-body h3 { font-family: var(--display); font-size: 1.2rem; margin: 22px 0 8px; font-variation-settings: 'opsz' 36; }
-  .article-body p { margin-bottom: 14px; color: var(--ink); }
-  /* Drop cap on the opening paragraph (the executive summary) */
-  .article-body > h2:first-child + p::first-letter,
-  .article-body > p:first-child::first-letter {
-    font-family: var(--display); font-weight: 700;
-    font-variation-settings: 'opsz' 144;
-    float: left;
-    font-size: 4.1em; line-height: 0.82;
-    margin: 0.06em 0.09em 0 0;
-    color: var(--accent);
-  }
-  .article-body > h2:first-child + p { font-size: 1.22rem; line-height: 1.6; }
-  .article-body ul, .article-body ol { margin: 0 0 16px; padding-left: 0; list-style: none; }
-  .article-body li { position: relative; padding-left: 26px; margin-bottom: 9px; }
-  .article-body ul > li::before { content: '■'; position: absolute; left: 4px; top: 0.05em; font-size: 0.6em; color: var(--accent); line-height: 2.4; }
-  .article-body ol { counter-reset: item; }
-  .article-body ol > li { counter-increment: item; }
-  .article-body ol > li::before { content: counter(item) '.'; position: absolute; left: 0; font-family: var(--display); font-style: italic; color: var(--accent-txt); }
-  .article-body strong { font-weight: 650; }
-  .article-body a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; word-break: break-word; }
-  .article-body a:hover { color: var(--accent-txt); }
-  .article-body blockquote { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; font-style: italic; color: var(--ink-2); margin: 0 0 16px; }
-  .article-body code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); padding: 1px 5px; border-radius: 2px; }
-  .article-body hr { border: 0; border-top: 1px solid var(--rule); margin: 26px 0; }
-  /* References read like footnotes */
-  .article-body h2 + ul:last-child, .article-body h2 + ol:last-child { font-size: 0.92rem; color: var(--ink-2); }
-
-  .article-actions {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    margin-top: 30px; padding-top: 18px;
-    border-top: 3px double var(--ink);
-  }
-  .ghost-btn {
-    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 9px 14px;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .ghost-btn:hover { background: var(--ink); color: var(--paper); }
-
-  /* ───────────── Footer ───────────── */
-  .colophon {
-    margin-top: 60px; padding-top: 14px;
-    border-top: 3px double var(--ink);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  }
-  .colophon a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-
-  /* ───────────── Responsive ───────────── */
-  @media (max-width: 1020px) {
-    .edition { grid-template-columns: 1fr; gap: 36px; }
-    .rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); padding-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
-    .rail-section + .rail-section { margin-top: 0; }
-  }
+  /* ───── Phones and small tablets: the sidebar becomes a drawer ───── */
   @media (max-width: 860px) {
-    .stations { grid-template-columns: 1fr; }
-    .station { min-height: 0; border-right: 0; border-bottom: 1px solid var(--rule-soft); display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; padding: 14px 8px; }
-    .station-num { grid-row: span 3; font-size: 1.9rem; }
-    .station-role { margin-top: 0; }
-    .station-msg { margin-top: 4px; }
-    .stamp { top: 14px; }
-    .progress-line { display: none; }
-    .composer { grid-template-columns: 1fr; gap: 12px; padding: 28px 0 26px; }
-    .composer-label { padding-top: 0; }
-    .ghost-columns { grid-template-columns: 1fr 1fr; }
-    .ghost-col:last-child { display: none; }
-    .how-it-works { grid-template-columns: 1fr; gap: 14px; }
+    .app { display: block; }
+    .main { min-height: 100vh; min-height: 100dvh; }
+    .mobile-bar { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 5; padding: 8px 12px; background: var(--bg); }
+    .mobile-bar button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
+    .side { position: fixed; z-index: 20; inset: 0 auto 0 0; width: min(300px, 86vw); visibility: hidden; transform: translateX(-100%); transition: transform .22s ease-out, visibility .22s; }
+    body.menu .side { visibility: visible; transform: none; }
+    body.menu .scrim { display: block; position: fixed; inset: 0; z-index: 15; background: rgb(0 0 0 / .45); }
+    body[data-view="home"] .main { justify-content: flex-start; padding: 0 0 40px; }
+    body[data-view="home"] .hero { padding-top: 5vh; }
+    .wrap { padding: 0 16px; }
+    .thread { padding-top: 14px; }
+    .report-head { margin-left: -12px; }
+    .report-head span { flex-basis: 100%; margin-left: 12px; }
+    /* One swipeable row, so the answer stays near the top */
+    .sources { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 20px; padding: 3px 16px; }
+    .sources a { flex: none; }
+    .team { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+    .team li { display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; }
+    .team .token { grid-row: span 2; }
+    .team b { margin-top: 0; }
   }
-  @media (max-width: 600px) {
-    :root { --gutter: 16px; }
-    .nameplate { grid-template-columns: 1fr; text-align: center; }
-    .nameplate .side { display: none; }
-    .masthead-top .kicker.date { display: none; }
-    .masthead-tools { margin-left: auto; }
-    .leads { flex-direction: column; align-items: flex-start; gap: 6px; }
-    .lead-sep { display: none; }
-    .composer-row { align-items: stretch; }
-    .composer-actions { width: 100%; justify-content: space-between; }
-    .wire-line { grid-template-columns: 1fr; gap: 2px; }
-    .article-body { font-size: 1.05rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-
-  /* ───────────── Print: just the article ───────────── */
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
   @media print {
-    :root { --paper: #fff; --ink: #000; --ink-2: #222; --muted: #555; --rule: #bbb; --accent: #b3351a; --accent-txt: #b3351a; }
-    body::before, .masthead-top, .ticker, .composer, .newsroom, .rail, .article-actions, .colophon { display: none !important; }
-    .edition { display: block; border: 0; padding: 0; margin: 0; }
-    .page { padding: 0; }
-    .nameplate { margin-bottom: 18px; }
-    .article-body { max-width: none; font-size: 11pt; }
+    :root, :root[data-theme="dark"] { --bg: #fff; --text: #000; --soft: #444; --bubble: #fff; --line: #bbb; --link: #000; }
+    .side, .mobile-bar, .composer, .activity, .tool, .facts { display: none !important; }
+    .app { display: block; }
+    .wrap { max-width: none; padding: 0; }
+    .asked { margin: 0 0 12pt; padding: 0; max-width: none; font-size: 18pt; }
+    .report { font-size: 11pt; }
   }
 </style>
 </head>
-<body>
-<div class="page">
+<body data-view="home">
+<div class="app">
 
-  <!-- Masthead -->
-  <header class="masthead">
-    <div class="masthead-top">
-      <span class="kicker date" id="todayLine">—</span>
-      <div class="masthead-tools">
-        <span class="status" id="status" data-kind="opening" role="status" aria-live="polite">
-          <span class="status-dot"></span><span id="statusText">Opening the desk</span>
-        </span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between day and night edition">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="nameplate">
-      <p class="side">Five agents.<br>One question.</p>
-      <h1>The Research <em>Desk</em></h1>
-      <p class="side right">Every report<br>filed and dated.</p>
-    </div>
-    <div class="underline-rule"></div>
-    <nav class="ticker" aria-label="Pipeline">
-      <span>Planner</span><span>Web Searcher</span><span>Synthesizer</span><span>Writer</span><span>Grader</span>
-      <span>LangGraph · Groq · Tavily</span>
+  <aside class="side" id="side" aria-label="Past reports">
+    <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4" fill="#2f5bff"/><circle cx="26" cy="13.5" r="4" fill="#0b8f77"/><circle cx="22" cy="25" r="4" fill="#d07a00"/><circle cx="10" cy="25" r="4" fill="#d13d75"/><circle cx="6" cy="13.5" r="4" fill="#5a9a26"/></svg>Research Assistant</a>
+    <a class="new" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New research</a>
+    <nav class="recent" id="recent" aria-labelledby="recentTitle" hidden>
+      <h2 id="recentTitle">Recent reports</h2>
+      <ul id="recentList"></ul>
     </nav>
-  </header>
-
-  <!-- Composer -->
-  <section class="composer" aria-labelledby="assignmentLabel">
-    <div class="composer-label">
-      <span class="kicker" id="assignmentLabel">Today's assignment</span>
-      <p>Ask anything worth a front page. The desk researches the live web.</p>
+    <div class="side-foot">
+      <a href="https://github.com/dounia4112/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" id="theme"></button>
     </div>
-    <form id="queryForm" novalidate>
-      <div class="query-field" id="queryField">
-        <label for="queryInput" class="sr-only">Research question</label>
-        <textarea id="queryInput" rows="1" maxlength="500"
-          placeholder="What should the desk investigate today?"
-          aria-describedby="queryHint"></textarea>
-      </div>
-      <p class="hint" id="queryHint" aria-live="polite"></p>
-      <div class="composer-row">
-        <div class="leads" id="suggestions"><span class="kicker">Or chase a lead</span></div>
-        <div class="composer-actions">
-          <span class="counter" id="counter">0 / 500</span>
-          <button class="file-btn" id="runBtn" type="submit">File the assignment <span class="arrow" aria-hidden="true">→</span></button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <div class="mobile-bar">
+      <button type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <strong>Research Assistant</strong>
+    </div>
+
+    <div class="wrap hero" id="hero">
+      <h1>What should we research?</h1>
+      <p>Five AI agents search the web, check the facts and write you a report. It takes a minute or two.</p>
+    </div>
+
+    <div class="wrap thread" id="thread" hidden>
+      <h1 class="asked" id="asked" tabindex="-1"></h1>
+      <details class="activity" id="activity" open>
+        <summary><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4" fill="#2f5bff"/><circle cx="26" cy="13.5" r="4" fill="#0b8f77"/><circle cx="22" cy="25" r="4" fill="#d07a00"/><circle cx="10" cy="25" r="4" fill="#d13d75"/><circle cx="6" cy="13.5" r="4" fill="#5a9a26"/></svg><strong id="nowText" role="status"></strong><span class="time" id="elapsed"></span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="bar" id="bar" role="progressbar" aria-label="Research progress" aria-valuemin="0" aria-valuemax="100"><div id="barFill"></div></div>
+        <p class="slow" id="slow" role="status"></p>
+        <ol class="steps" id="steps"></ol>
+      </details>
+      <div class="answer-block" id="answer" hidden>
+        <div class="report-head">
+          <span id="reportDate"></span>
+          <button class="tool" type="button" id="copy">Copy</button>
+          <button class="tool" type="button" id="download">Download</button>
+          <button class="tool" type="button" id="print">Print</button>
         </div>
+        <nav class="sources" id="sources" aria-label="Web pages used"></nav>
+        <article class="report" id="report"></article>
+        <details class="facts" id="factsBox"><summary id="factsSummary"></summary><ul id="facts"></ul></details>
+        <p class="caution" id="reportNote"></p>
       </div>
+    </div>
+
+    <form class="wrap composer" id="askForm" novalidate>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <div class="box">
+        <textarea id="question" rows="1" maxlength="500" aria-label="Your question"></textarea>
+        <button class="go" id="go" type="submit">Research</button>
+      </div>
+      <p class="note" id="publicNote" hidden>Reports are public, so leave out private details.</p>
     </form>
-  </section>
 
-  <!-- Newsroom -->
-  <section class="newsroom" aria-labelledby="newsroomTitle">
-    <div class="section-head">
-      <h2 id="newsroomTitle">In the newsroom</h2>
-      <span class="progress-meta" id="progressMeta">Waiting for an assignment</span>
+    <div class="wrap" id="homeExtras">
+      <div class="examples" id="examples" aria-label="Example questions"></div>
+      <ul class="team" id="team" aria-label="The five agents"></ul>
     </div>
-    <div class="stations-wrap">
-      <div class="progress-line" id="progressLine" aria-hidden="true"></div>
-      <ol class="stations" id="stations"></ol>
-    </div>
-  </section>
-
-  <!-- Edition -->
-  <div class="edition">
-    <main id="main" aria-live="polite"></main>
-
-    <aside class="rail" aria-label="Notes from the field">
-      <section class="rail-section">
-        <h3>Leads <small id="leadCount"></small></h3>
-        <ol class="lead-list" id="leadList"></ol>
-        <p class="rail-empty" id="leadEmpty">The planner's search leads will appear here.</p>
-      </section>
-      <section class="rail-section">
-        <h3>Fact cards <small id="factCount"></small></h3>
-        <div class="fact-cards" id="factCards"></div>
-        <p class="rail-empty" id="factEmpty">Verified facts get pinned here.</p>
-      </section>
-      <section class="rail-section" id="archiveSection" hidden>
-        <h3>From the archive <small id="archiveCount"></small></h3>
-        <ul class="archive-list" id="archiveList"></ul>
-      </section>
-    </aside>
-  </div>
-
-  <footer class="colophon kicker">
-    <span>Set in Fraunces, Newsreader &amp; IBM Plex Mono</span>
-    <a href="https://github.com/dounia4112/Multi-Agent-Research-Assistant" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-  </footer>
+  </main>
 </div>
-
-<template id="blankFront">
-  <div class="blank-front">
-    <span class="kicker">Tomorrow's edition</span>
-    <h2>The front page is still blank.</h2>
-    <p class="lede">File an assignment above and watch the desk work: leads are planned, reported on the live web, fact-checked, written up, and reviewed by an editor who can send the draft back.</p>
-    <div class="ghost-columns" aria-hidden="true">
-      <div class="ghost-col"><i class="title"></i><i class="photo"></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="ghost-col"><i class="title"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="ghost-col"><i class="title"></i><i></i><i></i><i></i><i class="photo"></i><i></i><i></i></div>
-    </div>
-    <div class="how-it-works">
-      <div><b>Planned, then reported</b>Your question is split into 3–5 focused leads, each searched on the live web.</div>
-      <div><b>Fact-checked and edited</b>Claims are de-duplicated, drafted into a report, and graded. Weak drafts get revised.</div>
-      <div><b>Filed with a date</b>Every finished report is stored with its date and stays in the archive.</div>
-    </div>
-  </div>
-</template>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -680,295 +280,244 @@
   const isStaticHost = location.hostname.endsWith('.github.io') || location.protocol === 'file:';
   const API = isStaticHost ? HOSTED_API : '';
 
-  const STATIONS = [
-    { key: 'planner',      role: 'Assignment',      agent: 'Planner',      idle: 'Breaks the question into leads' },
-    { key: 'web_searcher', role: 'Field reporting', agent: 'Web Searcher', idle: 'Chases every lead on the web' },
-    { key: 'synthesizer',  role: 'Fact-check',      agent: 'Synthesizer',  idle: 'Keeps only what holds up' },
-    { key: 'writer',       role: 'Drafting',        agent: 'Writer',       idle: 'Files a structured story' },
-    { key: 'grader',       role: "Editor's desk",   agent: 'Grader',       idle: 'Approves or sends it back' },
-  ];
-  const SUGGESTIONS = [
-    'How are heat pumps changing home heating in Europe?',
-    'What is the state of solid-state batteries in 2026?',
+  const SITE = 'Research Assistant';
+  const EXAMPLES = [
+    'Are heat pumps worth it for an older house?',
+    'Does a four-day work week really work?',
     'How is AI changing hiring for junior developers?',
   ];
-  const MAX_FACT_CARDS = 8;
-  const DATE_FMT = { day: 'numeric', month: 'short', year: 'numeric' };
-  const TIME_FMT = { hour: '2-digit', minute: '2-digit' };
+  const AGENTS = {
+    planner:      { name: 'Planner',     about: 'Splits your question into searches',   now: 'Splitting your question into searches',
+                    icon: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>' },
+    web_searcher: { name: 'Searcher',    about: 'Looks each one up on the web',         now: 'Searching the web',
+                    icon: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>' },
+    synthesizer:  { name: 'Fact finder', about: 'Keeps only what helps answer you',     now: 'Picking out the facts that matter',
+                    icon: '<path d="M4 5h16l-6.2 7.5V19l-3.6-2v-4.500z"/>' },
+    writer:       { name: 'Writer',      about: 'Turns the facts into a report',        now: 'Writing your report',
+                    icon: '<path d="m4 20 1-4.500L16.500 4l3.500 3.500L8.500 19z"/>' },
+    grader:       { name: 'Checker',     about: 'Checks it, and can ask for a rewrite', now: 'Checking the report against the facts',
+                    icon: '<path d="M12 3.500 5 6v5.500c0 4.300 2.900 7.500 7 9 4.100-1.500 7-4.700 7-9V6z"/><path d="m9 12 2.200 2.200L15.200 10"/>' },
+  };
+  // The agents write formal section names; readers get plain ones
+  const PLAIN_HEADINGS = {
+    'executive summary': 'Short answer',
+    'key findings': 'What we found',
+    'analysis': 'In more detail',
+    'references': 'Sources',
+  };
+  const URL_PATTERN = /https?:\/\/[^\s<>()\[\]"]+[^\s<>()\[\]".,;:]/g;
+  // What the fact finder passes on when the search came back empty (agents/synthesizer.py)
+  const NO_FACTS = /^(No web search results were found|The web search results contain no information)/;
 
   const $ = id => document.getElementById(id);
-  const isAgent = key => STATIONS.some(s => s.key === key);
-
-  let lastReport = null;     // { draft, query, created_at, ... }
-  let running = false;
-  let leadsDone = 0;
-  let revision = 0;
-
-  // Everything shown comes from LLM output or web content, so escape it
   const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => HTML_ESCAPES[c]);
+  const formatDate = (iso, options) => new Date(iso).toLocaleDateString('en-GB', options);
+  const clip = (text, max) => text.length > max ? `${text.slice(0, max).replace(/\s\S*$/, '')}…` : text;
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : word.endsWith('ch') ? 'es' : 's'}`;
+  const token = key => `<span class="token"><svg viewBox="0 0 24 24" aria-hidden="true">${AGENTS[key].icon}</svg></span>`;
 
-  function markdownToSafeHtml(md) {
-    if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(md));
-    return `<p style="white-space:pre-wrap">${escapeHtml(md)}</p>`;   // CDN blocked: plain text, never raw HTML
+  let run = null;       // the research in progress: { controller, searches, ... }
+  let report = null;    // the report on screen
+  let shownHash = '';   // the address the current screen belongs to
+
+  /* ───── Screens ───── */
+  function show(view, title) {
+    const home = view === 'home';
+    document.body.dataset.view = view;
+    $('hero').hidden = $('homeExtras').hidden = !home;
+    $('thread').hidden = home;
+    $('question').placeholder = home ? 'Ask anything, in your own words' : 'Ask something else';
+    document.title = title ? `${title} | ${SITE}` : SITE;
+    setMenu(false);
+    showProblem('');
+    markCurrent();
+    resizeQuestion();
+    window.scrollTo(0, 0);
   }
-  if (window.DOMPurify) {
-    DOMPurify.addHook('afterSanitizeAttributes', node => {
-      if (node.tagName === 'A') { node.setAttribute('target', '_blank'); node.setAttribute('rel', 'noopener noreferrer'); }
-    });
+  function showProblem(text) {
+    $('problem').hidden = !text;
+    $('problem').textContent = text;
   }
-
-  const formatDate = iso => new Date(iso).toLocaleDateString('en-GB', DATE_FMT);
-  const formatTime = iso => new Date(iso).toLocaleTimeString('en-GB', TIME_FMT);
-
-  /* ───────── Theme ───────── */
-  function initTheme() {
-    let saved = null;
-    try { saved = localStorage.getItem('desk-theme'); } catch {}
-    if (saved) document.documentElement.dataset.theme = saved;
-    $('themeToggle').addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme
-        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('desk-theme', next); } catch {}
-    });
+  function showHome(problem = '') {
+    show('home');
+    showProblem(problem);
+    $('question').focus({ preventScroll: true });
   }
-
-  /* ───────── Status ───────── */
-  function setStatus(kind, text) {
-    $('status').dataset.kind = kind;
-    $('statusText').textContent = text;
-  }
-
-  /* ───────── Stations ───────── */
-  function renderStations() {
-    const list = $('stations');
-    list.innerHTML = '';
-    STATIONS.forEach((s, i) => {
-      list.insertAdjacentHTML('beforeend', `
-        <li class="station" id="st-${s.key}">
-          <span class="station-num">${String(i + 1).padStart(2, '0')}</span>
-          <div class="station-role">${s.role}</div>
-          <div class="station-agent">${s.agent}</div>
-          <p class="station-msg" id="msg-${s.key}">${s.idle}</p>
-          <span class="stamp" id="stamp-${s.key}">FILED</span>
-        </li>`);
-    });
+  function setRunning(on) {
+    $('go').textContent = on ? 'Stop' : 'Research';
+    $('go').classList.toggle('stop', on);
   }
 
-  function setStation(key, state, msg) {
-    const el = $(`st-${key}`);
-    if (!el) return;
-    el.className = `station ${state || ''}`.trim();
-    if (msg) $(`msg-${key}`).textContent = msg;
-    $(`stamp-${key}`).textContent = state === 'sent-back' ? 'REVISE' : 'FILED';
-    updateProgress();
+  function setAddress(hash) {
+    if (location.hash !== hash) history.pushState(null, '', hash || location.pathname + location.search);
+    shownHash = hash;
   }
 
-  function updateProgress() {
-    const done = document.querySelectorAll('.station.done').length;
-    $('progressLine').style.width = `${(done / STATIONS.length) * 100}%`;
-    const active = document.querySelector('.station.active .station-role');
-    if (running) $('progressMeta').textContent = `${done} of ${STATIONS.length} desks filed${active ? ` · now: ${active.textContent}` : ''}`;
-  }
+  const mayLeave = () => !run || confirm('Stop this research? Its report will be lost.');
 
-  function resetNewsroom() {
-    STATIONS.forEach(s => setStation(s.key, '', s.idle));
-    leadsDone = 0;
-    revision = 0;
-    $('leadList').innerHTML = ''; $('leadEmpty').hidden = false; $('leadCount').textContent = '';
-    $('factCards').innerHTML = ''; $('factEmpty').hidden = false; $('factCount').textContent = '';
-  }
-
-  /* ───────── Rail ───────── */
-  function showLeads(leads) {
-    $('leadList').innerHTML = leads.map((l, i) =>
-      `<li style="animation-delay:${i * 0.06}s">${escapeHtml(l)}</li>`).join('');
-    $('leadEmpty').hidden = leads.length > 0;
-    $('leadCount').textContent = `0 / ${leads.length}`;
-  }
-
-  function checkNextLead() {
-    const items = $('leadList').querySelectorAll('li');
-    if (leadsDone < items.length) items[leadsDone].classList.add('checked');
-    leadsDone++;
-    if (items.length) $('leadCount').textContent = `${Math.min(leadsDone, items.length)} / ${items.length}`;
-  }
-
-  function showFacts(facts) {
-    const shown = facts.slice(0, MAX_FACT_CARDS);
-    $('factCards').innerHTML = shown.map((f, i) => `
-      <div class="fact-card" style="animation-delay:${i * 0.05}s"><b>FACT ${String(i + 1).padStart(2, '0')}</b>${escapeHtml(f)}</div>`).join('')
-      + (facts.length > shown.length ? `<p class="facts-more">+ ${facts.length - shown.length} more in the report</p>` : '');
-    $('factEmpty').hidden = facts.length > 0;
-    $('factCount').textContent = facts.length ? String(facts.length) : '';
-  }
-
-  async function loadArchive() {
-    try {
-      const res = await fetch(`${API}/history`);
-      if (!res.ok) return;
-      const runs = await res.json();
-      if (!Array.isArray(runs) || !runs.length) return;
-      const recent = runs.slice(0, 6);
-      $('archiveList').innerHTML = recent.map(r => `
-        <li><button type="button" data-id="${Number(r.id)}">
-          <span class="archive-date">${formatDate(r.created_at)} · No. ${Number(r.id)}</span>
-          <span class="archive-q">${escapeHtml(r.query)}</span>
-        </button></li>`).join('');
-      $('archiveCount').textContent = String(runs.length >= 20 ? '20+' : runs.length);
-      $('archiveSection').hidden = false;
-    } catch { /* history is optional */ }
-  }
-
-  async function openArchived(id) {
-    if (running) return;
-    try {
-      const res = await fetch(`${API}/history/${encodeURIComponent(id)}`);
-      if (!res.ok) throw new Error(`Could not open report No. ${id}`);
-      const run = await res.json();
-      STATIONS.forEach(s => setStation(s.key, 'done'));
-      $('progressMeta').textContent = `Archived edition · No. ${run.id}`;
-      showFacts(Array.isArray(run.facts) ? run.facts : []);
-      renderReport({ ...run, saved: true });
-      $('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) {
-      showCorrection(escapeHtml(e.message));
+  // Links to reports and the browser's Back button both end up here
+  function followAddress() {
+    const hash = location.hash === '#' ? '' : location.hash;
+    if (!mayLeave()) {
+      history.pushState(null, '', shownHash || location.pathname + location.search);
+      return;
     }
+    if (run) stopRun();
+    shownHash = hash;
+    const match = hash.match(/^#report-(\d+)$/);
+    if (match) openSaved(match[1]); else showHome();
   }
 
-  /* ───────── Main column ───────── */
-  function showBlankFront() {
-    $('main').replaceChildren($('blankFront').content.cloneNode(true));
+  /* ───── Agent activity ───── */
+  function renderSteps() {
+    $('steps').innerHTML = Object.entries(AGENTS).map(([key, a]) => `
+      <li class="step" id="step-${key}" data-state="waiting" style="--c:var(--${key})">${token(key)}
+        <div><p class="who">${a.name}</p><p class="what">${a.about}</p></div><ul class="out"></ul></li>`).join('');
   }
 
-  function showWire() {
-    $('main').innerHTML = `
-      <div class="wire">
-        <div class="wire-head"><h2>On the wire</h2><span class="live">LIVE</span></div>
-        <div id="wireLines"></div>
-      </div>`;
+  function setStep(key, state, what) {
+    const el = $(`step-${key}`);
+    el.dataset.state = state;
+    el.querySelector('.what').textContent = what || (state === 'now' ? AGENTS[key].now : AGENTS[key].about);
+    if (state === 'now') {
+      el.setAttribute('aria-current', 'step');
+      $('nowText').textContent = el.querySelector('.what').textContent;
+      watchForSlowStep();
+    } else el.removeAttribute('aria-current');
+  }
+  const setOutput = (key, lines, done) => {
+    $(`step-${key}`).querySelector('.out').innerHTML = lines.map(l => `<li${done ? ' class="done"' : ''}><span>${escapeHtml(l)}</span></li>`).join('');
+  };
+
+  // The free AI service limits how fast it can be called, which can stall one step for a while
+  function watchForSlowStep() {
+    clearTimeout(run.slowTimer);
+    $('slow').textContent = '';
+    run.slowTimer = setTimeout(() => {
+      $('slow').textContent = 'Still working. This step is taking longer than usual.';
+    }, 20000);
   }
 
-  function addWire(who, msg) {
-    const lines = $('wireLines');
-    if (!lines) return;
-    const now = new Date().toLocaleTimeString('en-GB', { hour12: false });
-    const label = STATIONS.find(s => s.key === who)?.agent || who;
-    lines.insertAdjacentHTML('beforeend', `
-      <div class="wire-line${who === 'system' ? ' system' : ''}">
-        <span class="wire-time">${now}</span>
-        <span class="wire-who">${escapeHtml(label)}</span>
-        <span>${escapeHtml(msg)}</span>
-      </div>`);
+  function advance() {
+    run.done++;
+    // Never move backwards, even when a rewrite adds steps
+    run.percent = Math.max(run.percent, Math.min(97, Math.round(run.done / run.total * 100)));
+    setBar(run.percent);
+  }
+  function setBar(percent) {
+    $('barFill').style.width = `${percent}%`;
+    $('bar').setAttribute('aria-valuenow', percent);
   }
 
-  function showCorrection(html) {
-    $('main').insertAdjacentHTML('afterbegin', `<div class="correction" role="alert"><strong>CORRECTION</strong>${html}</div>`);
-    setStatus('error', 'Correction issued');
-    document.querySelectorAll('.station.active').forEach(el => el.classList.remove('active'));
+  function elapsed() {
+    const s = Math.floor((Date.now() - run.started) / 1000);
+    return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
   }
+  const showElapsed = () => { $('elapsed').textContent = elapsed(); };
 
-  function renderReport(data) {
-    lastReport = data;
-    const created = data.created_at ? new Date(data.created_at) : new Date();
-    const grade = data.grade ? `<span class="${data.grade === 'pass' ? 'grade-pass' : ''}">Editor: <b>${escapeHtml(data.grade === 'pass' ? 'approved' : data.grade)}</b>${data.score ? ` · ${Number(data.score)}/10` : ''}</span>` : '';
-    const revs = data.revision ? `<span>Drafts: <b>${Number(data.revision)}</b></span>` : '';
-    const facts = Array.isArray(data.facts) ? `<span>Facts: <b>${data.facts.length}</b></span>` : '';
-    const filed = data.saved && data.id ? `<span>Filed as <b>No. ${Number(data.id)}</b></span>` : '';
-
-    $('main').innerHTML = `
-      <article class="article">
-        <span class="kicker">Research report · ${created.toLocaleDateString('en-GB', { weekday: 'long', ...DATE_FMT })}</span>
-        <h2 class="article-title">${escapeHtml(data.query)}</h2>
-        <div class="dateline">
-          <span><b>${formatTime(created)}</b> · ${formatDate(created)}</span>
-          ${grade}${revs}${facts}${filed}
-        </div>
-        <div class="article-body">${markdownToSafeHtml(data.draft || '')}</div>
-        <div class="article-actions">
-          <button class="ghost-btn" type="button" data-action="copy">Copy text</button>
-          <button class="ghost-btn" type="button" data-action="download">Download .md</button>
-          <button class="ghost-btn" type="button" data-action="print">Print / PDF</button>
-        </div>
-      </article>`;
-  }
-
-  function reportMarkdown() {
-    const r = lastReport;
-    const date = r.created_at ? new Date(r.created_at) : new Date();
-    return `# ${r.query}\n\n_Filed ${date.toLocaleString('en-GB', { ...DATE_FMT, ...TIME_FMT })} by The Research Desk_\n\n${r.draft}\n`;
-  }
-
-  function handleArticleAction(action, btn) {
-    if (!lastReport) return;
-    if (action === 'copy') {
-      navigator.clipboard.writeText(reportMarkdown()).then(() => {
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => (btn.textContent = 'Copy text'), 1800);
-      });
-    } else if (action === 'download') {
-      const date = (lastReport.created_at || new Date().toISOString()).slice(0, 10);
-      const url = URL.createObjectURL(new Blob([reportMarkdown()], { type: 'text/markdown' }));
-      const a = Object.assign(document.createElement('a'), { href: url, download: `research-report-${date}.md` });
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } else if (action === 'print') {
-      window.print();
-    }
-  }
-
-  /* ───────── Pipeline events ───────── */
-  // Returns true once the final report has been rendered
-  function handleEvent({ agent, message, payload, next }) {
-    if (agent === 'error') throw new Error(message);
-
+  // Returns true once the report is on screen
+  function handleEvent({ agent, payload, next }) {
+    if (agent === 'error') throw new Error('Something went wrong while researching. Please try again.');
     if (agent === 'done') {
-      STATIONS.forEach(s => setStation(s.key, 'done'));
-      running = false;
-      $('progressMeta').textContent = 'All desks filed';
-      renderReport(payload);
-      setStatus('filed', 'Filed');
-      loadArchive();
+      const time = elapsed();
+      endRun();
+      setBar(100);
+      $('nowText').textContent = 'Research finished';
+      $('elapsed').textContent = time;
+      setAddress(payload.saved ? `#report-${payload.id}` : '');
+      showReport(payload, { live: true });
+      loadRecent();
       return true;
     }
-    if (!isAgent(agent)) return false;
+    if (!AGENTS[agent]) return false;
 
-    addWire(agent, message);
-
-    if (agent === 'planner' && Array.isArray(payload)) showLeads(payload);
-    if (agent === 'web_searcher') checkNextLead();
-    if (agent === 'synthesizer' && Array.isArray(payload)) showFacts(payload);
-    if (agent === 'writer') revision++;
-    if (agent === 'grader' && payload) addWire('grader', `Note to writer: ${payload}`);
-
-    // The supervisor says who acts next: the reporter repeats per lead, the writer may revise
-    if (agent === 'grader' && next === 'writer') {
-      setStation('grader', 'sent-back', 'Sent back for revision');
-      setStation('writer', 'active', `Revising — draft ${revision + 1}`);
-      return false;
+    let result;
+    if (agent === 'planner') {
+      const searches = Array.isArray(payload) ? payload : [];
+      run.total = searches.length + 4;
+      result = `Planned ${plural(searches.length, 'search')}`;
+      setOutput('web_searcher', searches, false);
     }
-    setStation(agent, next === agent ? 'active' : 'done', message);
-    if (isAgent(next) && next !== agent) setStation(next, 'active');
+    if (agent === 'web_searcher') {
+      $('step-web_searcher').querySelectorAll('.out li')[run.searched++]?.classList.add('done');
+      result = `Finished ${plural(run.searched, 'search')}`;
+    }
+    if (agent === 'synthesizer') {
+      const facts = realFacts(payload);
+      result = facts.length ? `Kept ${plural(facts.length, 'fact')}` : 'Found nothing that answers this';
+      setOutput('synthesizer', facts.slice(0, 3).map(f => clip(cleanFact(f), 130)), true);
+    }
+    if (agent === 'writer') result = run.rewriting ? 'Rewrote the report' : 'Wrote the report';
+    if (agent === 'grader') {
+      result = 'Checked the report';
+      if (next === 'writer') {
+        run.total += 2;
+        run.rewriting = true;
+        advance();
+        setStep('grader', 'waiting', 'Asked for a rewrite');
+        setOutput('grader', payload ? [clip(String(payload), 260)] : [], false);
+        setStep('writer', 'now', 'Rewriting the parts that didn’t hold up');
+        return false;
+      }
+    }
+    advance();
+    if (next === agent) watchForSlowStep();
+    else {
+      setStep(agent, 'done', result);
+      if (AGENTS[next]) setStep(next, 'now');
+    }
     return false;
   }
 
-  async function runResearch(query) {
-    running = true;
-    $('runBtn').disabled = true;
-    $('queryHint').textContent = '';
-    setStatus('running', 'On deadline');
-    resetNewsroom();
-    showWire();
-    setStation('planner', 'active', 'Reading the assignment');
-    addWire('system', `Assignment received — “${query}”`);
+  /* ───── Running the research ───── */
+  function endRun() {
+    clearInterval(run.clock);
+    clearTimeout(run.slowTimer);
+    clearTimeout(run.wakeTimer);
+    run = null;
+    setRunning(false);
+  }
+  function stopRun() { const { controller } = run; endRun(); controller.abort(); }
 
+  // Keep the thread on screen, but stop showing an agent as busy
+  function haltActivity(text) {
+    $('nowText').textContent = text;
+    $('slow').textContent = '';
+    document.querySelectorAll('.step[data-state="now"]').forEach(el => setStep(el.id.slice(5), 'waiting', 'Stopped'));
+  }
+
+  async function failure(response) {
+    if (response.status === 429) {
+      const body = await response.json().catch(() => ({}));
+      const minutes = Number(String(body.detail).match(/(\d+) min/)?.[1]);
+      return `You’ve started several reports in a short time. Try again in ${minutes ? `${minutes} minute${minutes === 1 ? '' : 's'}` : 'a few minutes'}.`;
+    }
+    if (response.status === 422) return 'That question can’t be used. Write between 3 and 500 characters.';
+    return 'The research service isn’t working right now. Please try again in a few minutes.';
+  }
+
+  async function startRun(query) {
+    const mine = run = { controller: new AbortController(), started: Date.now(), done: 0, total: 8, percent: 0, searched: 0 };
+    setAddress('');
+    $('question').value = '';
+    $('asked').textContent = query;
+    $('answer').hidden = true;
+    $('activity').hidden = false;
+    $('activity').open = true;
+    show('thread', 'Researching');
+    setRunning(true);
+    renderSteps();
+    setBar(0);
+    setStep('planner', 'now');
+    showElapsed();
+    run.clock = setInterval(showElapsed, 1000);
     // Free hosting sleeps when idle; say so instead of looking frozen
-    const wakeTimer = setTimeout(() => {
-      setStatus('running', 'Waking the desk');
-      addWire('system', 'The desk is waking up from sleep — the first story can take up to a minute.');
-    }, 5000);
+    run.wakeTimer = setTimeout(() => {
+      clearTimeout(mine.slowTimer);
+      $('nowText').textContent = 'Waking up the server, which can take a minute';
+    }, 6000);
+    $('asked').focus({ preventScroll: true });
 
     let response;
     try {
@@ -976,21 +525,19 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query }),
+        signal: mine.controller.signal,
       });
-      clearTimeout(wakeTimer);
-      setStatus('running', 'On deadline');
-
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        const detail = Array.isArray(body.detail) ? body.detail[0]?.msg : body.detail;
-        throw new Error(detail || `The desk responded with ${response.status}`);
-      }
+      if (run !== mine) return;
+      clearTimeout(mine.wakeTimer);
+      setStep('planner', 'now');
+      if (!response.ok) throw new Error(await failure(response));
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
       while (true) {
         const { done, value } = await reader.read();
+        if (run !== mine) return;
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split('\n');
@@ -1002,100 +549,227 @@
           if (handleEvent(data)) return;
         }
       }
-      throw new Error('The line went dead before the story was filed. Please try again.');
+      throw new TypeError('stream ended early');
     } catch (e) {
-      clearTimeout(wakeTimer);
-      showCorrection(!response   // fetch() itself failed: network down or server unreachable
-        ? 'The desk can’t be reached right now. Check your connection and try again.'
-        : escapeHtml(e.message));
-    } finally {
-      running = false;
-      $('runBtn').disabled = false;
+      if (run !== mine) return;   // stopped by the visitor
+      endRun();
+      haltActivity('Research stopped');
+      document.title = SITE;
+      giveBack(query);
+      // Network failures are TypeErrors with browser wording nobody can act on
+      showProblem(!(e instanceof TypeError) ? e.message
+        : response ? 'The connection dropped before your report was finished. Please try again.'
+        : 'Can’t reach the research service. Check your internet connection and try again.');
     }
   }
 
-  /* ───────── Composer ───────── */
-  function autosize(el) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; }
-
-  function initComposer() {
-    const input = $('queryInput');
-    const counter = $('counter');
-
-    input.addEventListener('input', () => {
-      autosize(input);
-      counter.textContent = `${input.value.length} / 500`;
-      counter.classList.toggle('over', input.value.length >= 480);
-      if (input.value.trim().length >= 3) $('queryHint').textContent = '';
-    });
-    // The display font changes line height once it loads, and width changes rewrap the text
-    document.fonts?.ready.then(() => autosize(input));
-    window.addEventListener('resize', () => autosize(input));
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('queryForm').requestSubmit(); }
-    });
-
-    $('queryForm').addEventListener('submit', e => {
-      e.preventDefault();
-      if (running) return;
-      const query = input.value.trim();
-      if (query.length < 3) {
-        $('queryHint').textContent = 'Give the desk a little more to go on — at least a few words.';
-        const field = $('queryField');
-        field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake');
-        input.focus();
-        return;
-      }
-      runResearch(query);
-    });
-
-    const box = $('suggestions');
-    SUGGESTIONS.forEach((s, i) => {
-      if (i) box.insertAdjacentHTML('beforeend', '<span class="lead-sep" aria-hidden="true">/</span>');
-      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'lead-chip', textContent: s });
-      b.addEventListener('click', () => {
-        input.value = s;
-        input.dispatchEvent(new Event('input'));
-        input.focus();
-      });
-      box.appendChild(b);
-    });
+  // Put the question back in the box so trying again is one click
+  function giveBack(query) {
+    if (!$('question').value) $('question').value = query;
+    resizeQuestion();
+    $('question').focus({ preventScroll: true });
   }
 
-  /* ───────── Warm-up: wake the free-tier API while the visitor types ───────── */
-  const stillOpening = () => $('status').dataset.kind === 'opening';
+  /* ───── Report ───── */
+  if (window.DOMPurify) {
+    DOMPurify.addHook('afterSanitizeAttributes', node => {
+      if (node.tagName === 'A') { node.setAttribute('target', '_blank'); node.setAttribute('rel', 'noopener noreferrer'); }
+    });
+  }
+  // Reports come from an LLM and web pages, so they are never inserted unsanitized
+  function markdownToSafeHtml(md) {
+    if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(md), { FORBID_TAGS: ['img', 'style', 'form', 'input'] });
+    return `<p style="white-space:pre-wrap">${escapeHtml(md)}</p>`;
+  }
+  const plainHeadings = md => md.replace(/^(#{1,3})[ \t]+(.+?)[ \t]*$/gm, (line, hashes, text) => {
+    const plain = PLAIN_HEADINGS[text.replace(/[*:]/g, '').trim().toLowerCase()];
+    return plain ? `${hashes} ${plain}` : line;
+  });
 
-  async function warmUp() {
-    setStatus('opening', 'Opening the desk');
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 90000);
+  // Some reports come back without a sources section, but the facts say which pages were used
+  function withSources(md, facts) {
+    if (/^#{1,3} Sources$/m.test(md)) return md;
+    const urls = [...new Set(facts.flatMap(f => f.match(URL_PATTERN) || []))];
+    return urls.length ? `${md}\n\n## Sources\n${urls.map(u => `- <${u}>`).join('\n')}` : md;
+  }
+
+  // Facts can be raw page snippets: drop the leftover markup, shorten them, link their source
+  const cleanFact = fact => fact.replace(URL_PATTERN, '').replace(/\[\.\.\.\]|\(\s*\)|[#*|>]+|-{3,}/g, ' ').replace(/\s+/g, ' ').trim();
+  const siteOf = url => url.split('/')[2].replace(/^www\./, '');
+  const factHtml = fact => `${escapeHtml(clip(cleanFact(fact), 300))} ${(fact.match(URL_PATTERN) || []).map(u =>
+    `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(siteOf(u))}</a>`).join(' ')}`;
+
+  const realFacts = facts => (Array.isArray(facts) ? facts.map(String) : []).filter(f => !NO_FACTS.test(f));
+
+  function showReport(data, { live = false } = {}) {
+    const facts = realFacts(data.facts);
+    const draft = plainHeadings(data.draft || '');
+    report = { ...data, draft: withSources(draft, facts), created_at: data.created_at || new Date().toISOString() };
+    const wasHidden = document.hidden;
+    show('thread', live && wasHidden ? 'Ready: your report' : report.query);
+    $('asked').textContent = report.query;
+    $('activity').hidden = !live;
+    $('activity').open = false;
+    $('answer').hidden = false;
+    $('reportDate').textContent = formatDate(report.created_at, { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const urls = [...new Set(facts.flatMap(f => f.match(URL_PATTERN) || []))];
+    $('sources').hidden = !urls.length;
+    $('sources').innerHTML = urls.map((u, i) =>
+      `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer"><b>${i + 1}</b>${escapeHtml(siteOf(u))}</a>`).join('');
+
+    // With links listed above, only show a sources section the writer wrote itself
+    $('report').innerHTML = markdownToSafeHtml(draft);
+    const first = $('report').querySelector('p');
+    if (first?.previousElementSibling?.textContent === 'Short answer') first.className = 'short';
+
+    $('factsBox').hidden = !facts.length;
+    $('factsBox').open = false;
+    $('factsSummary').textContent = `See the ${plural(facts.length, 'fact')} behind this report`;
+    $('facts').innerHTML = facts.map(f => `<li>${factHtml(f)}</li>`).join('');
+    $('reportNote').textContent = 'AI wrote this report from web pages. Check the sources before relying on it.'
+      + (report.saved === false ? ' It wasn’t saved here, so download it if you want to keep it.' : '');
+    $('asked').focus({ preventScroll: true });
+  }
+
+  async function openSaved(id) {
+    $('asked').textContent = 'Opening report…';
+    $('activity').hidden = $('answer').hidden = true;
+    show('thread', 'Opening report');
     try {
-      const res = await fetch(`${API}/health`, { signal: controller.signal });
-      // Only answer the "opening" state: a run may have started (or finished) meanwhile
-      if (stillOpening()) setStatus(res.ok ? 'open' : 'error', res.ok ? 'Desk open' : 'Desk unavailable');
-      if (res.ok) loadArchive();
-    } catch {
-      if (stillOpening()) setStatus('error', 'Desk unreachable');
-    } finally {
-      clearTimeout(timer);
+      const res = await fetch(`${API}/history/${id}`);
+      if (shownHash !== `#report-${id}` || run) return;   // moved on while it loaded
+      if (res.status === 404) throw new Error('That report doesn’t exist any more.');
+      if (!res.ok) throw new Error('That report can’t be opened right now. Please try again in a few minutes.');
+      showReport(await res.json());
+    } catch (e) {
+      if (shownHash !== `#report-${id}` || run) return;
+      setAddress('');
+      showHome(e instanceof TypeError ? 'Can’t open that report. Check your internet connection and try again.' : e.message);
     }
   }
 
-  /* ───────── Boot ───────── */
-  $('todayLine').innerHTML = `<b>${new Date().toLocaleDateString('en-GB', { weekday: 'long', ...DATE_FMT })}</b> · Vol. I`;
-  initTheme();
-  renderStations();
-  initComposer();
-  showBlankFront();
-  warmUp();
+  const reportText = () => `# ${report.query}\n\n${$('reportDate').textContent}\n\n${report.draft}\n`;
 
-  $('main').addEventListener('click', e => {
-    const btn = e.target.closest('[data-action]');
-    if (btn) handleArticleAction(btn.dataset.action, btn);
+  async function copyReport() {
+    let label = 'Copied';
+    try { await navigator.clipboard.writeText(reportText()); } catch { label = 'Couldn’t copy'; }
+    $('copy').textContent = label;
+    setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000);
+  }
+  function downloadReport() {
+    const url = URL.createObjectURL(new Blob([reportText()], { type: 'text/markdown' }));
+    const name = report.query.toLowerCase().replace(/[^\p{L}\d]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60) || 'report';
+    const a = Object.assign(document.createElement('a'), { href: url, download: `${name}.md` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ───── Sidebar ───── */
+  async function loadRecent() {
+    try {
+      const res = await fetch(`${API}/history`);
+      const runs = res.ok ? await res.json() : [];
+      if (!Array.isArray(runs) || !runs.length) return;
+      $('recentList').innerHTML = runs.map(r => `
+        <li><a href="#report-${Number(r.id)}"><span>${escapeHtml(r.query)}</span>
+          <time datetime="${escapeHtml(r.created_at)}">${formatDate(r.created_at, { day: 'numeric', month: 'short', year: 'numeric' })}</time></a></li>`).join('');
+      $('recent').hidden = false;
+      markCurrent();
+    } catch { /* past reports are optional */ }
+  }
+  function markCurrent() {
+    $('recentList').querySelectorAll('a').forEach(a => {
+      if (a.getAttribute('href') === shownHash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function setMenu(open) {
+    document.body.classList.toggle('menu', open);
+    $('menu').setAttribute('aria-expanded', open);
+  }
+
+  const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const labelTheme = () => { $('theme').textContent = isDark() ? 'Light mode' : 'Dark mode'; };
+
+  // Also wakes the free-tier server while the visitor is still typing
+  async function warmUp() {
+    try {
+      const health = await (await fetch(`${API}/health`)).json();
+      if (!health.database_reachable) return;
+      $('publicNote').hidden = false;
+      loadRecent();
+    } catch { /* starting a report will explain the problem */ }
+  }
+
+  /* ───── Start ───── */
+  function resizeQuestion() {
+    const q = $('question');
+    q.style.height = 'auto';
+    q.style.height = `${Math.min(q.scrollHeight, 200)}px`;
+  }
+
+  EXAMPLES.forEach(text => {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: text });
+    b.addEventListener('click', () => { $('question').value = text; resizeQuestion(); $('question').focus(); });
+    $('examples').append(b);
   });
-  $('archiveList').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-id]');
-    if (btn) openArchived(btn.dataset.id);
+  $('team').innerHTML = Object.entries(AGENTS).map(([key, a]) =>
+    `<li style="--c:var(--${key})">${token(key)}<b>${a.name}</b><p>${a.about}</p></li>`).join('');
+
+  $('question').addEventListener('input', () => { resizeQuestion(); if (!run) showProblem(''); });
+  $('question').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    e.preventDefault();
+    if (!run) $('askForm').requestSubmit();   // Enter must never stop a run by accident
   });
+  $('askForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (run) {
+      const query = $('asked').textContent;
+      stopRun();
+      haltActivity('You stopped this research');
+      document.title = SITE;
+      giveBack(query);
+      return;
+    }
+    const query = $('question').value.trim();
+    if (query.length < 3) { showProblem('Type a question first.'); $('question').focus(); return; }
+    startRun(query);
+  });
+  $('copy').addEventListener('click', copyReport);
+  $('download').addEventListener('click', downloadReport);
+  $('print').addEventListener('click', () => window.print());
+  $('theme').addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    labelTheme();
+  });
+  $('menu').addEventListener('click', () => { setMenu(true); $('side').querySelector('.new').focus(); });
+  $('scrim').addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu')) { setMenu(false); $('menu').focus(); }
+  });
+  // "New research" may already be the current address, which would not fire popstate
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    if (!mayLeave()) return;
+    if (run) stopRun();
+    setAddress('');
+    $('question').value = '';
+    showHome();
+  }));
+  window.addEventListener('popstate', followAddress);
+  window.addEventListener('resize', resizeQuestion);
+  window.addEventListener('beforeunload', e => { if (run) e.preventDefault(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !run && !$('answer').hidden && !$('thread').hidden) document.title = `${report.query} | ${SITE}`;
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', labelTheme);
+
+  labelTheme();
+  if (location.hash.length > 1) followAddress(); else showHome();
+  warmUp();
 </script>
 </body>
 </html>
