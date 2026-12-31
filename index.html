@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research Assistant</title>
+<title>Digwell</title>
 <meta name="description" content="Five AI agents research your question on the web and write you a report with its sources.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='6' r='4' fill='%232f5bff'/%3E%3Ccircle cx='26' cy='13.5' r='4' fill='%230b8f77'/%3E%3Ccircle cx='22' cy='25' r='4' fill='%23d07a00'/%3E%3Ccircle cx='10' cy='25' r='4' fill='%23d13d75'/%3E%3Ccircle cx='6' cy='13.5' r='4' fill='%235a9a26'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%2317349e'/%3E%3Crect x='5.500' y='5.500' width='23' height='23' rx='5' fill='%232f5bff'/%3E%3Crect x='10' y='10' width='16.500' height='16.500' rx='4' fill='%237f9bff'/%3E%3Crect x='14' y='14' width='10.500' height='10.500' rx='3' fill='%23d5deff'/%3E%3Crect x='17.500' y='17.500' width='5' height='5' rx='1.500' fill='%23ff9d00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
   a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
   svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  svg.mark { width: 26px; height: 26px; stroke: none; }
+  svg.mark { width: 30px; height: 30px; stroke: none; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   h1:focus { outline: none; }
 
@@ -207,7 +207,7 @@
 <div class="app">
 
   <aside class="side" id="side" aria-label="Past reports">
-    <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4" fill="#2f5bff"/><circle cx="26" cy="13.5" r="4" fill="#0b8f77"/><circle cx="22" cy="25" r="4" fill="#d07a00"/><circle cx="10" cy="25" r="4" fill="#d13d75"/><circle cx="6" cy="13.5" r="4" fill="#5a9a26"/></svg>Research Assistant</a>
+    <a class="brand" href="#"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#17349e"/><rect x="5.500" y="5.500" width="23" height="23" rx="5" fill="#2f5bff"/><rect x="10" y="10" width="16.500" height="16.500" rx="4" fill="#7f9bff"/><rect x="14" y="14" width="10.500" height="10.500" rx="3" fill="#d5deff"/><rect x="17.500" y="17.500" width="5" height="5" rx="1.500" fill="#ff9d00"/></svg>Digwell</a>
     <a class="new" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New research</a>
     <nav class="recent" id="recent" aria-labelledby="recentTitle" hidden>
       <h2 id="recentTitle">Recent reports</h2>
@@ -223,7 +223,7 @@
   <main class="main">
     <div class="mobile-bar">
       <button type="button" id="menu" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <strong>Research Assistant</strong>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#17349e"/><rect x="5.500" y="5.500" width="23" height="23" rx="5" fill="#2f5bff"/><rect x="10" y="10" width="16.500" height="16.500" rx="4" fill="#7f9bff"/><rect x="14" y="14" width="10.500" height="10.500" rx="3" fill="#d5deff"/><rect x="17.500" y="17.500" width="5" height="5" rx="1.500" fill="#ff9d00"/></svg><strong>Digwell</strong>
     </div>
 
     <div class="wrap hero" id="hero">
@@ -234,7 +234,7 @@
     <div class="wrap thread" id="thread" hidden>
       <h1 class="asked" id="asked" tabindex="-1"></h1>
       <details class="activity" id="activity" open>
-        <summary><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4" fill="#2f5bff"/><circle cx="26" cy="13.5" r="4" fill="#0b8f77"/><circle cx="22" cy="25" r="4" fill="#d07a00"/><circle cx="10" cy="25" r="4" fill="#d13d75"/><circle cx="6" cy="13.5" r="4" fill="#5a9a26"/></svg><strong id="nowText" role="status"></strong><span class="time" id="elapsed"></span>
+        <summary><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#17349e"/><rect x="5.500" y="5.500" width="23" height="23" rx="5" fill="#2f5bff"/><rect x="10" y="10" width="16.500" height="16.500" rx="4" fill="#7f9bff"/><rect x="14" y="14" width="10.500" height="10.500" rx="3" fill="#d5deff"/><rect x="17.500" y="17.500" width="5" height="5" rx="1.500" fill="#ff9d00"/></svg><strong id="nowText" role="status"></strong><span class="time" id="elapsed"></span>
           <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="bar" id="bar" role="progressbar" aria-label="Research progress" aria-valuemin="0" aria-valuemax="100"><div id="barFill"></div></div>
         <p class="slow" id="slow" role="status"></p>
@@ -280,7 +280,7 @@
   const isStaticHost = location.hostname.endsWith('.github.io') || location.protocol === 'file:';
   const API = isStaticHost ? HOSTED_API : '';
 
-  const SITE = 'Research Assistant';
+  const SITE = 'Digwell';
   const EXAMPLES = [
     'Are heat pumps worth it for an older house?',
     'Does a four-day work week really work?',

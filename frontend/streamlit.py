@@ -10,7 +10,9 @@ from database import db
 from graph import build_graph, run_pipeline
 from sources import linked_report
 
-st.set_page_config(page_title="Multi-Agent Research Assistant", page_icon="🔬", layout="wide")
+LOGO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "logo.svg"))
+
+st.set_page_config(page_title="Digwell", page_icon=LOGO, layout="wide")
 
 SECRET_KEYS = ["GROQ_API_KEY", "TAVILY_API_KEY", "DATABASE_URL", "GROQ_FAST_MODEL", "GROQ_SMART_MODEL",
                "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_BASE_URL", "LANGFUSE_TRACING_ENVIRONMENT"]
@@ -112,7 +114,8 @@ def render_agent_card(slot, agent, state="idle", msg=None):
     )
 
 
-st.title("🔬 Multi-Agent Research Assistant")
+st.image(LOGO, width=56)
+st.title("Digwell")
 st.caption("Five LangGraph agents plan, search, synthesize, write and grade a research report.")
 
 with st.form("query_form"):

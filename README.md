@@ -1,4 +1,6 @@
-# 🔬 Multi-Agent Research Assistant
+# <img src="logo.svg" width="36" alt=""> Digwell
+
+**A multi-agent AI research assistant.** Ask a question, and five agents dig through the web, check the facts and write you a report with its sources.
 
 ---
 

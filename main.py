@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Multi-Agent Research Assistant", lifespan=lifespan)
+app = FastAPI(title="Digwell", lifespan=lifespan)
 
 # Sites that host index.html on another domain than the API (e.g. the GitHub Pages copy).
 # An origin is scheme + host only, without the repo path.
